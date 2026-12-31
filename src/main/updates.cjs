@@ -209,13 +209,17 @@ class UpdateService {
         return this.status();
     }
     cancelDownload() {this.cancelledVersion=this.state.version;this.downloadToken?.cancel();return this.status();}
-    async install() {
-        if (this.disposed || !this.supported || this.manualInstall || this.state.status !== 'downloaded' || !this.installer || !this.manifest || this.installing) return false;
+    async install(rollback = null) {
+        if (rollback && (this.target?.format !== 'nsis' || this.checking || this.downloading)) return false;
+        const installer = rollback?.destination ?? this.installer;
+        const expected = rollback?.expected ?? this.manifest?.files[0];
+        const previousStatus = this.state.status;
+        if (this.disposed || !this.supported || this.manualInstall || (!rollback && this.state.status !== 'downloaded') || !installer || !expected || this.installing) return false;
         const main = this.windows.get('main');
         if (!main || this.windows.closing.has(main.id)) return false;
         this.installing = true;
-        try { await security.verifyFile(this.installer, this.manifest.files[0]); }
-        catch (error) { this.installing = false;this.installer=null;await this.engine.downloadedUpdateHelper?.clear?.().catch(()=>{});this.fail(error);return false; }
+        try { await security.verifyFile(installer, expected); }
+        catch (error) { this.installing = false;if(rollback)throw error;this.installer=null;await this.engine.downloadedUpdateHelper?.clear?.().catch(()=>{});this.fail(error);return false; }
         if (this.windows.get('main') !== main || main.isDestroyed?.() || this.windows.closing.has(main.id)) { this.installing = false; return false; }
         this.set({status: 'installing', error: ''});
         const cleanup = (removeQuit = true) => {
@@ -223,7 +227,7 @@ class UpdateService {
             main.removeListener('closed', closed);
             if (removeQuit) { this.app.removeListener('will-quit', quit); this.installing = false; }
         };
-        const cancelled = () => { cleanup(); this.set({status: 'downloaded'}); };
+        const cancelled = () => { cleanup(); this.set({status: previousStatus}); };
         const closed = () => { this.app.quit(); };
         let finishing = false;
         const quit = event => {
@@ -231,7 +235,13 @@ class UpdateService {
             if (finishing) return;
             finishing = true; cleanup(false);
             // All editor flushes and native writes have completed at this point.
-            void security.verifyFile(this.installer, this.manifest.files[0]).then(async () => {
+            void security.verifyFile(installer, expected).then(async () => {
+                if (rollback) {
+                    await rollback.launch(installer);
+                    cleanup();
+                    this.app.quit();
+                    return;
+                }
                 if (this.target.format === 'AppImage') {
                     await this.replaceAppImage({current: this.appImage, download: this.installer, expected: this.manifest.files[0],
                         relaunch: execPath => this.app.relaunch({execPath, args: [`--user-data-dir=${this.app.getPath('userData')}`]})});

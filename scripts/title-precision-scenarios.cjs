@@ -67,7 +67,8 @@ const {app,root,profile,ready,makeWindow,settle}=require('./lib/electron-harness
   const {width,height}=renderer.canvas,before=JSON.stringify(editor.getActiveProject().titleData);
   await panel.open('project');
   panel.get('titleResolution').value=String(exportSize);
-  panel.get('titleOutput').value='square';panel.get('titlePadding').value='48';
+  panel.get('titleOutput').value='square';
+  if(panel.get('titlePadding')!==null||panel.read().titlePadding!==24)throw Error('Expected automatic title padding');
   await panel.preview();
   if(panel.get('dimensions').textContent!==`${exportSize} × ${exportSize} px`)throw Error('Export preview does not show the selected PNG size');
   const result=await panel.run();if(!result)throw Error(panel.get('error').textContent);

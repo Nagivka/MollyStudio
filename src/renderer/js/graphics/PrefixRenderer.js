@@ -50,7 +50,7 @@ export default class PrefixRenderer {
         return {mask,missing};
     }
 
-    renderBlock(block) {
+    renderBlock(block, layer='combined') {
         const {mask:text,missing}=this.textMask(block);
         const content=block.text.length?text:canvas(1,1),cctx=content.getContext('2d');
         let result,colored,complete=false;
@@ -68,7 +68,7 @@ export default class PrefixRenderer {
             const corners=[block.radiusTopLeft,block.radiusTopRight,block.radiusBottomRight,block.radiusBottomLeft];
             const inside=prefixRoundedRect(w,h,corners),inner=prefixRoundedRect(w,h,corners,border);
             for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-                if(!inside(x,y))continue;
+                if(layer==='text'||!inside(x,y))continue;
                 const edge=border>0&&!inner(x,y);
                 if(!edge&&block.background==='none')continue;
                 const shades=autoShade?ramp[Math.round(backgroundPosition(x,y)*(ramp.length-1))]:null;
@@ -79,11 +79,15 @@ export default class PrefixRenderer {
                 }
                 const offset=(y*w+x)*4;d.set([...col,255],offset);
             }
-            if(block.background!=='none')applySurfaceTexture(image,block.texture,(x,y)=>inner(x,y)&&(!block.bevel||(inner(x,y-1)&&inner(x,y+1))));
+            if(layer!=='text'&&block.background!=='none')applySurfaceTexture(image,block.texture,(x,y)=>inner(x,y)&&(!block.bevel||(inner(x,y-1)&&inner(x,y+1))));
+            if(layer==='background'){
+                for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=Math.max(d[i],d[i+1],d[i+2]);
+            }
             ctx.putImageData(image,0,0);
+            if(layer==='background'){complete=true;return {canvas:result,missing};}
             colored=canvas(content.width,content.height);const cc=colored.getContext('2d');
             const pixels=cc.createImageData(content.width,content.height),alpha=cctx.getImageData(0,0,content.width,content.height).data;
-            if(block.textShadow&&block.textShadowOpacity){
+            if(layer==='combined'&&block.textShadow&&block.textShadowOpacity){
                 const ramp=prefixTextShadowRamp(block),backdrop=block.textShadowMode==='auto'&&block.background!=='none';
                 const angle=backdrop?block.backgroundAngle:block.textShadowMode==='auto'?block.textAngle:block.textShadowAngle;
                 const shadowPosition=backdrop?backgroundPosition:prefixPositionSampler(angle,content.width,content.height);
@@ -96,7 +100,7 @@ export default class PrefixRenderer {
             }
             for(let y=0;y<content.height;y++)for(let x=0;x<content.width;x++){
                 const offset=(y*content.width+x)*4;
-                pixels.data.set([...textColor(x,y),alpha[offset+3]],offset);
+                pixels.data.set([...(layer==='text'?[255,255,255]:textColor(x,y)),alpha[offset+3]],offset);
             }
             cc.putImageData(pixels,0,0);ctx.drawImage(colored,contentX,contentY);
             complete=true;return {canvas:result,missing};
@@ -108,11 +112,11 @@ export default class PrefixRenderer {
         }
     }
 
-    cachedBlock(block) {
-        const key=JSON.stringify(block);
+    cachedBlock(block, layer='combined') {
+        const key=JSON.stringify([layer,block]);
         let result=this.blockCache.get(key);
         if(result)this.blockCache.delete(key);
-        else result=this.renderBlock(block);
+        else result=this.renderBlock(block,layer);
         this.blockCache.set(key,result);
         // A document uses at most 8 blocks. The last 16 keep every block of the
         // current composition alive while older cached surfaces are released.
@@ -123,9 +127,9 @@ export default class PrefixRenderer {
         return result;
     }
 
-    render(value) {
+    render(value, layer='combined') {
         if(!this.images.minecraft||!this.images.smallcaps||!this.images['minecraft-ten'])throw new Error('Шрифты префикса ещё загружаются.');
-        const data=normalizePrefixDocument(value),blocks=data.blocks.map(block=>this.cachedBlock(block));
+        const data=normalizePrefixDocument(value),blocks=data.blocks.map(block=>this.cachedBlock(block,layer));
         let x=0,minX=0,minY=0,maxX=0,maxY=0;const height=Math.max(...blocks.map(item=>item.canvas.height));
         const positions=blocks.map((item,index)=>{const block=data.blocks[index],y=Math.floor((height-item.canvas.height)/2),result={x,y};
             minX=Math.min(minX,x+(block.shadow?block.shadowX:0));minY=Math.min(minY,y+(block.shadow?block.shadowY:0));
@@ -135,9 +139,9 @@ export default class PrefixRenderer {
         const output=canvas(width,totalHeight),ctx=output.getContext('2d');ctx.imageSmoothingEnabled=false;
         try {
             blocks.forEach((item,index)=>{const block=data.blocks[index],pos=positions[index],dx=pos.x-minX+data.margin,dy=pos.y-minY+data.margin;
-                if(block.shadow&&block.shadowOpacity){
+                if(layer!=='text'&&block.shadow&&block.shadowOpacity){
                     const shadow=canvas(item.canvas.width,item.canvas.height),s=shadow.getContext('2d');
-                    try{s.drawImage(item.canvas,0,0);s.globalCompositeOperation='source-in';s.fillStyle=block.shadowColor;s.fillRect(0,0,shadow.width,shadow.height);ctx.globalAlpha=block.shadowOpacity/100;ctx.drawImage(shadow,dx+block.shadowX,dy+block.shadowY);}
+                    try{s.drawImage(item.canvas,0,0);s.globalCompositeOperation='source-in';s.fillStyle=layer==='background'?'#000000':block.shadowColor;s.fillRect(0,0,shadow.width,shadow.height);ctx.globalAlpha=block.shadowOpacity/100;ctx.drawImage(shadow,dx+block.shadowX,dy+block.shadowY);}
                     finally{ctx.globalAlpha=1;shadow.width=shadow.height=1;}
                 }
                 ctx.drawImage(item.canvas,dx,dy);

@@ -79,7 +79,7 @@ export default class TitleRenderer {
         this.canvas=document.createElement('canvas');
         this.images=new Map();this.textures=new Map();this.meshKey=null;this.mesh=null;this.ready=null;this.loaded=false;this.alphaMaps=new Map();this.imageRequests=new Map();this.imageUse=new Map();
         this.canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.lost=true;});
-        this.canvas.addEventListener('webglcontextrestored',()=>{this.gl=null;this.program=null;this.batches=[];this.textures.clear();this.meshKey=null;this.lost=false;});
+        this.canvas.addEventListener('webglcontextrestored',()=>{this.gl=null;this.program=null;this.batches=[];this.textures.clear();this.meshKey=null;this.mesh=null;this.lost=false;});
     }
     loadImage(asset,key=asset){
         if(this.images.has(key)){this.imageUse.set(key,performance.now());return Promise.resolve(this.images.get(key));}
@@ -175,7 +175,14 @@ export default class TitleRenderer {
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         this.textures.set(name,texture);return texture;
     }
+    releaseWireMeshes(){
+        for(const batch of this.mesh?.batches||[]){
+            if(batch.edgeBuffer)this.gl.deleteBuffer(batch.edgeBuffer);
+            batch.edgeBuffer=null;
+        }
+    }
     build(data){
+        this.releaseWireMeshes();
         const gl=this.gl;for(const batch of this.batches)gl.deleteBuffer(batch.buffer);
         this.mesh=buildTitleMesh(data);this.count=0;
         const used=new Set(this.mesh.batches.map(batch=>batch.texture));
@@ -230,10 +237,9 @@ export default class TitleRenderer {
         for(const batch of this.batches){bind(batch.buffer);gl.uniform2fv(u.uTexelSize,batch.texelSize);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,batch.texture);gl.drawArrays(gl.TRIANGLES,0,batch.count);}
         const node=this.mesh.nodes.find(node=>node.id===selection);
         if (debug) {
-            bind(this.wireBuffer);
             gl.uniform1i(u.uWire,1);
             for (const batch of this.mesh.batches) {
-                if (!batch.debugEdges) {
+                if (!batch.edgeBuffer) {
                     const vertices = batch.vertices;
                     const edges = new Float32Array(vertices.length * 3);
                     for (let i = 0; i < vertices.length; i += 24) {
@@ -245,12 +251,12 @@ export default class TitleRenderer {
                             edges[to+2] = vertices[from+2];
                         }
                     }
-                    batch.debugEdges = edges;
-                }
-                const edges = batch.debugEdges;
-                gl.bufferData(gl.ARRAY_BUFFER,edges,gl.STREAM_DRAW);
+                    batch.edgeBuffer=gl.createBuffer();
+                    bind(batch.edgeBuffer);
+                    gl.bufferData(gl.ARRAY_BUFFER,edges,gl.STATIC_DRAW);
+                }else bind(batch.edgeBuffer);
                 gl.depthFunc(gl.LEQUAL);
-                gl.drawArrays(gl.LINES,0,edges.length/12);
+                gl.drawArrays(gl.LINES,0,batch.vertices.length/4);
                 gl.depthFunc(gl.LESS);
             }
             gl.uniform1i(u.uWire,0);
@@ -349,6 +355,7 @@ export default class TitleRenderer {
     releaseSceneResources(){
         this.exportRenderer?.releaseSceneResources();
         const gl=this.gl;
+        if(gl)this.releaseWireMeshes();
         if(gl){for(const batch of this.batches||[])gl.deleteBuffer(batch.buffer);for(const texture of this.textures.values())gl.deleteTexture(texture);}
         this.batches=[];this.textures.clear();this.alphaMaps.clear();this.meshKey=null;this.mesh=null;this.lastPlan=null;this.materialProtection=new Set();this.canvas.width=this.canvas.height=1;
         if(!this.parentRenderer){
@@ -362,6 +369,7 @@ export default class TitleRenderer {
         this.imageRequests.clear();
         if(!this.parentRenderer){this.images.clear();this.imageUse.clear();}
         const gl=this.gl;if(!gl)return;
+        this.releaseWireMeshes();
         for(const batch of this.batches)gl.deleteBuffer(batch.buffer);
         for(const texture of this.textures.values())gl.deleteTexture(texture);
         gl.deleteBuffer(this.wireBuffer);gl.deleteProgram(this.program);this.textures.clear();this.batches=[];this.meshKey=null;this.gl=null;this.canvas.width=this.canvas.height=1;

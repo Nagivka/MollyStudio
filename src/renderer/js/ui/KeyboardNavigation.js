@@ -1,5 +1,8 @@
 const installations = new WeakMap();
-const TAB_SELECTOR = '[role="tab"]:not([disabled])';
+const TAB_SELECTOR = '[role="tab"]:not([disabled], [hidden], [aria-disabled="true"])';
+const available = element => !element.disabled && element.tabIndex >= 0 &&
+    !element.closest('[inert], [hidden], [aria-hidden="true"]') &&
+    element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible';
 const FOCUSABLE_SELECTOR = [
     'a[href]',
     'button:not([disabled])',
@@ -17,7 +20,7 @@ export function isShortcutTarget(target, event = null) {
     if (owner?.querySelector?.('dialog[open],.modal-overlay.show')) return true;
     if (target?.closest?.('dialog[open],[popover]:popover-open')) return true;
     if (target?.isContentEditable || target?.closest?.('input, textarea, select, [role="textbox"], [role="combobox"], [contenteditable="true"]')) return true;
-    const control = target?.closest?.('button, a[href], [role="button"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [role="menuitem"], [role="slider"]');
+    const control = target?.closest?.('button, a[href], [role="button"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [role="menuitem"], [role="slider"], [role="separator"], [role="treeitem"]');
     if (!control) return false;
     return !event || [' ', 'Enter', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key);
 }
@@ -94,9 +97,9 @@ export function installKeyboardNavigation(root = document) {
         currentDialog = nextDialog;
         if (nextDialog) {
             if (!focusedBeforeDialog) focusedBeforeDialog = document.activeElement;
-            const initial = [...nextDialog.querySelectorAll('[autofocus], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
-                .find(element => !element.disabled && element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
-            if (initial && !nextDialog.contains(document.activeElement)) requestAnimationFrame(() => { if (initial.isConnected && getOpenDialog() === nextDialog) initial.focus(); });
+            const candidates = [...nextDialog.querySelectorAll(FOCUSABLE_SELECTOR)].filter(available);
+            const initial = candidates.find(element => element.hasAttribute('autofocus')) || candidates[0];
+            if (initial && !nextDialog.contains(document.activeElement)) requestAnimationFrame(() => { if (initial.isConnected && getOpenDialog() === nextDialog && !nextDialog.contains(document.activeElement)) initial.focus(); });
         }
     };
 
@@ -112,7 +115,8 @@ export function installKeyboardNavigation(root = document) {
         const tab = event.target.closest?.(TAB_SELECTOR);
         if (tab) {
             const tabList = tab.closest('[role="tablist"]');
-            const tabs = tabList ? [...tabList.querySelectorAll(TAB_SELECTOR)] : [];
+            const tabs = tabList ? [...tabList.querySelectorAll(TAB_SELECTOR)].filter(item =>
+                item.closest('[role="tablist"]') === tabList && item.getClientRects().length && !item.closest('[inert]')) : [];
             if (tabs.length > 1) {
                 const orientation = getTabOrientation(tabList);
                 const rtl = getComputedStyle(tabList).direction === 'rtl';
@@ -141,7 +145,7 @@ export function installKeyboardNavigation(root = document) {
         const dialog = getOpenDialog();
         if (!dialog) return;
         const focusable = [...dialog.querySelectorAll(FOCUSABLE_SELECTOR)]
-            .filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+            .filter(available);
         if (!focusable.length) {
             event.preventDefault();
             dialog.setAttribute('tabindex', '-1');
@@ -163,7 +167,7 @@ export function installKeyboardNavigation(root = document) {
     const handleFocus = event => {
         const dialog = getOpenDialog();
         if (dialog && !dialog.contains(event.target)) {
-            const first = dialog.querySelector(FOCUSABLE_SELECTOR);
+            const first = [...dialog.querySelectorAll(FOCUSABLE_SELECTOR)].find(available);
             first?.focus();
         }
     };

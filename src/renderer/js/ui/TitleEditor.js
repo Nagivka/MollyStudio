@@ -1,4 +1,3 @@
-import {exportTitleModel} from './TitleModelExporter.js';
 import {titleControlAvailability} from '../core/TitleControls.mjs';
 import TitleRenderer from '../graphics/TitleRenderer.js';
 import TitleViewport from './TitleViewport.js';
@@ -581,5 +580,4 @@ export default class TitleEditor {
         const target=[...tree.children].find(row=>row.dataset.sceneNode===next);target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest',inline:'nearest'});
     }
 
-    exportModel(){return exportTitleModel(this);}
 }

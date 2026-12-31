@@ -42,7 +42,13 @@ export default class ItemsPanel {
         this.setupEventDelegation();
         this.renderCategories();
         this.setupListeners();
-        this.renderItems();
+        // The catalog is below the inspector and hidden in generator projects.
+        if (this.panelElement && typeof IntersectionObserver !== 'undefined') {
+            this.startObserver = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) this.renderItems();
+            }, {rootMargin:'160px'});
+            this.startObserver.observe(this.panelElement);
+        } else this.renderItems();
     }
 
     setupEventDelegation() {
@@ -206,6 +212,8 @@ export default class ItemsPanel {
     }
 
     renderItems() {
+        this.startObserver?.disconnect();
+        this.startObserver = null;
         if (!this.gridElement) return;
         const generation=this.renderGeneration=(this.renderGeneration||0)+1;
         this._itemObserver?.disconnect();

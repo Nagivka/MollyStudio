@@ -85,9 +85,16 @@ export default class History {
         this.undoStack.push(command);
         this.redoStack = [];
 
-        while (this.undoStack.length > this.limit || this.getUndoMemoryBytes() > this.memoryBudgetBytes) {
-            this.undoStack.shift();
+        // Keep the longest affordable suffix. Count shared buffers just once
+        // instead of walking the whole stack again for every evicted entry.
+        const seen = new Set();
+        let used = 0, start = this.undoStack.length;
+        while (start > 0 && this.undoStack.length - start < this.limit) {
+            used += estimateCommandBytes(this.undoStack[start - 1], seen);
+            if (used > this.memoryBudgetBytes) break;
+            start--;
         }
+        if (start) this.undoStack.splice(0, start);
         this.notifyChanged();
         return true;
     }
@@ -271,7 +278,7 @@ export function estimateCommandBytes(command, seen = new Set()) {
         seen.add(value);
         return 32 + Object.entries(value).reduce((bytes, [key, item]) => bytes + key.length * 2 + countStructured(item), 0);
     };
-    for (const field of ['before', 'after', 'oldTextData', 'newTextData', 'oldFX', 'newFX']) total += countStructured(command[field]);
+    for (const field of ['before', 'after', 'oldTextData', 'newTextData', 'oldFX', 'newFX', 'oldValue', 'newValue']) total += countStructured(command[field]);
     for (const child of command.commands || []) total += estimateCommandBytes(child, seen);
     if (Array.isArray(command?.oldLayers)) {
         const current = new Set(command.newLayers || []);

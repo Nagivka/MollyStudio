@@ -65,6 +65,17 @@ const minimum={launcher:[900,600],canvas:[900,600],gui:[900,600],prefix:[900,600
                 if(after.width<=before.width+30||await win.page.locator('#workspace').evaluate(node=>node.clientWidth<200))throw Error('Grid layout broke inspector resizing');
                 const persisted=await win.page.evaluate(()=>Number(localStorage.getItem('molly_panel_width')));
                 if(Math.abs(persisted-after.width)>2)throw Error('Inspector width was not persisted');
+                const separator = win.page.locator('#right-panel-resizer');
+                await separator.press('ArrowLeft');
+                await separator.press('Shift+ArrowRight');
+                await settle(win);
+                if (Math.abs((await win.page.locator('#main-right-panel').boundingBox()).width - persisted - 7) > 1 ||
+                    Number(await separator.getAttribute('aria-valuenow')) !== persisted + 7) throw Error('Inspector keyboard step or accessible width');
+                await separator.press('Home');
+                if (await separator.getAttribute('aria-valuenow') !== await separator.getAttribute('aria-valuemin')) throw Error('Inspector minimum');
+                await separator.press('Enter');
+                await settle(win);
+                if (await win.page.evaluate(() => localStorage.getItem('molly_panel_width') !== null)) throw Error('Inspector auto size reset');
                 const tab = win.page.locator('.doc-tab').first();
                 const tabWidth = (await tab.boundingBox()).width;
                 await win.page.locator('.tabs-resizer').press('ArrowRight');

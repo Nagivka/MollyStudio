@@ -269,6 +269,7 @@ class DiscordRPC extends EventEmitter {
                         start: startSec
                     } : undefined,
                     assets: Object.keys(assets).length > 0 ? assets : undefined,
+                    buttons: [{label: 'Скачать MollyStudio', url: 'https://github.com/Nagivka/MollyStudio-Releases/releases/latest'}],
                     instance: true
                 } : null
             },

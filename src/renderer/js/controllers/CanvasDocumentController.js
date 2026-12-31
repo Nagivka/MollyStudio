@@ -208,55 +208,6 @@ async exportPNG() {
         this.showToast(`Экспорт: ${safeName}`, 'image');
     }
 
-async exportActiveLayerPNG() {
-        if (this.tools?.finishDocument({ preserveSelection: true }) === false) return;
-        const active = this.layerManager.getActiveLayer();
-        if (!active) return;
-        let dataUrl = this.renderer.exportLayerToPNG(active.id);
-        if (!dataUrl) return;
-        try {
-            dataUrl = await preparePngExport(dataUrl, { scale: this.settingsManager?.get('exportScale') || 1, trim: this.settingsManager?.get('exportTrim') === true });
-        } catch (error) { this.showToast(error.message, 'error'); return; }
-
-        const safeName = (active.name || 'layer').replace(/[\\/:*?"<>|]/g, '_') + '.png';
-
-        if (window.desktopAPI) {
-            const bridge = window.DesktopBridge || window.desktopAPI;
-            try {
-                const result = await bridge.showSaveDialog({
-                    title: 'Экспорт активного слоя в PNG',
-                    defaultPath: safeName,
-                    filters: [
-                        { name: 'PNG Image (*.png)', extensions: ['png'] },
-                        { name: 'All Files (*.*)', extensions: ['*'] }
-                    ]
-                });
-                if (!result.canceled && result.filePath) {
-                    if (window.DesktopBridge?.exportPng) {
-                        await window.DesktopBridge.exportPng(result.filePath, dataUrl);
-                    } else if (window.desktopAPI?.writeFile) {
-                        const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '');
-                        await window.desktopAPI.writeFile(result.filePath, base64Data, 'base64');
-                    }
-                    this.showToast(`Экспортирован слой: ${safeName}`, 'image');
-                    return;
-                }
-                return;
-            } catch (err) {
-                console.error('Ошибка экспорта слоя в PNG:', err);
-                this.showToast('Ошибка при экспорте слоя!', 'error');
-                return;
-            }
-        }
-
-        // Web fallback
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = safeName;
-        a.click();
-        this.showToast(`Экспорт слоя: ${safeName}`, 'image');
-    }
-
     clearActiveLayer() {
         if(this.tools.finishDocument({preserveSelection:true})===false)return false;
         const layer = this.layerManager.getActiveLayer();

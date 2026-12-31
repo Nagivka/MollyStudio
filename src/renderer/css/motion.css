@@ -49,7 +49,7 @@
 :root:not(.no-animations) .launcher-home .launcher-utilities { animation-delay: 90ms; }
 :root:not(.no-animations) .launcher-home .launcher-recent-panel { animation-delay: 130ms; }
 :root:not(.no-animations) :is(.md-btn, .md-icon-btn, .m3-segment-item, .m3-chip, .settings-tab-btn, .ui-disclosure-trigger) {
-    transition: background-color 180ms var(--ui-enter-easing), color 180ms var(--ui-enter-easing), border-color 180ms var(--ui-enter-easing), box-shadow 180ms var(--ui-enter-easing), scale 160ms var(--ui-enter-easing);
+    transition: border-radius var(--md-motion-duration-short) var(--ui-enter-easing), background-color 180ms var(--ui-enter-easing), color 180ms var(--ui-enter-easing), border-color 180ms var(--ui-enter-easing), box-shadow 180ms var(--ui-enter-easing), scale 160ms var(--ui-enter-easing);
 }
 :root:not(.no-animations) :is(.md-btn, .md-icon-btn, .m3-segment-item, .m3-chip, .ui-disclosure-trigger):active:not(:disabled) { scale: .97; }
 :is(.settings-win-sidebar, .settings-win-content-wrap, .md-panel, #prefix-editor, .utility-dialog) {

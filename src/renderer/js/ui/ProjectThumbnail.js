@@ -47,7 +47,8 @@ export async function createProjectThumbnail(project) {
         for (const layer of project.layers) if (layer.isGroup || layer.type === 'group') prepared.push({ ...layer, width: layer.width || dimensions.width, height: layer.height || dimensions.height });
 
         for (const layer of project.layers || []) {
-            if (!layer || layer.isGroup || layer.type === 'group' || !layerState(layer,byId).visible || !layer.dataUrl) continue;
+            if (!layer || layer.isGroup || layer.type === 'group') continue;
+            if(!layerState(layer,byId).visible||!layer.dataUrl){prepared.push({...layer,visible:false});continue;}
 
             let effectLayer;
             try {

@@ -117,6 +117,7 @@ const api = {
     checkForUpdates: () => call('update-check'),
     downloadUpdate: () => call('update-download'),
     cancelUpdateDownload: () => call('update-cancel'),
+    rollbackUpdate: () => call('update-rollback'),
     installUpdate: () => call('update-install'),
     configureUpdates: data => call('update-configure', data),
     onUpdateStatus: callback => listen('update-status', callback),

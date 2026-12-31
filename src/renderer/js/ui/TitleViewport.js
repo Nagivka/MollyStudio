@@ -20,10 +20,17 @@ export default class TitleViewport {
         </div><div class="title-viewport-stage" tabindex="0"><div class="title-output-frame" hidden></div><svg class="title-gizmo" aria-hidden="true"></svg><output class="title-drag-readout" hidden></output></div><p class="title-navigation-hint"></p>`;
         const workspace=document.getElementById('workspace');workspace.append(this.element);
         this.stage=this.element.querySelector('.title-viewport-stage');
-        this.stage.prepend(editor.renderer.canvas);editor.renderer.canvas.className='title-webgl-canvas';
+        // Windows WebKit can return valid WebGL pixels but omit the layer from
+        // composition. Present the same frame at native resolution on that port.
+        // Electron and other ports attach the WebGL surface directly.
+        const windowsWebKit = navigator.platform === 'Win32' && navigator.vendor === 'Apple Computer, Inc.';
+        this.presentation = windowsWebKit ? document.createElement('canvas').getContext('2d') : null;
+        const surface = this.presentation?.canvas || editor.renderer.canvas;
+        surface.className = 'title-webgl-canvas';
+        this.stage.prepend(surface);
         editor.renderer.canvas.addEventListener('webglcontextlost',()=>{if(editor.project())editor.showGraphicsError(Error('3D-контекст временно недоступен.'));});
         editor.renderer.canvas.addEventListener('webglcontextrestored',()=>{this.redraw();});
-        bindAttribute(editor.renderer.canvas,'aria-label','Объёмная сцена надписи');bindAttribute(this.element.querySelector('[data-title-fit]'),'title','Сбросить камеру');
+        bindAttribute(surface,'aria-label','Объёмная сцена надписи');bindAttribute(this.element.querySelector('[data-title-fit]'),'title','Сбросить камеру');
         bindAttribute(this.element.querySelector('[data-title-fit]'),'aria-label','Сбросить камеру');
         bindAttribute(this.stage,'aria-label','3D-вид надписи');
         for(const [id,,label] of modes){const button=this.element.querySelector(`[data-title-mode="${id}"]`);bindAttribute(button,'aria-label',label);bindAttribute(button,'title',label);}
@@ -81,6 +88,14 @@ export default class TitleViewport {
             const settings=this.editor.app.settingsManager;
             const debug=state.view==='edit'&&settings.get('developerUnlocked')&&settings.get('developerTitleMesh');
             this.editor.renderer.drawViewport({...project.titleData,yaw:state.yaw,pitch:state.pitch,zoom:state.zoom,cameraTarget:state.target},box.width*ratio,box.height*ratio,state.view==='edit'?state:null,state.view==='edit'?state.selection:null,debug);
+            if (this.presentation) {
+                const source = this.editor.renderer.canvas;
+                const target = this.presentation.canvas;
+                if (target.width !== source.width) target.width = source.width;
+                if (target.height !== source.height) target.height = source.height;
+                this.presentation.globalCompositeOperation = 'copy';
+                this.presentation.drawImage(source, 0, 0);
+            }
             if(!this.editor.panel.querySelector('[data-title-retry]').hidden)this.editor.syncRenderStatus();
             this.drawGizmo(box);
             const plan=this.editor.renderer.lastPlan,frame=plan.frame;this.outputFrame.hidden=!frame;

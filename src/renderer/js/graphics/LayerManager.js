@@ -38,7 +38,7 @@ export default class LayerManager {
     }
 
     canAllocateLayers(count=1, pixels=count*this.config.width*this.config.height) {
-        const used=this.layers.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
+        const used=this.layers.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.smart?layer.smart.w*layer.smart.h:0)+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
         if(this.layers.length+count<=MAX_PROJECT_LAYERS&&used+pixels<=MAX_PROJECT_PIXEL_COUNT)return true;
         globalThis.window?.mollyEditor?.showToast?.('Слишком много слоёв или исходных изображений. Уменьшите холст либо объедините слои.', 'error');
         return false;
@@ -376,14 +376,14 @@ export default class LayerManager {
             }
         }
         const originals = this.layers.filter(layer => included.has(layer.id));
-        const pixels=originals.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
+        const pixels=originals.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.smart?layer.smart.w*layer.smart.h:0)+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
         if(!this.canAllocateLayers(originals.length,pixels))return null;
         const copies = new Map();
         try {
             for (const layer of originals) {
                 const copy = new Layer(`layer_${crypto.randomUUID()}`, `${layer.name} копия`, layer.width, layer.height, layer.type);
                 copies.set(layer.id, copy);
-                Object.assign(copy, { visible: layer.visible, locked: layer.locked, alphaLocked: layer.alphaLocked,
+                Object.assign(copy, { frameTicks:layer.frameTicks,frameTrack:layer.frameTrack,frameGap:layer.frameGap,frameOrder:layer.frameOrder,clipped:layer.clipped,smart:layer.smart,adjustment:layer.adjustment,visible: layer.visible, locked: layer.locked, alphaLocked: layer.alphaLocked,
                     opacity: layer.opacity, blendMode: layer.blendMode, isGroup: layer.isGroup, expanded: layer.expanded,
                     colorLabel: layer.colorLabel,
                     shapeData: layer.shapeData ? { ...layer.shapeData } : null, objectType: layer.objectType,
@@ -418,7 +418,7 @@ export default class LayerManager {
         const upperLayer = this.layers[index];
         const lowerLayer = this.layers[index - 1];
 
-        if (upperLayer.isBase || lowerLayer.isBase || upperLayer.isGroup || lowerLayer.isGroup
+        if (lowerLayer.clipped || lowerLayer.adjustment || upperLayer.adjustment || lowerLayer.smart || upperLayer.isBase || lowerLayer.isBase || upperLayer.isGroup || lowerLayer.isGroup
             || upperLayer.groupId !== lowerLayer.groupId || !this.isEditable(upperLayer) || !this.isEditable(lowerLayer)) return null; // Don't merge into locked base or groups
 
         const composite = document.createElement('canvas');

@@ -2,6 +2,8 @@ import {normalizePrefixBlock} from './PrefixDocument.mjs';
 
 const design=(id,name,category,backgroundColors,textColor,extras={})=>Object.freeze({id,name,category,fields:{background:'gradient',backgroundColors,backgroundAngle:90,textMode:'solid',textColors:[textColor],autoShade:true,tintedBorder:true,bevel:true,borderWidth:1,radiusTopLeft:1,radiusTopRight:1,radiusBottomLeft:1,radiusBottomRight:1,paddingX:3,paddingY:2,textShadow:true,textShadowMode:'auto',textShadowDarkness:75,textShadowX:1,textShadowY:1,textShadowOpacity:100,shadow:false,...extras}});
 export const PREFIX_DESIGNS=Object.freeze([
+    design('molly-badge','MollyPrefixes · Плашка','MollyPrefixes',['#AAAAAA','#EEEEEE'],'#FFFFFF',{textShadow:false}),
+    design('molly-outline','MollyPrefixes · Рамка','MollyPrefixes',['#858585'],'#FFFFFF',{background:'solid',autoShade:false,borderColor:'#D0D0D0',bevel:false,textShadow:false}),
     design('gold','Королевское золото','Объёмные',['#A94E0C','#FFD85C'],'#FFF8D9'),
     design('diamond','Алмаз','Объёмные',['#087C9A','#8BF4FF'],'#EDFFFF'),
     design('emerald','Изумруд','Объёмные',['#12643E','#74DE87'],'#F1FFE4'),

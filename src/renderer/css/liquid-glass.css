@@ -1,0 +1,119 @@
+/* Opt-in window controls. Never sample the document or its previews. */
+@supports (backdrop-filter:blur(1px)) {
+    :root[data-liquid-glass]:not([data-theme*="minecraft"]) {
+        --glass-edge:color-mix(in srgb,var(--md-on-surface) 22%,transparent);
+        --glass-density:78%;
+        --glass-highlight:#ffffff16;
+        --glass-blur:blur(18px) saturate(1.35);
+        --glass-depth:inset 0 1px 0 #ffffff38,inset 1px 0 0 #ffffff15,inset 0 -1px 0 #00000028,0 6px 18px #00000018;
+        &[data-theme^="light"]{--glass-density:82%;--glass-highlight:#ffffff38;--glass-edge:#ffffffa6;--glass-depth:inset 0 1px 0 #ffffffd9,inset 1px 0 0 #ffffff70,inset 0 -1px 0 #00000012,0 6px 18px #23304716;}
+        --glass-sheen:none;
+        --md-shape-corner-input:10px;
+        --md-shape-corner-panel:18px;
+        --md-shape-corner-dialog:24px;
+        --ui-selection:color-mix(in srgb,var(--md-primary) 19%,var(--md-surface-container));
+        --ui-on-selection:var(--md-on-surface);
+        --ui-enter-easing:cubic-bezier(.25,.8,.25,1);
+        & :is(.top-bar,.options-bar,.toolbar,.bottom-status-bar,.settings-win-sidebar,.settings-win-footer,
+               .menu-dropdown,.m3-layer-context-menu,.tool-popover,.buttons-sidebar,#prefix-editor,#title-editor,
+               .md-panel,.m3-recent-card,dialog,.modal,.md-btn,.m3-btn,.md-icon-btn,.doc-tab,.settings-tab-btn) {
+            --glass-sheen:radial-gradient(ellipse at var(--glass-light-x,25%) var(--glass-light-y,0%),var(--glass-highlight),transparent 72%),linear-gradient(155deg,#ffffff12,transparent 38%,transparent 72%,#ffffff08);
+        }
+        & :is(.md-btn.primary,.md-btn-primary,.m3-btn-primary) { --glass-highlight:#ffffff12; }
+        & .right-panel {background:var(--md-surface-container-lowest);border-color:transparent}
+        & .md-panel-header {background:transparent;border-color:var(--glass-edge)}
+        & .md-panel-header:hover {background:var(--md-state-hover)}
+        & :is(.md-panel,.menu-dropdown,dialog,.settings-win-sidebar,.new-win-card) {
+            border-color:var(--glass-edge);
+            border-radius:20px;
+        }
+        & :is(.menu-dropdown,.m3-layer-context-menu,.tool-popover) {
+            --glass-blur:blur(24px) saturate(1.55);
+            --glass-depth:inset 0 1px 0 #ffffff66,inset 0 -1px 0 var(--glass-edge),0 10px 36px #11182736;
+        }
+        & :is(.menu-dropdown,.m3-layer-context-menu) [role=menuitem]:is(:hover,:focus-visible) {
+            color:var(--md-on-primary);
+            background:var(--md-primary);
+        }
+        & :is(.studio-dialog,.dock-float,.menu-dropdown,.tool-popover,.m3-layer-context-menu){
+            --glass-density:72%;
+            --glass-highlight:#ffffff2b;
+            --glass-depth:inset 0 1px 0 #ffffff88,inset 1px 0 0 #ffffff32,inset 0 -1px 0 #0002,0 10px 28px #0003;
+            backdrop-filter:var(--studio-lens,blur(13px)) saturate(1.4);
+        }
+        & .toolbar {border-color:var(--glass-edge)}
+        & .launcher-home {
+            background-image:radial-gradient(ellipse at 12% 5%,color-mix(in srgb,var(--md-primary) 22%,transparent),transparent 60%),radial-gradient(ellipse at 92% 80%,color-mix(in srgb,var(--md-tertiary) 17%,transparent),transparent 60%);
+        }
+        & :is(.top-bar,.options-bar,.toolbar,.bottom-status-bar,.settings-win-sidebar,.settings-win-footer,.menu-dropdown,.m3-layer-context-menu,.tool-popover,.buttons-sidebar,#prefix-editor,#title-editor,.md-panel,dialog,.modal) {
+            background-color:color-mix(in srgb,var(--md-surface-container) var(--glass-density),transparent);
+            background-image:var(--glass-sheen);
+            box-shadow:var(--glass-depth);
+        }
+        /* Filters create a containing block for fixed descendants. Keep them off
+           toolbars, inspectors and dialogs containing viewport-positioned menus. */
+        & :is(.menu-dropdown,.m3-layer-context-menu,.tool-popover,.settings-win-sidebar,.settings-win-footer) {
+            backdrop-filter:var(--glass-blur);
+        }
+        & .launcher-home .m3-recent-card {
+            /* Recovery cards have a legacy !important background shorthand. */
+            background-color:color-mix(in srgb,var(--md-surface-container-low) 72%,transparent)!important;
+            background-image:var(--glass-sheen)!important;
+            border-color:var(--glass-edge);
+            box-shadow:inset 0 1px 0 #ffffff45,inset 1px 0 0 #ffffff12,inset 0 -1px 0 #00000030,0 8px 24px #00000020;
+        }
+        & .launcher-home .m3-recent-card:hover {
+            background-color:color-mix(in srgb,var(--md-surface-container-high) 82%,transparent)!important;
+            box-shadow:inset 0 1px 0 #ffffff60,inset 1px 0 0 #ffffff20,0 12px 30px #00000028;
+        }
+        /* Depth belongs to the panel. Resting navigation items remain flat. */
+        & :is(.md-btn,.m3-btn,.doc-tab.active,.settings-tab-btn.active) {
+            background-image:var(--glass-sheen);
+            box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -1px 0 #00000015;
+        }
+        & :is(.md-btn,.m3-btn,.md-icon-btn,.doc-tab,.settings-tab-btn):hover:not(:disabled) {
+            background-image:var(--glass-sheen);
+        }
+        & :is(.doc-tab,.settings-tab-btn,.tool-btn,.m3-segment-item) {
+            border-radius:var(--md-shape-corner-full);
+        }
+        & :is(.tool-btn.active,.settings-tab-btn.active,.doc-tab.active,.m3-segment-item.active) {
+            color:var(--ui-on-selection);
+            background-color:var(--ui-selection);
+            border-color:var(--glass-edge);
+        }
+        & .settings-tab-btn.active i { color:inherit; }
+        & .settings-group { background:var(--md-surface-container-low); box-shadow:none; }
+
+        /* Blur bounded, floating surfaces only. Ancestors of fixed menus and
+           the document canvas never become filter containing blocks. */
+        & .launcher-home .m3-recent-card{backdrop-filter:blur(10px) saturate(1.25);}
+        & :is(.md-btn,.m3-btn,.md-icon-btn,.doc-tab,.settings-tab-btn):disabled{backdrop-filter:none;background-image:none;box-shadow:none;}
+    }
+    @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+        :root[data-liquid-glass]:not([data-theme*="minecraft"]) {
+            & :is(.top-bar,.options-bar,.toolbar,.bottom-status-bar,.settings-win-sidebar,.settings-win-footer,.menu-dropdown,.m3-layer-context-menu,.tool-popover,.buttons-sidebar,#prefix-editor,#title-editor,.md-panel,dialog,.modal) {
+                backdrop-filter:none;background-color:var(--md-surface-container);
+            }
+            & .launcher-home .m3-recent-card {background-color:var(--md-surface-container)!important;}
+            & :is(.md-btn,.m3-btn,.md-icon-btn,.doc-tab,.settings-tab-btn){backdrop-filter:none;}
+            & :is(.md-btn.outlined:not([aria-pressed="true"]),.md-btn.flat,.md-icon-btn,.doc-tab:not(.active),.settings-tab-btn:not(.active)){background-color:var(--md-surface-container);}
+
+        }
+    }
+    @media (prefers-contrast:more), (forced-colors:active) {
+        :root[data-liquid-glass]:not([data-theme*="minecraft"]) {
+            & .launcher-home {background-image:none;}
+            & .launcher-home .m3-recent-card {background-image:none!important;box-shadow:none;}
+            & :is(.md-btn,.m3-btn,.md-icon-btn,.doc-tab,.settings-tab-btn,.md-panel,dialog,.modal,
+                   .top-bar,.options-bar,.toolbar,.bottom-status-bar,.settings-win-sidebar,.settings-win-footer,
+                   .menu-dropdown,.tool-popover,.m3-layer-context-menu,.buttons-sidebar,#prefix-editor,#title-editor) {
+                background-image:none; box-shadow:none; backdrop-filter:none;
+            }
+        }
+    }
+    /* The recent-project section is a layout grid, never one large glass sheet. */
+    :root[data-liquid-glass]:not([data-theme*="minecraft"]) .launcher-home .launcher-recent-panel {
+        background:transparent;box-shadow:none;backdrop-filter:none;
+    }
+}

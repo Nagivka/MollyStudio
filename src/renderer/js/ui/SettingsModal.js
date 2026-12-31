@@ -1,3 +1,4 @@
+import { showToast } from './Toast.js';
 import {revealTheme} from './VisualEffects.js';
 import {uiSounds} from './UISounds.js';
 import {openDiagnostics} from './DiagnosticsDialog.js';
@@ -685,13 +686,12 @@ export default class SettingsModal {
             const controls=document.createElement('div');controls.className='settings-group';
             controls.innerHTML=`<div class="settings-group-title">${labelHTML('Эффекты интерфейса')}</div>${[['clickEffectsEnabled','Отклик на нажатие'],['animatedAccentsEnabled','Анимированные акценты'],['cardMotionEnabled','Движение карточек'],['themeTransitionsEnabled','Переход между темами'],['saveFeedbackEnabled','Подтверждение сохранения']].map(([key,label])=>`<label class="md-switch" style="display:flex;margin-block:12px"><input type="checkbox" data-ui-effect="${key}" ${this.settings.get(key)?'checked':''}><span class="md-switch-track"><span class="md-switch-thumb"></span></span><span class="md-switch-label">${labelHTML(label)}</span></label>`).join('')}`;
             controls.querySelectorAll('[data-ui-effect]').forEach(input=>input.addEventListener('change',()=>this.settings.set(input.dataset.uiEffect,input.checked)));sec.prepend(controls);
-            this.disposeGlass=renderLiquidGlassSettings(controls,this.settings);
             const seasonal=document.createElement('label');seasonal.className='md-switch';seasonal.style.cssText='display:flex;margin-block:16px';
             seasonal.innerHTML=`<input type="checkbox" id="setting-seasonal-details" ${this.settings.get('seasonalDetailsEnabled')?'checked':''}><span class="md-switch-track"><span class="md-switch-thumb"></span></span><span class="md-switch-label">${labelHTML('Праздничные детали')}</span>`;
             seasonal.querySelector('input').addEventListener('change',event=>this.settings.set('seasonalDetailsEnabled',event.target.checked));controls.append(seasonal);
             const profile=document.createElement('label');profile.className='prop-field-block';profile.innerHTML=`${labelHTML('Набор звуков')}<select class="md-select" id="setting-ui-sound-profile">${[['auto','По теме'],['soft','Мягкие'],['pixel','Пиксельные']].map(([key,label])=>`<option value="${key}">${labelHTML(label)}</option>`).join('')}</select>`;
             soundGroup.append(profile);const select=profile.querySelector('select');select.value=this.settings.get('uiSoundProfile');select.addEventListener('change',()=>this.settings.set('uiSoundProfile',select.value));
-        }else{soundGroup.remove();animationGroup.querySelector('#setting-animations-toggle').closest('.settings-col').remove();bindText(animationGroup.querySelector('.settings-group-title'),'Плотность интерфейса');}
+        }else{this.disposeGlass=renderLiquidGlassSettings(sec,this.settings);soundGroup.remove();animationGroup.querySelector('#setting-animations-toggle').closest('.settings-col').remove();bindText(animationGroup.querySelector('.settings-group-title'),'Плотность интерфейса');}
     }
 
     // =========================================================================
@@ -994,6 +994,9 @@ export default class SettingsModal {
                 <div class="settings-group-title">Discord Rich Presence</div>
                 <div class="settings-group-desc"><!--i18n-->Трансляция вашей активности, редактируемого проекта и инструмента в Discord</div>
 
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+                    <a class="md-btn tonal m3-bubble-action" href="https://discord.com/download" target="_blank" rel="noopener noreferrer"><i class="material-symbols-rounded" aria-hidden="true">download</i><span><!--i18n-->Скачать Discord</span></a>
+                </div>
                 <!-- Live Status Card -->
                 <div class="discord-status-card" id="discord-live-card">
                     <div class="discord-status-badge">
@@ -1215,23 +1218,6 @@ export default class SettingsModal {
     }
 
     showToast(text) {
-        let container = document.getElementById('toast-container');
-        if (!container) {
-            container = document.createElement('div');
-            container.id = 'toast-container';
-            container.className = 'toast-container';
-            document.body.appendChild(container);
-        }
-
-        const toast = document.createElement('div');
-        toast.className = 'md-toast';
-        toast.innerHTML = `<i class="material-symbols-rounded toast-icon">info</i><span>${labelHTML(text)}</span>`;
-        container.appendChild(toast);
-
-        requestAnimationFrame(() => toast.classList.add('show'));
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 250);
-        }, 3200);
+        return showToast(text, 'info', 3200);
     }
 }

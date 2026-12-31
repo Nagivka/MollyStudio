@@ -1,13 +1,12 @@
 {
   "name": "mollystudio",
-  "version": "1.4.6",
+  "version": "1.5.0",
   "description": "Редактор Minecraft GUI, пиксельной графики и префиксов",
   "homepage": "https://github.com/Nagivka/MollyStudio-Releases",
   "author": "nagivka",
   "desktopName": "mollystudio.desktop",
   "license": "MIT",
   "scripts": {
-    "test:basement": "node scripts/run-electron-check.cjs scripts/basement-scenarios.cjs",
     "test:developer-settings": "node scripts/run-electron-check.cjs scripts/developer-settings-scenarios.cjs",
     "start": "node scripts/start-electron.cjs",
     "test": "node scripts/run-unit.cjs",
@@ -78,6 +77,7 @@
     "test:visual:components": "node scripts/run-electron-check.cjs scripts/visual-components.cjs",
     "test:visual:interactions": "node scripts/run-electron-check.cjs scripts/visual-interactions.cjs",
     "test:fonts": "node scripts/run-electron-check.cjs scripts/font-subset-scenarios.cjs",
+    "test:workbench": "node scripts/run-electron-check.cjs scripts/workbench-scenarios.cjs",
     "test:glass": "node scripts/run-electron-check.cjs scripts/liquid-glass-scenarios.cjs",
     "test:glass:audit": "node scripts/run-electron-check.cjs scripts/liquid-glass-audit.cjs",
     "test:glass:launcher": "node scripts/run-electron-check.cjs scripts/liquid-glass-launcher.cjs",
@@ -100,7 +100,10 @@
     "test:titles:unavailable": "node scripts/run-electron-check.cjs scripts/title-edge-scenarios.cjs --without-webgl",
     "test:soak": "node scripts/run-electron-check.cjs scripts/editor-soak-scenarios.cjs",
     "test:installed-sandbox:prepare": "node scripts/prepare-installed-sandbox.cjs",
-    "test:installed-sandbox:verify": "node scripts/verify-installed-sandbox.cjs"
+    "test:installed-sandbox:verify": "node scripts/verify-installed-sandbox.cjs",
+    "rollback:prepare": "node scripts/prepare-rollback.cjs",
+    "test:studio-suite": "node scripts/run-electron-check.cjs scripts/studio-suite-scenarios.cjs",
+    "test:editing-library": "node scripts/run-electron-check.cjs scripts/editing-library-scenarios.cjs"
   },
   "keywords": [
     "minecraft",

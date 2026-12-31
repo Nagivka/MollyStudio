@@ -1,6 +1,7 @@
 import {currentPlatform,shortcutLabel} from './Platform.mjs';
 const entry=(id,label,category,key,...aliases)=>Object.freeze({id,label,category,keys:[key,...aliases]});
 export const SHORTCUT_COMMANDS=Object.freeze([
+    entry('studio-commands','Палитра команд','Вид','Ctrl+KeyK'),
     entry('file-new','Новый проект','Файл','Ctrl+KeyN'),entry('file-open','Открыть проект','Файл','Ctrl+KeyO'),
     entry('file-save','Сохранить','Файл','Ctrl+KeyS'),entry('file-save-as','Сохранить как','Файл','Ctrl+Shift+KeyS'),
     entry('file-export-png','Экспорт','Файл','Ctrl+Shift+KeyE'),entry('file-home','Главное меню','Файл','Home'),

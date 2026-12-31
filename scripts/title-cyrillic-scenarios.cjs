@@ -1,5 +1,5 @@
 const fs=require('node:fs/promises'),path=require('node:path');
-const {app,root,profile,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
+const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
 (async()=>{let win;try{
  await ready();win=makeWindow(1280,900);await win.loadFile(path.join(root,'src/renderer/editor.html'),{query:{new:'true',type:'title',name:'Native Cyrillic QA'}});await settle(win);
  const result=await win.page.evaluate(async()=>{
@@ -20,7 +20,7 @@ const {app,root,profile,ready,makeWindow,settle}=require('./lib/electron-harness
   a.settingsManager.set('language','en');await field('[data-title-language="0"]','ru');
   expect(e.panel.querySelector('[data-title-field="text"]').getAttribute('aria-invalid')==='true'&&data().text==='HELLO','An incompatible explicit language preserves the draft and previous complete document');
   expect(e.panel.querySelector('.title-warning').textContent.includes('Russian'),'Language validation messages translate the language name with the interface');a.settingsManager.set('language','ru');
-  expect(e.commitPendingEdit()===false&&await e.exportModel()===false,'Invalid row languages block saving and model export');
+  expect(e.commitPendingEdit()===false,'Invalid row languages block saving');
   await text('ПРИВЕТ');expect(data().rowLanguages[0]==='ru'&&data().font==='minecraft-five-bold-cyrillic'&&!e.panel.querySelector('[aria-invalid="true"]'),'Correcting the text commits its pending language choice');
   expect(!e.panel.querySelector('[data-title-language="0"] option[value="uk"]'),'Language picker omits Ukrainian');
   await text('ПРИВЕТ\nHELLO\nПРИВЕТ');
@@ -71,15 +71,10 @@ const {app,root,profile,ready,makeWindow,settle}=require('./lib/electron-harness
   const first=context.getImageData(0,0,c.width,c.height).data,second=a.getActiveProject().layers[0].ctx.getImageData(0,0,c.width,c.height).data;let maxRGB=0,maxAlpha=0;
   for(let i=0;i<first.length;i++)if(i%4===3)maxAlpha=Math.max(maxAlpha,Math.abs(first[i]-second[i]));else maxRGB=Math.max(maxRGB,Math.abs(first[i]-second[i]));
   expect(maxRGB<=1&&maxAlpha===0,'Native material pixels and exact alpha survive reopening');
-  expect(await e.exportModel(),'The native model and embedded source atlases export to BBModel');
   await field('[data-title-row]',2);e.openMaterialLibrary('fonts');
   expect(document.querySelectorAll('.title-material-card').length===2&&[...document.querySelectorAll('.title-material-card img')].every(img=>!img.src.includes('/cyrillic/previews/')),'Russian font gallery uses two original previews without generated substitutes');
   return {checks,count,overlays,sheet:sheet.toDataURL(),maxRGB,maxAlpha};
  });
- const file=(await fs.readdir(profile)).find(name=>name.endsWith('-Native Cyrillic QA.bbmodel'));
- if(!file)throw Error('BBModel not saved');const model=JSON.parse(await fs.readFile(path.join(profile,file),'utf8'));
- if(!model.textures.every(t=>t.source.startsWith('data:image/png;base64,'))||!model.textures.some(t=>t.name.includes('cyrillic')))throw Error('Missing embedded native Cyrillic atlas');
- result.checks.push('BBModel embeds native atlases without external files');
  await fs.writeFile(path.join(root,'.test-output/title-native-cyrillic.png'),Buffer.from(result.sheet.split(',')[1],'base64'));delete result.sheet;
  await fs.writeFile(path.join(root,'.test-output/title-native-cyrillic-gallery.png'),(await win.webContents.capturePage()).toPNG());
  if(win.__testErrors.length)throw Error(win.__testErrors.join('\n'));

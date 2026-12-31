@@ -22,11 +22,11 @@ try{
  };
  const menuBefore=await menuPosition();
  settings=makeWindow(960,760,{label:'settings'});await settings.loadFile(path.join(root,'src/renderer/settings.html'));
- await settings.page.click('#settings-tab-effects');
- await settings.page.locator('.liquid-glass-setting .md-switch-track').click();
+ await settings.page.click('#settings-tab-appearance');
+ await settings.page.locator('.sample-glass').click();
  await editor.page.waitForFunction(()=>document.documentElement.hasAttribute('data-liquid-glass'));
  expect(true,'Switch synchronizes to editor');
- await settings.page.reload();await settings.page.click('#settings-tab-effects');
+ await settings.page.reload();await settings.page.click('#settings-tab-appearance');
  expect(await settings.page.locator('#setting-liquid-glass').isChecked(),'Preference survives reloading the settings window');
  const menuAfter=await menuPosition();
  expect(Math.abs(menuBefore.x-menuAfter.x)<1&&Math.abs(menuBefore.y-menuAfter.y)<1,'Glass preserves fixed dropdown origin '+JSON.stringify({menuBefore,menuAfter}));
@@ -43,7 +43,7 @@ try{
  await editor.page.evaluate(()=>mollyEditor.settingsManager.set('theme','dark'));
  await settings.page.waitForFunction(()=>document.documentElement.hasAttribute('data-liquid-glass'));
  expect(await settings.page.locator('#setting-liquid-glass').isChecked(),'Preference restored after Minecraft theme');
- await settings.page.locator('.liquid-glass-setting .md-switch-track').click();
+ await settings.page.locator('.sample-material').click();
  await editor.page.waitForFunction(()=>!document.documentElement.hasAttribute('data-liquid-glass'));
  expect(JSON.stringify(await editor.page.locator('.top-bar').evaluate(node=>({background:getComputedStyle(node).backgroundImage,filter:getComputedStyle(node).backdropFilter})))===JSON.stringify(baseline),'Disabling restores original styles');
  await editor.page.evaluate(()=>document.fonts.ready);await settle(editor);

@@ -26,7 +26,13 @@ function* matchingLayers(layers,x,y,{canPick=()=>true}={}) {
     for(const layer of layerPaintOrder(layers).reverse()){
         if(layer.isBase||!layer.ctx||px<0||py<0||px>=layer.width||py>=layer.height)continue;
         const state=layerState(layer,byId);
-        if(!state.visible||state.locked)continue;
+        if(!state.visible||state.locked||layer.adjustment)continue;
+        if(layer.clipped){
+            const base=layers.slice(0,layers.indexOf(layer)).reverse().find(item=>item.groupId==layer.groupId&&!item.clipped);
+            if(!base||!layerState(base,byId).visible||base.adjustment)continue;
+            const mask=base.hasFX?.()?base.getRenderCanvas().getContext('2d'):base.ctx;
+            if(!mask?.getImageData(px,py,1,1).data[3])continue;
+        }
         const context=layer.hasFX?.()?layer.getRenderCanvas().getContext('2d'):layer.ctx;
         if(context.getImageData(px,py,1,1).data[3]>0&&canPick(layer))yield layer;
     }

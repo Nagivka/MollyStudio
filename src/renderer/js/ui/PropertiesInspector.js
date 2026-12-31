@@ -152,7 +152,7 @@ export default class PropertiesInspector {
         const canTransform=selection?pixelEdit&&!layer.alphaLocked:geometry&&(!text||move.isBatchTarget(layer));
         const objectName=selection?(m.hasFloating()?'Плавающее выделение':'Область выделения'):layer?.name||'';
         get('prop-layer-name').textContent=String(objectName).replace(/\s+/g,' ');get('prop-layer-name').title=objectName;
-        bindText(get('prop-target-type-badge'), selection?'Выделение':spec.label);
+        bindText(get('prop-target-type-badge'), selection?'Выделение':layer?.adjustment?'Коррекция':layer?.smart?'Смарт-объект':spec.label);
         get('prop-target-type-badge').hidden=!layer&&!selection;
         visible(get('prop-title-row'),Boolean(layer||selection));get('prop-title-row').style.display=layer||selection?'flex':'none';
         visible(get('prop-empty-state'),!layer&&!selection);
@@ -203,7 +203,7 @@ export default class PropertiesInspector {
             get('prop-opacity').disabled=appearanceLocked;get('prop-blend').disabled=appearanceLocked;
             get('prop-visible').disabled=!appearanceTargets.length;get('prop-locked').disabled=!appearanceTargets.length;
         }
-        bindText(this.notice, base?'Фон GUI не растягивается как обычный объект.':!layer?'':manager.isInIsolation?.(layer.id)===false?'Объект вне изоляции. Нажмите «Показать всё» в панели слоёв, чтобы редактировать его.':locked?'Объект заблокирован. Снимите блокировку здесь или у родительской группы.':!editable?'Объект скрыт или полностью прозрачен. Настройки отображения остаются доступны.':!box&&!text?(group?'В группе пока нет видимого содержимого.':'На слое пока нет пикселей.') :'');
+        bindText(this.notice, layer?.adjustment?'Изменить коррекцию слоя можно в палитре команд (Ctrl+K).':base?'Фон GUI не растягивается как обычный объект.':!layer?'':manager.isInIsolation?.(layer.id)===false?'Объект вне изоляции. Нажмите «Показать всё» в панели слоёв, чтобы редактировать его.':locked?'Объект заблокирован. Снимите блокировку здесь или у родительской группы.':!editable?'Объект скрыт или полностью прозрачен. Настройки отображения остаются доступны.':!box&&!text?(group?'В группе пока нет видимого содержимого.':'На слое пока нет пикселей.') :'');
         this.notice.hidden=base||!this.notice.textContent;
         if(selection){
             const area=m.selection;this.setValue('prop-pos-x',area.x);this.setValue('prop-pos-y',area.y);this.setValue('prop-size-w',area.width);this.setValue('prop-size-h',area.height);get('prop-dimension-badge').textContent=`${area.width} × ${area.height} px`;

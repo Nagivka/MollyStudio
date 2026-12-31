@@ -25,7 +25,6 @@ const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
   expect(project.titleData.transforms[first.id].position[0]===3&&JSON.stringify(editor.renderer.mesh.nodes.find(n=>n.id===second.id).bounds)===beforeSecond,'Moving one letter leaves the other models in place');
   expect(app.history.undo()&&!project.titleData.transforms[first.id],'Undo restores the object transform');
   expect(app.history.redo()&&project.titleData.transforms[first.id].position[0]===3,'Redo reapplies the independent letter transform');
-  expect(await editor.exportModel(),'A self-contained editable Blockbench model exports through the native save dialog');
   editor.change(data=>{data.transforms[first.id]={...data.transforms[first.id],locked:true};});
   expect(editor.viewport.isLocked(editor.viewport.node()),'Object locking disables scene manipulation');app.history.undo();
   editor.change(data=>{data.transforms[first.id]={...data.transforms[first.id],visible:false};});

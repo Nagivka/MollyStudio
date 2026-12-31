@@ -1,12 +1,14 @@
 /** Stable meanings shared by Material Symbols and the Minecraft pixel aliases. */
 export const ACTION_ICONS = Object.freeze({
+    'studio-commands': 'search',
     'file-home': 'home', 'file-new': 'add_box', 'file-open': 'folder_open',
     'file-save': 'save', 'file-save-as': 'save_as', 'file-template': 'dashboard_customize',
     'file-designs': 'palette', 'file-texture': 'texture',
-    'file-export-png': 'download', 'file-export-layer': 'file_download',
-    'file-export-selected': 'collections', 'file-export-repeat': 'replay',
+    'file-export-png': 'download',
+    'file-export-repeat': 'replay',
     'settings-open': 'settings', 'edit-undo': 'undo', 'edit-redo': 'redo',
     'select-cut': 'content_cut', 'select-copy': 'content_copy', 'select-paste': 'content_paste',
+    'edit-copy-objects': 'content_copy', 'edit-paste-objects': 'content_paste', 'edit-styles': 'palette',
     'edit-clear-layer': 'ink_eraser', 'image-canvas-size': 'aspect_ratio',
     'transform-fliph': 'swap_horiz', 'transform-flipv': 'swap_vert',
     'transform-rotcw': 'rotate_right', 'transform-rotccw': 'rotate_left',

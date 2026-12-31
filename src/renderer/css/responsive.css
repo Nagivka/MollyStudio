@@ -45,6 +45,7 @@
     .workspace-layout > :is(#prefix-editor,#title-editor) { grid-column: 3; }
 }
 .layout-resizer { touch-action: none; user-select: none; }
+.layout-resizer:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -2px; }
 .tabs-resizer, .layers-resizer {
     flex: none;
     position: relative;
@@ -292,6 +293,7 @@ dialog{max-inline-size:calc(100vw - 2 * var(--layout-dialog-gutter));max-block-s
     }
 
     & #prefix-editor .inspector-tabs {
+        margin-inline: 0;
         padding: 8px 0;
         background: var(--md-surface);
     }

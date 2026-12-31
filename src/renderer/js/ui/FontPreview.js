@@ -39,7 +39,7 @@ export function syncFontPreview(select){
             frame=0;
             if(!group.isConnected||!group.checkVisibility())return;
             for(const [button,{source,canvas}] of samples){
-                paintFittedPixelPreview(canvas,source,{region:{x:0,y:0,width:source.width,height:source.height},maxWidth:Math.max(1,button.clientWidth-12),maxHeight:22,maxScale:2});
+                paintFittedPixelPreview(canvas,source,{region:{x:0,y:0,width:source.width,height:source.height},maxWidth:Math.max(1,button.clientWidth-14),maxHeight:22,maxScale:2});
             }
         };
         const schedule=()=>{if(!frame)frame=requestAnimationFrame(render);};
@@ -48,8 +48,13 @@ export function syncFontPreview(select){
         renderer.load().then(()=>{
             if(!group.isConnected)return;
             for(const button of group.children){
-                const {mask}=renderer.textMask({text:'Abc Абв 123',font:button.dataset.fontChoice,letterSpacing:0});
-                const canvas=document.createElement('canvas');canvas.className='bitmap-font-sample';canvas.setAttribute('aria-hidden','true');button.append(canvas);samples.set(button,{source:mask,canvas});
+                const {mask}=renderer.textMask({text:'Ab Аб 12',font:button.dataset.fontChoice,letterSpacing:0});
+                // A one-pixel gutter keeps the first and last strokes visible on light controls.
+                const sample=document.createElement('canvas');
+                sample.width=mask.width+2;
+                sample.height=mask.height+2;
+                sample.getContext('2d',{willReadFrequently:true}).drawImage(mask,1,1);
+                const canvas=document.createElement('canvas');canvas.className='bitmap-font-sample';canvas.setAttribute('aria-hidden','true');button.append(canvas);samples.set(button,{source:sample,canvas});
             }
             schedule();
         }).catch(()=>{});

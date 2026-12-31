@@ -45,8 +45,22 @@ expect(await win.page.evaluate(()=>developerCopied.includes('CANVAS_UPDATED')&&!
 await win.page.locator('[data-developer-sample="title"]').click();
 await home.page.waitForFunction(()=>window.mollyEditor?.getActiveProject()?.type==='title');
 await win.page.locator('label:has([data-developer-setting="developerTitleMesh"])').click();
-await home.page.waitForFunction(()=>mollyEditor.titleEditor.renderer.mesh?.batches.some(batch=>batch.debugEdges?.length));
-expect(true,'3D diagnostic builds the mesh edges');
+await home.page.waitForFunction(()=>mollyEditor.titleEditor.renderer.mesh?.batches.some(batch=>batch.edgeBuffer));
+expect(await home.page.evaluate(()=>{
+    const {renderer,viewport}=mollyEditor.titleEditor,{gl,mesh}=renderer;
+    const saved=gl.getParameter(gl.ARRAY_BUFFER_BINDING);
+    const edges=mesh.batches.map(batch=>batch.edgeBuffer);
+    try{
+        for(const batch of mesh.batches){
+            if(!gl.isBuffer(batch.edgeBuffer))return false;
+            gl.bindBuffer(gl.ARRAY_BUFFER,batch.edgeBuffer);
+            // Each triangle contributes six vertices with 12 floats per vertex.
+            if(gl.getBufferParameter(gl.ARRAY_BUFFER,gl.BUFFER_SIZE)!==batch.vertices.length*3*Float32Array.BYTES_PER_ELEMENT)return false;
+        }
+    }finally{gl.bindBuffer(gl.ARRAY_BUFFER,saved);}
+    viewport.draw();
+    return renderer.mesh.batches.every((batch,i)=>batch.edgeBuffer===edges[i]&&gl.isBuffer(batch.edgeBuffer));
+}),'3D diagnostic keeps the complete edge geometry on the GPU between frames');
 await win.page.locator('[data-developer-action="reset"]').click();
 expect(await win.page.locator('[data-tab="developer"]').count()===1,'Reset keeps the tab unlocked');
 expect(await win.page.locator('[data-developer-holiday]').inputValue()==='auto','Reset restores the automatic holiday');

@@ -49,7 +49,6 @@ const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
   expect(JSON.stringify(data())===before&&!Object.hasOwn(data(),'shapes'),'Opening a legacy file keeps text and drops removed decorative objects');
   expect(e.renderer.mesh.nodes.every(node=>node.id.startsWith('row-')),'The live scene contains only text models');
   expect([...e.panel.querySelector('[data-title-row]').options].every(option=>Number.isInteger(Number(option.value))),'The edit scope contains only the whole title and its rows');
-  expect(await e.exportModel(),'The text scene exports into a self-contained BBModel');
   e.setTab('material');body.scrollTop=body.scrollHeight;e.setTab('settings');
   expect(body.scrollTop===0,'Changing inspector tabs starts at the top of the new section');
   return checks;

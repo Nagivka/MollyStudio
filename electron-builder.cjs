@@ -1,10 +1,15 @@
 module.exports = {
     appId: 'ua.nagivka.mollystudio',
     productName: 'MollyStudio',
-    buildVersion: '1.4.6.0',
+    buildVersion: '1.5.0.0',
     copyright: 'Copyright © 2026 nagivka',
     directories: {output: 'dist'},
-    files: ['src/main/**/*.cjs', 'src/preload/**/*.cjs', 'src/renderer/**/*', 'package.json', '!src/main/test-mode.cjs'],
+    files: ['src/main/**/*.cjs', 'src/preload/**/*.cjs', 'src/renderer/**/*', 'package.json', '!src/main/test-mode.cjs',
+        // Platform packaging icons are read directly by electron-builder.
+        '!src/renderer/assets/images/icon/*.icns',
+        // Generation inputs are already compiled into the renderer catalogs.
+        '!src/renderer/assets/{blocks_minecraft,entities_minecraft,title_generator}/manifest.json',
+        '!src/renderer/assets/title_generator/material-catalog.json'],
     asar: true,
     electronFuses: {
         runAsNode: false,

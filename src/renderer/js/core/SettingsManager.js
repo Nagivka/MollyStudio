@@ -4,7 +4,6 @@ import {syncUISounds} from '../ui/UISounds.js';
 import {syncSeasonalDetails} from '../ui/SeasonalDetails.js';
 import {syncDeveloperMonitor} from '../ui/DeveloperMonitor.js';
 import {installLiquidGlassMotion} from '../ui/LiquidGlassMotion.js';
-import {syncBasementPalette} from '../utils/Palettes.js';
 /**
  * SettingsManager - Pure Material Design 3 Configuration and Dynamic Color Manager.
  * Manages standard themes and the experimental Minecraft dark/light pair,
@@ -28,8 +27,6 @@ export default class SettingsManager {
         this.defaults = {
             theme: 'dark',
             language: 'ru',
-            fontFamily: 'google-sans',
-            accentFontFamily: 'google-sans',
             accentColor: 'auto',
             uiScale: '100%',
             animationsEnabled: true,
@@ -41,7 +38,6 @@ export default class SettingsManager {
             liquidGlassEnabled: false,
             seasonalDetailsEnabled: true,
             developerUnlocked: false,
-            basementPaletteUnlocked: false,
             developerLayoutBounds: false,
             developerWeatherBounds: false,
             developerPerformance: false,
@@ -96,8 +92,6 @@ export default class SettingsManager {
                     this.settings = this.normalizeSettings(data.key === 'all' ? data.settings : { ...this.settings, [data.key]: data.value });
                     this.settings.theme = this.normalizeTheme(this.settings.theme);
                     this.settings.accentColor = this.normalizeAccentColor(this.settings.accentColor);
-                    this.settings.fontFamily = 'google-sans';
-                    this.settings.accentFontFamily = 'google-sans';
                     if (data.key === 'all') {
                         this.applyAll();
                     } else {
@@ -116,8 +110,6 @@ export default class SettingsManager {
                         this.settings = this.normalizeSettings(JSON.parse(e.newValue));
                         this.settings.theme = this.normalizeTheme(this.settings.theme);
                         this.settings.accentColor = this.normalizeAccentColor(this.settings.accentColor);
-                        this.settings.fontFamily = 'google-sans';
-                        this.settings.accentFontFamily = 'google-sans';
                         this.applyAll();
                         this.bus?.emit('SETTINGS_CHANGED', { key: 'all', settings: this.settings });
                     } catch (_) {}
@@ -169,7 +161,6 @@ export default class SettingsManager {
         }
         settings.theme = this.normalizeTheme(settings.theme);
         settings.accentColor = this.normalizeAccentColor(settings.accentColor);
-        settings.fontFamily = settings.accentFontFamily = 'google-sans';
         settings.discordClientId = this.defaults.discordClientId;
         settings.shortcutBindings = normalizeShortcutBindings(values.shortcutBindings);
         return settings;
@@ -200,7 +191,6 @@ export default class SettingsManager {
     }
 
     set(key, value) {
-        if (key === 'fontFamily' || key === 'accentFontFamily') value = 'google-sans';
         if (key === 'theme') value = this.normalizeTheme(value);
         if (key === 'accentColor') value = this.normalizeAccentColor(value);
         if (!Object.hasOwn(this.defaults, key)) return;
@@ -333,7 +323,6 @@ export default class SettingsManager {
     }
 
     apply(key, value) {
-        if(key==='basementPaletteUnlocked')syncBasementPalette(value);
         if(key==='developerUnlocked'||key==='developerWeatherBounds')document.documentElement.classList.toggle('developer-weather-bounds',this.settings.developerUnlocked&&this.settings.developerWeatherBounds);
         if(key==='developerUnlocked'||key==='developerPerformance')syncDeveloperMonitor(this.settings.developerUnlocked&&this.settings.developerPerformance);
         if((key==='developerHoliday'||key==='developerUnlocked')&&!this.applyingAll)syncSeasonalDetails(this.settings);
@@ -377,15 +366,6 @@ export default class SettingsManager {
                 break;
             }
 
-            case 'fontFamily': {
-                root.style.setProperty('--md-sys-font-family', "'Google Sans', sans-serif");
-                break;
-            }
-
-            case 'accentFontFamily': {
-                root.style.setProperty('--md-sys-font-accent', "'Google Sans', sans-serif");
-                break;
-            }
 
             case 'pipetteSampleSize': {
                 const sample = document.getElementById('pipette-sample');

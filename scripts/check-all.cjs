@@ -11,6 +11,7 @@ suites.splice(suites.indexOf('text-scenarios')+1,0,'canvas-text-scenarios');
 suites.splice(suites.indexOf('utility-scenarios')+1,0,'resource-assets-scenarios');
 suites.push('architecture-scenarios','performance-scenarios','project-types-scenarios','complete-workflows','large-session-scenarios','export-write-error-scenarios');
 suites.push('font-subset-scenarios');
+suites.push('workbench-scenarios','studio-tools-scenarios');
 suites.push('liquid-glass-scenarios');
 suites.push('liquid-glass-audit');
 suites.push('liquid-glass-launcher');
@@ -32,10 +33,12 @@ suites.splice(suites.indexOf('usability-scenarios')+1,0,'editor-usability-scenar
 suites.splice(suites.indexOf('usability-scenarios')+1,0,'pixel-interface-scenarios');
 suites.splice(suites.indexOf('gui-style-scenarios')+1,0,'design-gallery-scenarios');
 suites.splice(suites.indexOf('design-gallery-scenarios')+1,0,'gallery-sizing-scenarios');
-suites.push('developer-settings-scenarios','basement-scenarios','weather-important-scenarios','visual-components','visual-interactions');
+suites.push('developer-settings-scenarios','weather-important-scenarios','visual-components','visual-interactions');
 suites.push('editor-soak-scenarios','production-window-scenarios','title-export-options-scenarios');
 suites.push('title-headings-scenarios');
 suites.push('title-seams-scenarios');
+suites.push('editing-library-scenarios');
+suites.push('studio-suite-scenarios');
 let tasks=[['types',['node_modules/typescript/bin/tsc','-p','tsconfig.json','--noEmit']],['generated',['scripts/verify-core.cjs']],['unit',['scripts/run-unit.cjs']],['static',['scripts/audit-project.mjs']],...suites.map(name=>[name,['scripts/run-electron-check.cjs',`scripts/${name}.cjs`]])];
 tasks.push(['title-unavailable',['scripts/run-electron-check.cjs','scripts/title-edge-scenarios.cjs','--without-webgl']]);
 if (process.argv.includes('--full-visual')) for (const page of ['index','editor','settings','new-project','buttons']) {

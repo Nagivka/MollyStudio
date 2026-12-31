@@ -3,7 +3,21 @@ export default class HistoryPanel {
     constructor(app) {
         this.app = app;
         document.getElementById('btn-history')?.addEventListener('click', () => this.open());
-        app.bus.on('HISTORY_CHANGED', () => { if (this.dialog?.open) this.render(); });
+        this.previews=new WeakMap();
+        app.bus.on('HISTORY_CHANGED', () => {
+            const cmd=app.history.undoStack.at(-1),id=app.activeProjectId;
+            if(cmd&&!this.previews.has(cmd)){
+                cancelAnimationFrame(this.pending);
+                this.pending=requestAnimationFrame(()=>{
+                    if(app.activeProjectId!==id||cmd!==app.history.undoStack.at(-1)||!app.renderer.canvas)return;
+                    const c=document.createElement('canvas');c.width=56;c.height=36;
+                    const ctx=c.getContext('2d'),src=app.renderer.canvas,k=Math.min(c.width/src.width,c.height/src.height);
+                    ctx.imageSmoothingEnabled=false;ctx.drawImage(src,(56-src.width*k)/2,(36-src.height*k)/2,src.width*k,src.height*k);
+                    this.previews.set(cmd,c.toDataURL());
+                });
+            }
+            if (this.dialog?.open) this.render();
+        });
     }
 
     open() {
@@ -39,6 +53,10 @@ export default class HistoryPanel {
             const button=document.createElement('button');button.type='button';button.className='md-btn outlined';button.dataset.historyIndex=String(entry.index);
             const icon=document.createElement('i');icon.className='material-symbols-rounded';icon.setAttribute('aria-hidden','true');icon.textContent=entry.icon;
             const label=document.createElement('span');bindText(label,entry.name);button.append(icon,label);
+            const cmd=entry.index<=count?history.undoStack[entry.index-1]:history.redoStack.at(count-entry.index);
+            if(this.previews.has(cmd)){
+                const image=document.createElement('img');image.alt='';image.className='suite-thumb';image.src=this.previews.get(cmd);button.prepend(image);
+            }
             if(entry.isCurrent)button.setAttribute('aria-current','step');
             button.classList.toggle('history-future',entry.isFuture);list.append(button);
         }

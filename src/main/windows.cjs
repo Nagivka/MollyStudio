@@ -51,7 +51,19 @@ class Windows {
         });
         this.items.set(label, window);
         window.setMenu(null);
-        window.webContents.setWindowOpenHandler(() => ({action: 'deny'}));
+        window.webContents.setWindowOpenHandler(({url,frameName})=>{
+            const current=window.webContents.getURL();
+            if(label!=='main'||url!==ORIGIN+'/panel.html'||!/^studio-(properties|layers|items|color)-panel-section$/.test(frameName)||
+                !isAppPage(current)||new URL(current).pathname!=='/editor.html')return {action:'deny'};
+            return {action:'allow',overrideBrowserWindowOptions:{frame:true,width:360,height:650,minWidth:280,minHeight:240,
+                webPreferences:{nodeIntegration:false,sandbox:true,contextIsolation:true,webSecurity:true}}};
+        });
+        window.webContents.on('did-create-window',child=>{
+            child.setMenu(null);
+            child.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+            for(const eventName of ['will-navigate','will-redirect'])child.webContents.on(eventName,event=>{if(event.url!==ORIGIN+'/panel.html')event.preventDefault();});
+            child.webContents.on('will-attach-webview',event=>event.preventDefault());
+        });
         for (const eventName of ['will-navigate', 'will-redirect']) window.webContents.on(eventName, details => { if (!isAppPage(details.url)) details.preventDefault(); });
         window.webContents.on('will-attach-webview', event => event.preventDefault());
         window.webContents.on('render-process-gone', (_event, details) => {

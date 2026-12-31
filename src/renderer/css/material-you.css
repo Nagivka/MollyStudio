@@ -2,6 +2,13 @@
 :root {
     --md-sys-font-family: 'Google Sans', sans-serif;
     --md-sys-font-accent: 'Google Sans', sans-serif;
+    --ui-body-small: 12px;
+    --ui-label: 13px;
+    --ui-focus-width: 2px;
+    --ui-focus: var(--md-primary);
+    --ui-field-stroke: var(--md-outline);
+    --ui-selection: var(--md-secondary-container);
+    --ui-on-selection: var(--md-on-secondary-container);
     --md-shape-corner-xs: 4px;
     --md-shape-corner-small: 8px;
     --md-shape-corner-medium: 12px;
@@ -85,8 +92,9 @@ button:focus-visible,
 [role="tab"]:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid var(--md-primary) !important;
+textarea:focus-visible,
+:where(summary, [role="option"], [role="menuitem"], [role="treeitem"], [role="slider"], [role="switch"]):focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-focus) !important;
     outline-offset: 2px;
 }
 
@@ -171,10 +179,14 @@ select:disabled {
     min-height: 40px;
     border-radius: var(--md-shape-corner-full);
     font-family: var(--md-sys-font-family);
-    font-size: 13px;
+    font-size: var(--ui-label);
     font-weight: 600;
     letter-spacing: 0.1px;
     box-shadow: none;
+}
+
+.md-btn:where(:hover:not(:disabled)) {
+    background-color: var(--md-surface-container-highest);
 }
 
 .md-btn:active:not(:disabled),
@@ -189,18 +201,23 @@ select:disabled {
     color: var(--md-on-primary);
 }
 
-.md-btn.primary:hover,
-.md-btn-primary:hover,
-.m3-btn-primary:hover {
-    background: var(--md-primary);
-    filter: brightness(1.08);
+.md-btn.primary:hover:not(:disabled),
+.md-btn-primary:hover:not(:disabled),
+.m3-btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--md-primary) 92%, var(--md-on-primary));
+    filter: none;
     box-shadow: var(--md-elevation-level1);
 }
 
 .md-btn.tonal,
 .m3-btn-tonal {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
+    background: var(--ui-selection);
+    color: var(--ui-on-selection);
+}
+
+.md-btn.tonal:hover:not(:disabled),
+.m3-btn-tonal:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ui-selection) 92%, var(--ui-on-selection));
 }
 
 .md-btn.outlined,
@@ -212,8 +229,15 @@ select:disabled {
 
 .md-btn.flat,
 .md-btn.text {
+    background: transparent;
     color: var(--md-primary);
 }
+
+.md-btn:is(.flat,.text,.outlined):hover:not(:disabled) {
+    background-color: var(--md-state-hover);
+}
+.md-btn.outlined:hover:not(:disabled) { border-color: var(--md-primary) !important; }
+
 
 .md-icon-btn,
 .btn-icon-sm,
@@ -257,7 +281,7 @@ select:disabled {
 input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="password"], [type="url"]),
 select,
 textarea {
-    border: 1px solid var(--md-outline);
+    border: 1px solid var(--ui-field-stroke);
     border-radius: var(--md-shape-corner-input);
     background-color: var(--md-surface-container-lowest);
     color: var(--md-on-surface);
@@ -280,9 +304,11 @@ textarea:hover {
 input:is([type="text"], [type="number"], [type="search"], [type="email"], [type="password"], [type="url"]):focus,
 select:focus,
 textarea:focus {
-    border: 2px solid var(--md-primary) !important;
+    /* Paint the second stroke inside the field. Never move the text or arrow. */
+    border-color: var(--ui-focus) !important;
     background-color: var(--md-surface-container-lowest);
-    box-shadow: none;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 1px var(--ui-focus);
 }
 
 input[type="color"] {
@@ -312,8 +338,8 @@ input[type="radio"] {
 .m3-segment-item.active,
 .m3-chip.active,
 .preset-chip.active {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
+    background: var(--ui-selection);
+    color: var(--ui-on-selection);
     border-color: transparent;
     box-shadow: none;
 }
@@ -342,8 +368,8 @@ input[type="radio"] {
 }
 
 .settings-tab-btn.active {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
+    background: var(--ui-selection);
+    color: var(--ui-on-selection);
 }
 
 .settings-tab-btn.active i {
@@ -374,7 +400,7 @@ input[type="radio"] {
 /* Dialogs, sheets and snackbars */
 .modal-overlay {
     background: rgba(0, 0, 0, 0.48);
-    backdrop-filter: blur(3px);
+    backdrop-filter: none;
 }
 
 .modal,
@@ -502,10 +528,6 @@ input[type="radio"] {
     transition-timing-function: var(--md-motion-easing-standard);
 }
 
-.md-panel-title,
-.card-title,
-.settings-group-title,
-.settings-modal-title,
 .new-win-titlebar,
 .buttons-win-titlebar {
     letter-spacing: 0;
@@ -558,26 +580,7 @@ input[type="radio"] {
         --md-outline-variant: var(--md-outline);
     }
 
-    button:focus-visible,
-    [role="button"]:focus-visible,
-    [role="tab"]:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-        outline-width: 3px !important;
-        outline-offset: 3px;
-    }
-}
-
-@media (forced-colors: active) {
-    button:focus-visible,
-    [role="button"]:focus-visible,
-    [role="tab"]:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-        outline-color: Highlight !important;
-    }
+    :root { --ui-field-stroke: var(--md-on-surface); --ui-focus-width: 3px; }
 }
 
 @media (max-width: 900px) {
@@ -621,4 +624,40 @@ input[type="radio"] {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* Keyboard and high-contrast states are shared by every window. */
+:is(input,select,textarea)[aria-invalid="true"] {
+    --ui-focus: var(--md-error);
+    border-color: var(--md-error) !important;
+}
+:root:not([data-theme*="minecraft"]) :is(.doc-tab, .tool-btn, .layer-item, .settings-tab-btn, .m3-ctx-item):focus-visible {
+    outline-offset: -2px;
+}
+@media (forced-colors: active) {
+    :root { --ui-focus: Highlight; }
+    :is(.layer-item.active, .tool-btn.active, [aria-pressed="true"], [aria-selected="true"]) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+
+/* Expressive shape changes identify selected tools without changing hit areas. */
+:root:not([data-liquid-glass], [data-theme*="minecraft"]) {
+    & .tool-btn.active { border-radius: var(--md-shape-corner-small); }
+    & .doc-tab[aria-selected="true"] { border-radius: var(--md-shape-corner-medium); }
+    & :is(.md-btn, .m3-btn, .m3-chip, .preset-chip):active:not(:disabled) {
+        border-radius: var(--md-shape-corner-medium);
+    }
+    & :is(.settings-group-title, .md-panel-title) { font-weight: 650; }
+
+    & .settings-section > .settings-group {
+        background: var(--md-surface-container);
+        border-color: transparent;
+    }
+}
+
+:root:not([data-theme*="minecraft"]) .settings-section {
+    gap: var(--space-3, 12px);
+    & > .settings-divider { display:none; }
 }

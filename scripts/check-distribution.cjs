@@ -4,6 +4,16 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {distributionLayout}=require('./lib/distribution-layout.cjs');
 const root = path.resolve(__dirname,'..');
+// Packaging intentionally omits these authoring inputs. Keep this list
+// explicit so a broader builder exclusion cannot hide a missing runtime file.
+const buildInputs = new Set([
+    'src/renderer/assets/images/icon/app.icns',
+    'src/renderer/assets/images/icon/mlst.icns',
+    'src/renderer/assets/blocks_minecraft/manifest.json',
+    'src/renderer/assets/entities_minecraft/manifest.json',
+    'src/renderer/assets/title_generator/manifest.json',
+    'src/renderer/assets/title_generator/material-catalog.json'
+]);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 (async()=>{
@@ -20,7 +30,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
         for(const entry of await fs.readdir(path.join(root,relative),{withFileTypes:true})){
             const name=relative+'/'+entry.name;
             if(entry.isDirectory()){await inspect(name);continue;}
-            if(entry.name.startsWith('.')||entry.name==='Thumbs.db'||name==='src/main/test-mode.cjs')continue;
+            if(entry.name.startsWith('.')||entry.name==='Thumbs.db'||name==='src/main/test-mode.cjs'||buildInputs.has(name))continue;
             expectedFiles.add(name);
             if(!names.has(name)){differences.push({file:name,reason:'missing'});continue;}
             if(digest(await fs.readFile(path.join(root,name)))!==digest(asar.extractFile(archive,name.split('/').join(path.sep))))differences.push({file:name,reason:'changed'});

@@ -24,8 +24,17 @@ const themes = ['dark','oled','midnight','forest','amethyst','light','light-nord
                     app.settingsManager.set('language',language);app.settingsManager.set('theme',theme);
                     if(state==='menu')document.querySelector('.menu-btn').click();
                     if(state==='export-error'){
-                        await app.exportPanel.open();app.exportPanel.get('format').value='sheet';app.exportPanel.get('columns').value='';await app.exportPanel.preview();
-                        if(!app.exportPanel.get('save').disabled||app.exportPanel.get('error').hidden||app.exportPanel.get('sheet-fields').hidden)throw Error('Invalid export parameters were accepted or hidden from correction');
+                        const panel=app.exportPanel;
+                        await panel.open();
+                        const scale=panel.get('scale');
+                        scale.selectedIndex=-1;
+                        await panel.preview();
+                        if(!panel.get('save').disabled||panel.get('error').hidden||!scale.getClientRects().length)throw Error('Invalid PNG scale was accepted or hidden from correction');
+                        scale.value='1';
+                        await panel.preview();
+                        if(panel.get('save').disabled||!panel.get('error').hidden)throw Error('Valid PNG scale did not restore export');
+                        scale.selectedIndex=-1;
+                        await panel.preview();
                     }
                     if(state==='texture-error'){
                         app.texturePanel.open();const dialog=app.texturePanel.dialog;

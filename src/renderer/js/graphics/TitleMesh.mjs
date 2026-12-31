@@ -38,7 +38,7 @@ export function resolveTitleGlyph(font,input,creeperA=true){
 
 /** Assemble original cuboids and closed glyph profiles into the editable scene. */
 export function buildTitleMesh(data){
-    const batches=new Map(),missing=new Set(),rawFaces=[],modelBatches=new Map(),nodes=[],byId=new Map(),bounds=emptyBounds();
+    const batches=new Map(),missing=new Set(),rawFaces=[],nodes=[],byId=new Map(),bounds=emptyBounds();
     const addNode=(node)=>{node.baseBounds=emptyBounds();node.bounds=emptyBounds();node.visible=data.transforms[node.id]?.visible!==false;node.locked=data.transforms[node.id]?.locked===true;nodes.push(node);byId.set(node.id,node);return node;};
     const lines=data.text.split('\n');
     let flowBottom=null,flowRow=-1;
@@ -194,21 +194,18 @@ export function buildTitleMesh(data){
             return result;
         });
         for(const point of points)for(const node of chain)expandBounds(node.bounds,point);
-        const visible=chain.every(node=>node.visible);
+        if(!chain.every(node=>node.visible))continue;
         const normal=unit(cross(subtract(points[1],points[0]),subtract(points[2],points[0])));
         if(!Math.hypot(...normal))continue;
         const key=face.texture;
-        if(!modelBatches.has(key))modelBatches.set(key,{texture:key,triangles:[]});
-        if(visible&&!batches.has(key))batches.set(key,{texture:key,vertices:[],triangles:[]});
+        if(!batches.has(key))batches.set(key,{texture:key,vertices:[],triangles:[]});
         const batch=batches.get(key),[u0,v0,u1,v1]=face.uv,coords=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]];
         for(const indices of [[0,1,2],[0,2,3]]){
             const triangle={objectId:face.objectId,glyphId:face.glyphId,rowId:face.rowId,points:indices.map(i=>points[i]),uv:indices.map(i=>coords[i].map(n=>n/16))};
-            modelBatches.get(key).triangles.push(triangle);
-            if(!visible)continue;
             batch.triangles.push(triangle);
             for(const i of indices){expandBounds(renderedBounds,points[i]);batch.vertices.push(...points[i],...normal,...coords[i].map(n=>n/16));}
         }
     }
     for(const node of nodes)if(!Number.isFinite(node.bounds.min[0]))node.bounds=node.baseBounds;
-    return {batches:[...batches.values()],modelBatches:[...modelBatches.values()],nodes,baseBounds:Number.isFinite(bounds.min[0])?{min:subtract(bounds.min,center),max:subtract(bounds.max,center)}:{min:[-1,-1,-1],max:[1,1,1]},bounds:Number.isFinite(renderedBounds.min[0])?renderedBounds:{min:[-1,-1,-1],max:[1,1,1]},missing:[...missing]};
+    return {batches:[...batches.values()],nodes,baseBounds:Number.isFinite(bounds.min[0])?{min:subtract(bounds.min,center),max:subtract(bounds.max,center)}:{min:[-1,-1,-1],max:[1,1,1]},bounds:Number.isFinite(renderedBounds.min[0])?renderedBounds:{min:[-1,-1,-1],max:[1,1,1]},missing:[...missing]};
 }

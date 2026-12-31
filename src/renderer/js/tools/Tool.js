@@ -71,12 +71,12 @@ export default class Tool {
     getEditableLayer(layer, { create = true, name = 'Слой рисования' } = {}) {
         const editable = item => item && !item.locked && item.visible !== false
             && (this.layerManager.isEditable?.(item) ?? true);
-        if (layer && !editable(layer)) return null;
+        if (layer && (layer.adjustment||!editable(layer))) return null;
         if (layer && !layer.isBase && layer.type !== 'text' && !layer.isGroup && layer.type !== 'group') return layer;
         const groupId = layer?.isGroup || layer?.type === 'group' ? layer.id : layer?.groupId;
         if (groupId) {
             const children = this.layerManager.getGroupLayers?.(groupId) || [];
-            const target = [...children].reverse().find(item => editable(item) && !item.isBase && !item.isGroup && item.type !== 'text' && item.type !== 'group');
+            const target = [...children].reverse().find(item => editable(item) && !item.adjustment && !item.isBase && !item.isGroup && item.type !== 'text' && item.type !== 'group');
             if (target) {
                 this.layerManager.setActive(target.id);
                 return target;

@@ -69,6 +69,7 @@ export default class ProjectTabsController {
                         layer.visible = lData.visible !== false;
                         layer.locked = !!lData.locked;
                         layer.alphaLocked = !!lData.alphaLocked;
+                        Object.assign(layer,{clipped:!!lData.clipped,link:lData.link,adjustment:lData.adjustment,smart:lData.smart});
                         layer.opacity = lData.opacity ?? 1.0;
                         layer.blendMode = lData.blendMode || 'source-over';
                         if (lData.textData) {
@@ -390,13 +391,14 @@ async closeProject(id, event) {
             const isPrefix = p.type === 'prefix';
             const tab = document.createElement('div');
             tab.className = `doc-tab ${isCanvas || isPrefix ? 'tab-canvas' : 'tab-gui'} ${isActive ? 'active' : ''}`;
+            tab.draggable=true;tab.dataset.studioDrag='';
             tab.title = `${p.name} (${p.type==='title'?'Генератор надписей':isPrefix ? 'Префиксы' : isCanvas ? 'Обычный холст' : 'Minecraft GUI'})`;
             tab.id = `doc-tab-${p.id}`;
             tab.setAttribute('role', 'tab');
             tab.setAttribute('aria-selected', String(isActive));
             tab.setAttribute('aria-controls',p.type==='title'?'title-viewport':'canvas-wrapper');
             bindAttribute(tab, "aria-label", "{0}{1}. Нажмите Delete, чтобы закрыть", {0: p.name, 1: isActive ? ', активный проект' : ''});
-            tab.setAttribute('aria-keyshortcuts', 'Delete Backspace');
+            tab.setAttribute('aria-keyshortcuts', 'Delete Backspace Alt+Shift+ArrowLeft Alt+Shift+ArrowRight');
             tab.tabIndex = isActive ? 0 : -1;
             const zoomText = p.type==='title'?'3D':`@ ${Math.round((isActive ? this.workspace.zoom : p.zoom) * 100)}%`;
             const iconName = p.type==='title'?'deployed_code':isPrefix ? 'badge' : isCanvas ? 'palette' : 'grid_view';

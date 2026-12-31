@@ -14,7 +14,7 @@ on:
       APPLE_TEAM_ID:
         required: false
   push:
-    branches: ['codex/cross-platform-compatibility']
+    branches: ['codex/cross-platform-compatibility', 'codex/mollystudio-150-validation']
 permissions:
   contents: read
 concurrency:
@@ -109,11 +109,11 @@ jobs:
       - name: Build native distributions
         run: npm run dist -- ${{ matrix.platform }} ${{ matrix.arch }}
         env:
-          CSC_LINK: ${{ matrix.platform == 'darwin' && secrets.MAC_CSC_LINK || '' }}
-          CSC_KEY_PASSWORD: ${{ matrix.platform == 'darwin' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CSC_LINK: ${{ matrix.platform == 'darwin' && github.ref_name != 'codex/mollystudio-150-validation' && secrets.MAC_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ matrix.platform == 'darwin' && github.ref_name != 'codex/mollystudio-150-validation' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
+          APPLE_ID: ${{ github.ref_name != 'codex/mollystudio-150-validation' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ github.ref_name != 'codex/mollystudio-150-validation' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ github.ref_name != 'codex/mollystudio-150-validation' && secrets.APPLE_TEAM_ID || '' }}
       - name: Check packaged application
         id: packaged
         run: |

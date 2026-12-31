@@ -41,6 +41,7 @@ function registerIpc(electron, runtime) {
         const main = windows.get('main');
         if (!main || windows.closing.has(main.id)) throw Error('Редактор закрывается. Отмените закрытие и повторите действие.');
     };
+    let choosingRollback=false;
     async function dispatch(window, label, action, data = null) {
         switch (action) {
         case 'language-set':
@@ -135,6 +136,39 @@ function registerIpc(electron, runtime) {
         case 'update-download': return runtime.updates.download();
         case 'update-cancel': return runtime.updates.cancelDownload();
         case 'update-install': return runtime.updates.install();
+        case 'update-rollback': {
+            const updates=runtime.updates;
+            if (testMode || !app.isPackaged || !updates.supported || updates.target?.format!=='nsis' ||
+                !['main','settings'].includes(label) || choosingRollback || updates.installing) return false;
+            choosingRollback=true;
+            const en=windows.language==='en';
+            try {
+                const selection=await dialog.showOpenDialog(window,{
+                    title:en?'Choose a previous MollyStudio installer':'Выберите установщик предыдущей версии MollyStudio',
+                    properties:['openFile'],filters:[{name:'MollyStudio',extensions:['exe']}]
+                });
+                if(selection.canceled)return null;
+                const input=selection.filePaths[0];
+                const match=/^MollyStudio-(\d+\.\d+\.\d+)\.0-x64-setup\.exe$/.exec(path.basename(input));
+                if(!match)throw Error('UPDATE_INVALID_MANIFEST');
+                const version=match[1];
+                const {stageRollback}=require('./rollback.cjs');
+                const staged=await stageRollback(version,path.dirname(input),{
+                    output:path.join(app.getPath('userData'),'rollback')
+                });
+                const confirmation=await dialog.showMessageBox(window,{
+                    type:'warning',defaultId:0,cancelId:0,
+                    buttons:en?['Cancel','Install previous version']:['Отмена','Установить предыдущую версию'],
+                    message:'MollyStudio '+app.getVersion()+' → '+version,
+                    detail:en?'Signature verified. Back up projects before proceeding. Older versions may discard new properties.':
+                        'Подпись проверена. Сохраните копии проектов. Старая версия может потерять новые свойства.'
+                });
+                if(confirmation.response!==1){await fs.unlink(staged.destination);return null;}
+                return await updates.install({...staged,launch:async file=>{
+                    if(await shell.openPath(file))throw Error('UPDATE_INSTALL_FAILED');
+                }});
+            } finally {choosingRollback=false;}
+        }
         case 'update-configure': return runtime.updates.configure(data);
         case 'get-app-info': return {
             name: 'MollyStudio', version: app.getVersion(), buildVersion: app.getVersion() + '.0', author: 'nagivka', license: 'MIT',

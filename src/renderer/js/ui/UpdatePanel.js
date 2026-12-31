@@ -30,6 +30,12 @@ export function mountUpdatePanel(container, {banner = false} = {}) {
             <button type="button" class="md-btn outlined" data-update="cancel" hidden>${labelHTML('Отменить загрузку')}</button>
             <button type="button" class="md-btn flat" data-update="release">${labelHTML('Страница релиза')}</button>
         </div>${banner ? '' : `<div class="update-preferences">${[['autoCheck','Проверять обновления автоматически'],['autoDownload','Загружать обновления автоматически']].map(([key,label]) => `<label class="md-switch"><input type="checkbox" data-update-preference="${key}"><span class="md-switch-track"><span class="md-switch-thumb"></span></span><span class="md-switch-label">${labelHTML(label)}</span></label>`).join('')}</div>`}`;
+    if(!banner&&api?.platform==='win32'&&api.rollbackUpdate){
+        const rollback=document.createElement('button');
+        rollback.type='button';rollback.dataset.update='rollback';rollback.className='md-btn outlined';
+        bindText(rollback,'Вернуться к предыдущей версии');
+        section.querySelector('.update-actions').append(rollback);
+    }
     container.append(section);
     const status = section.querySelector('.update-status'), detail = section.querySelector('.update-detail');
     const progress = section.querySelector('progress'), notes = section.querySelector('.update-notes');
@@ -77,6 +83,10 @@ export function mountUpdatePanel(container, {banner = false} = {}) {
         bindText(buttons.download.querySelector('span'), value.manualInstall ? 'Скачать DMG' : 'Скачать обновление');
         buttons.install.hidden = !value.supported || state !== 'downloaded';
         buttons.cancel.hidden = !downloading;
+        if(buttons.rollback){
+            buttons.rollback.hidden=!value.supported;
+            buttons.rollback.disabled=installing||downloading||state==='checking'||pending.has('rollback');
+        }
         buttons.release.disabled = installing||pending.has('release');
         for (const input of section.querySelectorAll('[data-update-preference]')) {
             input.closest('label').hidden = value.manualInstall && input.dataset.updatePreference === 'autoDownload';
@@ -88,10 +98,12 @@ export function mountUpdatePanel(container, {banner = false} = {}) {
     for (const [name, button] of Object.entries(buttons)) button.addEventListener('click',async () => {
         if(pending.has(name))return;localError='';pending.add(name);render();
         try {
-            if (name === 'release') await api?.openExternal?.(current.releaseUrl || 'https://github.com/Nagivka/MollyStudio-Releases/releases/latest');
+            if(name==='rollback'){
+                if(await api.rollbackUpdate()===false)localError='Не удалось выполнить действие. Повторите попытку.';
+            }else if (name === 'release') await api?.openExternal?.(current.releaseUrl || 'https://github.com/Nagivka/MollyStudio-Releases/releases/latest');
             else if (name === 'download' && current.manualInstall) await api?.openExternal?.(current.downloadUrl);
             else { button.disabled = true; await api?.[operations[name]]?.(); }
-        } catch {localError='Не удалось выполнить действие. Повторите попытку.';}
+        } catch {localError=name==='rollback'?'Проверьте версию установщика и файл release-manifest.json рядом с ним.':'Не удалось выполнить действие. Повторите попытку.';}
         finally {pending.delete(name);if (!disposed) { render();await refresh(); } }
     });
     section.querySelectorAll('[data-update-preference]').forEach(input => input.addEventListener('change',async () => {

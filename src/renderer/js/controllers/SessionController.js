@@ -87,10 +87,10 @@ export default class SessionController {
         const showTool = this.settingsManager.get('discordShowTool') ?? true;
         const showTime = this.settingsManager.get('discordShowTime') ?? true;
 
-        const prefix = ({prefix:'Префиксы',canvas:'Холст'})[activeProj?.type] || 'GUI Меню';
+        const prefix = ({prefix:'Префиксы',canvas:'Холст',title:'3D-надпись'})[activeProj?.type] || 'GUI Меню';
         const details = showProject ? `${prefix}: ${projName}` : 'MollyStudio';
         const layersText = `${layerCount} ${this.getNounPlural(layerCount, 'слой', 'слоя', 'слоёв')}`;
-        const state = showTool ? `Инструмент: ${toolName} • ${layersText}` : `Холст ${this.config.width}×${this.config.height} • ${layersText}`;
+        const state = activeProj?.type === 'title' ? 'Создаёт 3D-надпись' : activeProj?.type === 'prefix' ? 'Оформляет префикс' : showTool ? `Инструмент: ${toolName} • ${layersText}` : `Холст ${this.config.width}×${this.config.height} • ${layersText}`;
 
         try {
             window.desktopAPI?.updateDiscordPresence?.({

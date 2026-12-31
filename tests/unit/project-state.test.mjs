@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {attachProjectState} from '../../src/renderer/js/core/typed/ProjectState.mjs';
 import History from '../../src/renderer/js/core/History.js';
 import LayerManager from '../../src/renderer/js/graphics/LayerManager.js';
-import {planSpriteSheet} from '../../src/renderer/js/graphics/ExportPlan.mjs';
 import {textLocalPoint,transformTextAxes} from '../../src/renderer/js/graphics/TextTransform.mjs';
 import {makeSelection} from '../../src/renderer/js/tools/SelectionGeometry.mjs';
 
@@ -29,8 +28,7 @@ test('layer array replacement updates its document while detaching preserves oth
     manager.detachDocument();manager.clearLayers();manager.bindDocument(second);manager.layers=[{id:'second'}];
     assert.equal(first.layers[0].id,'first');assert.equal(second.layers[0].id,'second');
 });
-test('export rejects impossible image sizes and singular text transforms never produce NaN state',()=>{
-    for(const width of [NaN,Infinity,0,-1,1.5])assert.throws(()=>planSpriteSheet([{width,height:4}]));
+test('singular text transforms never produce NaN state',()=>{
     assert.throws(()=>transformTextAxes({x:0,y:0},()=>({x:0,y:0})),RangeError);
     assert.throws(()=>textLocalPoint({scaleX:1e-200,scaleY:1e-200},{x:1,y:1}),RangeError);
     assert.throws(()=>makeSelection([{x:0,y:0,width:Infinity,height:10}]),RangeError);

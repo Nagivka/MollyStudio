@@ -406,6 +406,10 @@ export default class MoveTool extends Tool {
             } else result.push(item);
         };
         roots.forEach(visit);
+        const links=new Set(result.map(item=>item.link).filter(Boolean));
+        if(links.size)for(const item of this.layerManager.getLayers()){
+            if(links.has(item.link)&&this.layerManager.isInIsolation?.(item.id)!==false)visit(item);
+        }
         return result;
     }
 
@@ -873,6 +877,12 @@ export default class MoveTool extends Tool {
             { pos: Math.round(ch / 2), type: 'center' }
         ];
 
+        if(this.toolManager?.snapThirds){
+            for(const factor of [1/3,2/3]){
+                xTargets.push({pos:Math.round(cw*factor),type:'guide'});
+                yTargets.push({pos:Math.round(ch*factor),type:'guide'});
+            }
+        }
         // Collect other layers bounds for snapping
         const layers = this.layerManager.getLayers();
         const byId=new Map(layers.map(layer=>[String(layer.id),layer]));
