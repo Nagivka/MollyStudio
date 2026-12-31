@@ -207,6 +207,22 @@ test('check watchdog includes native provider metadata and ignores late completi
     f.advance();f.engine.checkForUpdates=async()=>({isUpdateAvailable:true,updateInfo:f.info});
     await f.service.check();assert.equal(f.service.state.status,'available');
 });
+test('a completed transfer can take longer than the network deadline to verify locally',async t=>{
+    const f=await fixture(t,{downloadIdleTimeout:15});
+    await f.service.check();
+    const verify=security.verifyFile;
+    let verified=false;
+    t.mock.method(security,'verifyFile',async(...args)=>{
+        await new Promise(resolve=>setTimeout(resolve,60));
+        await verify(...args);
+        verified=true;
+    });
+    await f.service.download();
+    assert.equal(verified,true);
+    assert.equal(f.service.state.status,'downloaded');
+    assert.equal(f.service.state.error,'');
+});
+
 test('stalled download can fail and retry; deliberate cancellation suppresses automatic restart',async t=>{
     const f=await fixture(t,{downloadIdleTimeout:15});await f.service.check();
     f.engine.downloadUpdate=token=>new Promise((resolve,reject)=>token.onCancel(()=>reject(Error('cancelled'))));

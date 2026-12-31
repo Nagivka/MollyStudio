@@ -193,6 +193,11 @@ class UpdateService {
         try {
             security.validateUpdateInfo(this.getEngine().updateInfoAndProvider?.info, this.manifest);
             const paths = await abortable(this.engine.downloadUpdate(this.downloadToken),abort.signal);
+            // The network transfer is complete. Checking a signed package on a
+            // slow disk must not count as an idle or timed-out download.
+            clearTimeout(idleTimer);
+            clearTimeout(maximum);
+            this.resetDownloadWatchdog=null;
             if (this.downloadToken.cancelled) {if(this.downloadFailure)throw Error(this.downloadFailure);this.set({status:'available',percent:0,downloaded:0});return this.status();}
             if (!Array.isArray(paths) || paths.length !== 1 || typeof paths[0] !== 'string' || !path.isAbsolute(paths[0])) throw Error('UPDATE_INVALID_DOWNLOAD');
             await security.verifyFile(paths[0], this.manifest.files[0]);
