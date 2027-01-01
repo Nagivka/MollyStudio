@@ -24,3 +24,6 @@ test('Linux packages start on distributions without libfuse2 and on hardened ker
   for(const [,name] of script.matchAll(/\$\{([a-zA-Z]+)\}/g))assert.ok(['executable','sanitizedProductName'].includes(name),name);
  }
 });
+test('DEB alternatives name the real package before its virtual predecessor',()=>{
+ for(const entry of config.deb.depends.filter(name=>name.includes('|'))){const [first,second]=entry.split(' | ');assert.equal(first,second+'t64');}
+});

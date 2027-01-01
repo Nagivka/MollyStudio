@@ -47,8 +47,10 @@ module.exports = {
     toolsets: {appimage:'1.0.3'},
     deb: {
         afterInstall:'scripts/packaging/linux-after-install.sh',
-        depends:['libgtk-3-0 | libgtk-3-0t64','libnotify4','libnss3','libxss1','libxtst6','xdg-utils','libatspi2.0-0 | libatspi2.0-0t64','libuuid1','libsecret-1-0',
-            'libasound2 | libasound2t64','libgbm1','libcups2 | libcups2t64','libxkbcommon0']
+        // Real package names come first. Plain libasound2 is virtual in Ubuntu 24.04
+        // and apt may satisfy it with the incompatible liboss4-salsa-asound2.
+        depends:['libgtk-3-0t64 | libgtk-3-0','libnotify4','libnss3','libxss1','libxtst6','xdg-utils','libatspi2.0-0t64 | libatspi2.0-0','libuuid1','libsecret-1-0',
+            'libasound2t64 | libasound2','libgbm1','libcups2t64 | libcups2','libxkbcommon0']
     },
     rpm: {
         afterInstall:'scripts/packaging/linux-after-install.sh',

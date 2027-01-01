@@ -7,6 +7,11 @@ test "${CI:-}" = true
 test "${HOST_UID:-0}" -ne 0
 export DEBIAN_FRONTEND=noninteractive PATH="/opt/node/bin:$PATH"
 mode=installed
+# Job logs need a GitHub account, annotations do not.
+log=$(mktemp)
+exec > >(tee "$log") 2>&1
+report() { sleep 1; printf '::error title=%s::%s\n' "$(. /etc/os-release; echo "$PRETTY_NAME")" "$(tail -n 25 "$log" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; }
+trap report ERR
 if command -v apt-get >/dev/null; then
   apt-get update
   apt-get install -y --no-install-recommends xvfb xauth dbus-x11 libglib2.0-bin shared-mime-info libatomic1 libstdc++6
@@ -16,7 +21,7 @@ elif command -v dnf >/dev/null; then
   dnf -y --setopt=install_weak_deps=False --nogpgcheck install ./dist/*x64-linux.rpm
 elif command -v zypper >/dev/null; then
   zypper --non-interactive refresh
-  zypper --non-interactive install --no-recommends xorg-x11-server-Xvfb xauth dbus-1-x11 glib2-tools shared-mime-info shadow util-linux libatomic1 libstdc++6
+  zypper --non-interactive install --no-recommends /usr/bin/Xvfb /usr/bin/xauth /usr/bin/gio shared-mime-info shadow util-linux libatomic1 libstdc++6
   zypper --non-interactive install --no-recommends --allow-unsigned-rpm ./dist/*x64-linux.rpm
 elif command -v pacman >/dev/null; then
   pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth gtk3 nss alsa-lib mesa libcups glib2 dbus shadow
