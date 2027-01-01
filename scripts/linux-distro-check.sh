@@ -43,4 +43,5 @@ fi
 getent group "$HOST_GID" >/dev/null || groupadd -g "$HOST_GID" mollyqa
 useradd -m -o -u "$HOST_UID" -g "$HOST_GID" mollyqa
 chown -R "$HOST_UID:$HOST_GID" .test-output
-runuser -u mollyqa -- xvfb-run -a node scripts/packaged-platform-smoke.cjs "$exe" "$mode"
+# Some distributions reset PATH when switching users.
+runuser -u mollyqa -- xvfb-run -a "$(command -v node)" scripts/packaged-platform-smoke.cjs "$exe" "$mode"
