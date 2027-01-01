@@ -191,8 +191,6 @@ export async function deleteRecoveryDraft(storage, draftId, key = null) {
     announceChange();
 }
 
-export const RECOVERY_DRAFT_CHANNEL = 'molly_recovery_drafts';
-
 function decodeURIComponentSafe(value) {
     try { return decodeURIComponent(value); } catch (_) { return value; }
 }

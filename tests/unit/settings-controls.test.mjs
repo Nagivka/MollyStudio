@@ -15,14 +15,6 @@ function useStorage(t) {
     t.after(() => { if (previous === undefined) delete globalThis.localStorage; else globalThis.localStorage = previous; });
 }
 
-test('interface sounds default to off and volume persists within safe bounds',t=>{
-    useStorage(t);const settings=new StoredSettings();
-    assert.equal(settings.get('uiSoundsEnabled'),false);assert.equal(settings.get('uiSoundVolume'),35);
-    settings.set('uiSoundsEnabled',true);settings.set('uiSoundVolume',0);
-    const reopened=new StoredSettings();assert.equal(reopened.get('uiSoundsEnabled'),true);assert.equal(reopened.get('uiSoundVolume'),0);
-    for(const [value,expected] of [[-10,0],[110,100],[45.5,46],['invalid',35]]){reopened.set('uiSoundVolume',value);assert.equal(reopened.get('uiSoundVolume'),expected);}
-});
-
 test('fractional grid thresholds survive edits, restart and settings export/import', t => {
     useStorage(t);
     const settings = new StoredSettings();

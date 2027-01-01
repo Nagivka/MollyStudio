@@ -23,7 +23,7 @@ for(const platform of ['darwin','linux'])for(const arch of ['x64','arm64'])test(
     const request=async url=>url.endsWith('/releases/latest')?Buffer.from(JSON.stringify(release)):url.endsWith(target.manifest)?Buffer.from(envelope):url.endsWith(target.metadata)?yaml:Promise.reject(Error('Unexpected URL'));
     app.relaunch=()=>engine.emit('installed');
     const replaceAppImage=async options=>{assert.equal(options.download,filename);assert.equal(options.expected.name,names[0]);await options.relaunch(options.current);};
-    const service=new UpdateService({app,windows,platform,arch,portable:false,macSigned:true,appImage:'/tmp/AppImage',publicKey,request,engineFactory:()=>engine,replaceAppImage});t.after(()=>service.dispose());
+    const service=new UpdateService({app,windows,platform,arch,macSigned:true,appImage:'/tmp/AppImage',publicKey,request,engineFactory:()=>engine,replaceAppImage});t.after(()=>service.dispose());
     await service.check();assert.equal(service.status().status,'available');assert.equal(engine.feed.channel,target.channel);
     await service.download();assert.equal(service.status().status,'downloaded');assert.equal(await service.install(),true);
     const installed=once(engine,'installed');main.emit('closed');await installed;
@@ -32,7 +32,7 @@ for(const platform of ['darwin','linux'])for(const arch of ['x64','arm64'])test(
 test('unsupported native packaging is explicit and does not query updates',async t=>{
     const directory=await fs.mkdtemp(path.join(os.tmpdir(),'molly-native-capability-'));t.after(()=>fs.rm(directory,{recursive:true,force:true}));
     for(const [platform,options,reason] of [['linux',{appImage:''},'linuxNative']]){
-        let requests=0;const service=new UpdateService({app:{isPackaged:true,getPath:()=>directory,getVersion:()=> '1.4.5'},windows:{broadcast(){}},platform,arch:'arm64',portable:false,...options,request:async()=>{requests++;throw Error('Unexpected request');}});
+        let requests=0;const service=new UpdateService({app:{isPackaged:true,getPath:()=>directory,getVersion:()=> '1.4.5'},windows:{broadcast(){}},platform,arch:'arm64',...options,request:async()=>{requests++;throw Error('Unexpected request');}});
         await service.start();assert.equal(service.status().supported,false);assert.equal(service.status().unavailableReason,reason);assert.equal(requests,0);service.dispose();
     }
 });
@@ -44,7 +44,7 @@ for (const arch of ['x64', 'arm64']) test(`unsigned Mac ${arch} checks updates w
     const version = '1.4.6', name = `MollyStudio-${version}.0-${arch}-mac.dmg`;
     const asset = {name, size: 1234567, state: 'uploaded', browser_download_url: security.downloadBase(version) + name};
     let assets = [asset], calls = 0;
-    const service = new UpdateService({platform: 'darwin', arch, portable: false, macSigned: false,
+    const service = new UpdateService({platform: 'darwin', arch, macSigned: false,
         app: {isPackaged: true, getVersion: () => '1.4.5', getPath: () => directory}, windows: {broadcast() {}},
         engineFactory() {throw Error('Manual Mac updates must not create Squirrel');},
         request: async url => {

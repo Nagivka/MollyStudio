@@ -1,3 +1,4 @@
+import { showToast } from './ui/Toast.js';
 import {revealTheme} from './ui/VisualEffects.js';
 import {bindAttribute, bindText, translate, getLocale, getLanguage, labelHTML, localeValue, uiLabel} from './core/Locale.mjs';
 import { readProjectThumbnail, writeProjectThumbnail } from './core/ProjectThumbnailCache.mjs';
@@ -15,7 +16,6 @@ import { LEGACY_DRAFT_KEY, PROJECT_DRAFT_PREFIX } from './core/ProjectDraftStore
 import { deleteRecoveryDraft, listRecoveryDrafts, readRecoveryDraft } from './core/RecoveryDraftStore.mjs';
 import { parseProjectJSON } from './core/ProjectValidation.mjs';
 import {mountUpdatePanel} from './ui/UpdatePanel.js';
-import {installStudioBasement} from './ui/StudioBasement.js';
 
 /**
  * MollyStudio - Material Design 3 Launcher Logic with Settings synchronization
@@ -34,35 +34,9 @@ function startLauncher() {
     installKeyboardNavigation();
     const bus = new EventBus();
     const settingsManager = new SettingsManager(bus);
-    installStudioBasement(settingsManager);
     const settingsModal = new SettingsModal(bus, settingsManager);
 
-    const showLauncherToast = (message, icon = 'info') => {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-        const toast = document.createElement('div');
-        toast.className = 'md-toast show';
-        const iconElement = document.createElement('i');
-        iconElement.className = 'material-symbols-rounded toast-icon';
-        iconElement.textContent = icon;
-        const textElement = document.createElement('span');
-        bindText(textElement, message);
-        toast.append(iconElement, textElement);
-        container.append(toast);
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 220);
-        }, 3000);
-    };
-
-    try {
-        window.desktopAPI?.updateDiscordPresence?.({
-            details: 'MollyStudio',
-            state: 'В главном меню',
-            showTime: true,
-            startTimestamp: Date.now()
-        })?.catch?.(() => {});
-    } catch (_) {}
+    const showLauncherToast = (message, icon) => showToast(message, icon, 3000);
 
     const btnTheme = document.getElementById('btn-toggle-theme');
     if (btnTheme) {
@@ -209,6 +183,12 @@ function startLauncher() {
     const btnClearRecent = document.getElementById('btn-clear-recent');
     const search = document.getElementById('recent-search');
     const sort = document.getElementById('recent-sort');
+    let pins=[];
+    try{const data=JSON.parse(localStorage.getItem('studio-pins'));if(Array.isArray(data))pins=data;}catch{}
+    const categories={canvas:'Холсты',gui:'Minecraft GUI',prefix:'Префиксы',title:'Надписи',pinned:'Закреплённые',templates:'Шаблоны'};
+    for(const [id,label] of Object.entries(categories)){
+        const option=new Option('',id);bindText(option,label);sort?.add(option);
+    }
     let recentRenderGeneration = 0;
     const previewJobs = [];
     const previewCache = new Map();
@@ -276,7 +256,24 @@ function startLauncher() {
             ...drafts.map(item => ({ ...item, name: item.draft.project.name || 'Несохранённый проект', type: item.draft.project.type, order: item.timestamp || 0 })),
             ...recent.map((item, index) => ({ ...item, order: item.modifiedAt || recent.length - index }))
         ].filter(item => (!item.type || ['gui', 'canvas', 'prefix', 'title'].includes(item.type))).filter(item => !query || (item.name + ' ' + (item.path || '')).toLocaleLowerCase('ru').includes(query));
-        entries.sort((a, b) => sort?.value === 'name' ? String(a.name).localeCompare(String(b.name), 'ru') : b.order - a.order);
+        if(sort?.value==='templates'){
+            const {access}=await import('./core/StudioStore.mjs');
+            const saved=await access('readonly',index=>index.getAll());
+            if(generation!==recentRenderGeneration)return;
+            recentList.replaceChildren();
+            const options=saved.filter(s=>s.kind==='template'&&s.name.toLowerCase().includes(query.toLowerCase()));
+            for(const item of options){
+                const b=document.createElement('button');b.className='md-btn tonal';
+                if(item.thumb){const image=document.createElement('img');image.alt='';image.src=item.thumb;image.className='suite-thumb';b.append(image);}
+                b.append(item.name);b.onclick=()=>{location.href='editor.html?studioTemplate='+encodeURIComponent(item.id);};recentList.append(b);
+            }
+            if(!options.length)bindText(recentList,'Пока пусто');
+            recentCountChip.textContent=String(options.length);btnClearRecent.disabled=true;return;
+        }
+        if(Object.hasOwn(categories,sort?.value))for(let i=entries.length-1;i>=0;i--){
+            if(sort.value==='pinned'?!pins.includes(entries[i].path):entries[i].type!==sort.value)entries.splice(i,1);
+        }
+        entries.sort((a,b)=>Number(pins.includes(b.path))-Number(pins.includes(a.path))||(sort?.value==='name'?String(a.name).localeCompare(String(b.name),'ru'):b.order-a.order));
         bindText(recentCountChip,'{0} {1}',{0:entries.length,1:localeValue(getNounPlural(entries.length,'проект','проекта','проектов'),entries.length===1?'project':'projects')});
         btnClearRecent.disabled = !recent.length;
         recentList.replaceChildren();
@@ -293,6 +290,13 @@ function startLauncher() {
             const card = document.createElement('article'); card.className = 'm3-recent-card' + (draft ? ' unsaved-draft-card' : '');card.setAttribute('role', 'group');card.setAttribute('aria-label', name);card.dataset.name = name;
             card.innerHTML = '<button class="m3-recent-open" type="button" aria-label="' + (draft ? 'Восстановить ' : 'Открыть ') + escapeHtml(name) + '"><span class="launcher-project-preview"><span class="launcher-preview-placeholder"><i class="material-symbols-rounded" aria-hidden="true">' + (draft ? 'history' : 'image') + "</i><span class=\"launcher-preview-message\"><!--i18n-->Загрузка превью…</span></span><span class=\"launcher-preview-type\">" + labelHTML(type) + '</span></span><span class="m3-recent-info"><span class="m3-recent-title-row"><span class="m3-recent-name">' + escapeHtml(name) + '</span>' + (draft ? "<span class=\"m3-type-badge unsaved\"><!--i18n-->Автокопия</span>" : '') + '</span><span class="launcher-project-date">' + escapeHtml(date) + '</span><span class="m3-recent-path" title="' + escapeHtml(entry.path || '') + '">' + (entry.path ? escapeHtml(entry.path) : labelHTML('Несохранённый проект')) + '</span></span></button><div class="m3-recent-actions">' + (!draft ? "<button class=\"m3-icon-action-btn open-folder\" type=\"button\" title=\"Показать в проводнике\" data-i18n-title=\"%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B5\" aria-label=\"Показать проект в проводнике\" data-i18n-aria-label=\"%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B5\"><i class=\"material-symbols-rounded\" aria-hidden=\"true\">folder_open</i></button>" : '') + '<button class="m3-icon-action-btn ' + (draft ? 'delete-draft' : 'delete-proj') + '" type="button" title="' + (draft ? 'Удалить автокопию' : 'Убрать из недавних') + '" aria-label="' + (draft ? 'Удалить автокопию ' : 'Убрать из недавних ') + escapeHtml(name) + '"><i class="material-symbols-rounded" aria-hidden="true">close</i></button></div>';
             bindAttribute(card.querySelector('.m3-recent-open'),'aria-label',draft?'Восстановить {0}':'Открыть {0}',{0:name});
+            if(!draft){
+                const pin=document.createElement('button');pin.className='suite-pin md-icon-btn';pin.type='button';
+                const on=pins.includes(entry.path);pin.textContent=on?'★':'☆';pin.setAttribute('aria-pressed',String(on));
+                bindAttribute(pin,'aria-label',on?'Открепить':'Закрепить');
+                pin.onclick=()=>{pins=on?pins.filter(p=>p!==entry.path):[entry.path,...pins].slice(0,100);localStorage.setItem('studio-pins',JSON.stringify(pins));renderRecentProjects();};
+                card.append(pin);
+            }
             const remove=card.querySelector(draft?'.delete-draft':'.delete-proj');
             bindAttribute(remove,'title',draft?'Удалить автокопию':'Убрать из недавних');
             bindAttribute(remove,'aria-label',draft?'Удалить автокопию {0}':'Убрать из недавних {0}',{0:name});

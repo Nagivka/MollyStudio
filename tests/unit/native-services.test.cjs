@@ -45,6 +45,15 @@ test('atomic writes accept long destination names and keep the original after a 
     assert.deepEqual(await fs.readdir(root), [path.basename(file)]);
 }));
 
+test('saving keeps the permissions of an existing file', {skip: process.platform === 'win32'}, async () => fixture(async root => {
+    const file = path.join(root, 'private.mlst');
+    await fs.writeFile(file, 'before');
+    await fs.chmod(file, 0o600);
+    await atomicWrite(file, 'after');
+    assert.equal((await fs.stat(file)).mode & 0o777, 0o600);
+    assert.equal(await fs.readFile(file, 'utf8'), 'after');
+}));
+
 test('an explicit packaged profile is isolated without enabling private test controls',async()=>fixture(async root=>{
     const directory=path.join(root,'отдельный профиль'),paths=new Map(),app={isPackaged:true,commandLine:{getSwitchValue:()=>directory},setPath:(name,value)=>paths.set(name,value)};
     assert.equal(configureProfile(app,root),null);assert.equal(paths.get('userData'),syncFs.realpathSync.native(directory));assert.equal(paths.get('sessionData'),paths.get('userData'));
@@ -101,4 +110,28 @@ test('migration preserves an unreadable destination instead of overwriting it wi
     await fs.writeFile(destination, '{interrupted');
     await new RecoveryStore(targetRoot).importFrom([source.root]);
     assert.equal(await fs.readFile(destination, 'utf8'), '{interrupted');
+}));
+
+test('recovery rotates only valid drafts and deletes both generations', async () => fixture(async root => {
+    const store = new RecoveryStore(root);
+    const save = timestamp => store.write({draftId:'work',timestamp,project:{type:'canvas',name:String(timestamp),layers:[]}});
+    const primary = path.join(root,'work.json');
+    await Promise.all([save(1),save(2),save(3)]);
+    assert.equal((await store.read('work')).timestamp,3);
+    await fs.writeFile(primary,'{');
+    const restart = new RecoveryStore(root);
+    assert.deepEqual((await restart.list()).map(d=>d.timestamp),[2]);
+    assert.equal((await restart.read('work')).timestamp,2);
+    await save(4);
+    await fs.unlink(primary);
+    assert.deepEqual((await restart.list()).map(d=>d.timestamp),[2]);
+    await restart.delete('work');
+    assert.deepEqual(await store.list(),[]);
+    await assert.rejects(store.read('work'),{code:'ENOENT'});
+}));
+
+test('a backup cannot substitute another project', async () => fixture(async root => {
+    const store = new RecoveryStore(root);
+    await fs.writeFile(path.join(root,'one.json.previous'),JSON.stringify({draftId:'two',project:{layers:[]}}));
+    await assert.rejects(store.read('one'),/повреждён/);
 }));

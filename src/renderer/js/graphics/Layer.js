@@ -1,3 +1,5 @@
+import {applyMask,resizeMask} from './RasterMask.js';
+import {relief} from './LayerRelief.mjs';
 import {normalizeTexture, applySurfaceTexture} from './SurfaceTexture.mjs';
 import {releaseGroupCache} from './LayerCompositing.js';
 import {normalizeResourceDesign,applyResourceDesign} from './ResourceDesign.mjs';
@@ -21,6 +23,7 @@ export default class Layer {
         this.colorLabel = 'none';
         this.isBase = false;
 
+        this.rasterMask = null;
         this.sourceCanvas = null;
         this.sourceRect = null;
         this.transformSnapshot = null;
@@ -87,7 +90,7 @@ export default class Layer {
     hasFX() {
         const texture=normalizeTexture(this.fx?.texture);
         const design=normalizeResourceDesign(this.fx?.resourceDesign);
-        return Boolean(this.fx?.outline?.enabled || this.fx?.shadow?.enabled || (texture.type!=='none'&&texture.amount) || (design&&design.preset!=='vanilla'));
+        return Boolean(this.fx?.relief?.mode || this.fx?.outline?.enabled || this.fx?.shadow?.enabled || (texture.type!=='none'&&texture.amount) || (design&&design.preset!=='vanilla'));
     }
 
     releaseRenderCache() {
@@ -97,6 +100,7 @@ export default class Layer {
         for (const buffer of buffers) if (buffer) buffer.width = buffer.height = 1;
         this.fxCanvas = null;
         this.fxScratch = Object.create(null);
+        this.maskSource = null;
         this.fxDirty = true;
         this.thumbNeedsUpdate = true;
         this.thumbnailDataUrl = null;
@@ -135,6 +139,20 @@ export default class Layer {
     }
 
     getRenderCanvas() {
+        if (!this.rasterMask || this.rasterMask.disabled) return this.getUnmaskedCanvas();
+        if (!this.fxDirty && this.fxScratch.masked && this.maskSource === this.rasterMask) return this.fxScratch.masked;
+        const source = this.getUnmaskedCanvas();
+        const out = this.getScratchCanvas('masked', this.width, this.height);
+        const ctx = out.getContext('2d');
+        ctx.clearRect(0, 0, this.width, this.height);
+        ctx.drawImage(source, 0, 0);
+        applyMask(ctx, this.rasterMask);
+        this.maskSource = this.rasterMask;
+        this.fxDirty = false;
+        return out;
+    }
+
+    getUnmaskedCanvas() {
         if (!this.hasFX()) {
             return this.canvas;
         }
@@ -223,6 +241,7 @@ export default class Layer {
             target.putImageData(applySurfaceTexture(applyResourceDesign(this.ctx.getImageData(0,0,w,h),design),texture),0,0);
             fCtx.drawImage(textured,0,0);
         }else fCtx.drawImage(this.canvas, 0, 0);
+        if(this.fx.relief?.mode)relief(fCtx,this.canvas,this.fx.relief);
 
         this.fxDirty = false;
         return this.fxCanvas;
@@ -271,6 +290,7 @@ export default class Layer {
             opacity: this.opacity,
             blendMode: this.blendMode,
             fx: this.fx ? JSON.parse(JSON.stringify(this.fx)) : null,
+            rasterMask: this.rasterMask,
             sourceCanvas: this.sourceCanvas,
             sourceRect: this.sourceRect ? { ...this.sourceRect } : null
         };
@@ -312,6 +332,7 @@ export default class Layer {
             this.opacity = state.opacity ?? this.opacity;
             this.blendMode = state.blendMode || this.blendMode;
             if (Object.hasOwn(state, 'fx')) this.setFX(state.fx);
+            if (Object.hasOwn(state,'rasterMask')) this.rasterMask = state.rasterMask;
             this.sourceCanvas = state.sourceCanvas;
             this.sourceRect = state.sourceRect ? { ...state.sourceRect } : null;
         }
@@ -320,7 +341,7 @@ export default class Layer {
     getThumbnailDataUrl() {
         if (this.thumbNeedsUpdate) {
             this.thumbCtx.clearRect(0, 0, 36, 36);
-            const src = this.hasFX() ? this.getRenderCanvas() : this.canvas;
+            const src = this.rasterMask || this.hasFX() ? this.getRenderCanvas() : this.canvas;
             this.thumbCtx.drawImage(src, 0, 0, 36, 36);
             this.thumbNeedsUpdate = false;
             this.thumbnailDataUrl = this.thumbCanvas.toDataURL('image/png');
@@ -367,6 +388,7 @@ export default class Layer {
         if (anchorY === 'center') offsetY = Math.round((newHeight - this.height) / 2);
         else if (anchorY === 'bottom') offsetY = newHeight - this.height;
 
+        if (this.rasterMask) this.rasterMask = resizeMask(this.rasterMask,newWidth,newHeight,[offsetX,offsetY]);
         if (this.sourceCanvas && this.sourceRect) {
             this.sourceRect = { ...this.sourceRect, x: this.sourceRect.x + offsetX, y: this.sourceRect.y + offsetY };
             const { x, y, w, h } = this.sourceRect;
@@ -390,6 +412,7 @@ export default class Layer {
     scale(newWidth, newHeight) {
         if (this.width === newWidth && this.height === newHeight) return;
 
+        if (this.rasterMask) this.rasterMask = resizeMask(this.rasterMask,newWidth,newHeight);
         // The first resize must preserve the original too, not only imported objects.
         if (this.type === 'bitmap' && (!this.sourceCanvas || !this.sourceRect)) this.setMasterSource(this.cloneCanvas(), { x: 0, y: 0, w: this.width, h: this.height });
 

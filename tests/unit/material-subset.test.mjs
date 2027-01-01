@@ -11,9 +11,15 @@ test('compact icon font retains every symbol referenced by renderer source', asy
     const available = new Set(JSON.parse(await read('design/font-sources/material-symbols-ligatures.json')));
     const retained = new Set(manifest.names);
     const missing = new Set();
+    // Mirror the generated data exclusions in optimize-material-symbols.py.
+    const catalogs = new Set([
+        'vendor/psd.mjs', 'js/utils/MinecraftLibrary.js', 'js/utils/MinecraftEntities.js', 'assets/entities_minecraft/manifest.json',
+        'js/utils/MinecraftBlocks.js', 'assets/blocks_minecraft/manifest.json',
+    ].map(file=>fileURLToPath(new URL('src/renderer/'+file,root))));
     async function visit(directory) {
         for (const entry of await fs.readdir(directory, {withFileTypes:true})) {
             const file = path.join(directory, entry.name);
+            if (catalogs.has(file)) continue;
             if (entry.isDirectory()) await visit(file);
             else if (/\.(js|mjs|html|css|json)$/.test(entry.name)) {
                 for (const token of (await fs.readFile(file,'utf8')).matchAll(/[a-z][a-z_0-9]*/g)) {

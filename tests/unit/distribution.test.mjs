@@ -11,7 +11,6 @@ test('Electron packaging includes production application and declares the public
     assert.equal(config.publish.provider,'generic');assert.match(config.publish.url,/MollyStudio-Releases\/releases\/latest\/download\/$/);assert.equal(config.asar,true);
     assert.ok(pkg.dependencies['electron-updater']);
     assert.equal(config.buildVersion,pkg.version+'.0');
-    assert.equal(config.portable.artifactName,'MollyStudio-${buildVersion}-${arch}-portable.${ext}');
     assert.equal(config.fileAssociations[0].ext,'mlst');
     assert.equal(config.nsis.perMachine,false);assert.equal(config.nsis.deleteAppDataOnUninstall,false);
     assert.ok(config.files.includes('!src/main/test-mode.cjs'));

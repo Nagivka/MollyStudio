@@ -1,10 +1,15 @@
 module.exports = {
     appId: 'ua.nagivka.mollystudio',
     productName: 'MollyStudio',
-    buildVersion: '1.4.6.0',
+    buildVersion: '1.5.0.0',
     copyright: 'Copyright © 2026 nagivka',
     directories: {output: 'dist'},
-    files: ['src/main/**/*.cjs', 'src/preload/**/*.cjs', 'src/renderer/**/*', 'package.json', '!src/main/test-mode.cjs'],
+    files: ['src/main/**/*.cjs', 'src/preload/**/*.cjs', 'src/renderer/**/*', 'package.json', '!src/main/test-mode.cjs',
+        // Platform packaging icons are read directly by electron-builder.
+        '!src/renderer/assets/images/icon/*.icns',
+        // Generation inputs are already compiled into the renderer catalogs.
+        '!src/renderer/assets/{blocks_minecraft,entities_minecraft,title_generator}/manifest.json',
+        '!src/renderer/assets/title_generator/material-catalog.json'],
     asar: true,
     electronFuses: {
         runAsNode: false,
@@ -37,14 +42,24 @@ module.exports = {
         target:[{target:'AppImage',arch:['x64','arm64']},{target:'deb',arch:['x64','arm64']},{target:'rpm',arch:['x64','arm64']},{target:'tar.gz',arch:['x64','arm64']}],
         artifactName:'MollyStudio-${buildVersion}-${arch}-linux.${ext}'
     },
-    flatpak: {
-        runtime:'org.freedesktop.Platform',sdk:'org.freedesktop.Sdk',runtimeVersion:'25.08',
-        base:'org.electronjs.Electron2.BaseApp',baseVersion:'25.08',branch:'stable',useWaylandFlags:true,
-        finishArgs:['--socket=wayland','--socket=fallback-x11','--share=ipc','--device=dri','--socket=pulseaudio','--share=network','--filesystem=home','--filesystem=/media','--filesystem=/run/media','--filesystem=/mnt']
+    // The default AppImage loader needs libfuse2, which current distributions no
+    // longer install. This one is static.
+    toolsets: {appimage:'1.0.3'},
+    deb: {
+        afterInstall:'scripts/packaging/linux-after-install.sh',
+        depends:['libgtk-3-0 | libgtk-3-0t64','libnotify4','libnss3','libxss1','libxtst6','xdg-utils','libatspi2.0-0 | libatspi2.0-0t64','libuuid1','libsecret-1-0',
+            'libasound2 | libasound2t64','libgbm1','libcups2 | libcups2t64','libxkbcommon0']
+    },
+    rpm: {
+        afterInstall:'scripts/packaging/linux-after-install.sh',
+        // Library names are the same in Fedora, openSUSE, RHEL and Mageia; package names are not.
+        depends:['libgtk-3.so.0','libnss3.so','libasound.so.2','libgbm.so.1','libatk-bridge-2.0.so.0','libatspi.so.0','libcups.so.2','libxkbcommon.so.0','libuuid.so.1']
+            .map(name=>name+'()(64bit)').concat('xdg-utils'),
+        // Two Electron applications otherwise own the same /usr/lib/.build-id files.
+        fpm:['--rpm-rpmbuild-define=_build_id_links none']
     },
     nsis: {oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true,
         include: 'scripts/installer/shortcuts.nsh',
         createDesktopShortcut: true, createStartMenuShortcut: true, shortcutName: 'MollyStudio',
-        installerLanguages: ['ru_RU', 'en_US'], displayLanguageSelector: true, deleteAppDataOnUninstall: false},
-    portable: {artifactName: 'MollyStudio-${buildVersion}-${arch}-portable.${ext}'}
+        installerLanguages: ['ru_RU', 'en_US'], displayLanguageSelector: true, deleteAppDataOnUninstall: false}
 };

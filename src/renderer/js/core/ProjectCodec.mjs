@@ -52,7 +52,7 @@ async function backgroundJSON(operation, payload) {
 }
 
 export function encodeProject(document) {
-    const bytes = (document?.layers || []).reduce((size, layer) => size + (layer.dataUrl?.length || 0) + (layer.sourceDataUrl?.length || 0), 0);
+    const bytes = (document?.layers || []).reduce((size, layer) => size + (layer.dataUrl?.length || 0) + (layer.sourceDataUrl?.length || 0) + (layer.maskDataUrl?.length || 0), 0);
     return measureAsync('project.encode', () => bytes < THRESHOLD ? JSON.stringify(document) : backgroundJSON('stringify', document));
 }
 

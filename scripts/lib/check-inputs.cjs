@@ -4,7 +4,8 @@ const {createHash} = require('node:crypto');
 
 // Hash code, binary resources and the checks themselves, including untracked
 // files. Test output, local profiles and release artifacts are not inputs.
-const inputs = ['src', 'scripts', 'tests', '.github', 'build-config','package.json', 'package-lock.json', 'electron-builder.cjs', 'tsconfig.json'];
+const inputs = ['src', 'scripts', 'tests', '.github', 'build-config', 'design/font-sources', 'docs', 'releases',
+    'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'package.json', 'package-lock.json', 'electron-builder.cjs', 'tsconfig.json'];
 const ignored = new Set(['node_modules', '__pycache__', '.test-output']);
 
 function checkInputs(root) {

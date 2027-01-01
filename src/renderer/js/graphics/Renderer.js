@@ -40,8 +40,8 @@ export default class Renderer {
 
     resize(width, height) {
         if (this.canvas) {
-            this.canvas.width = width;
-            this.canvas.height = height;
+            if (this.canvas.width !== width) this.canvas.width = width;
+            if (this.canvas.height !== height) this.canvas.height = height;
             this.canvas.style.width = width + 'px';
             this.canvas.style.height = height + 'px';
             if (this.canvas.parentElement) {
@@ -50,8 +50,9 @@ export default class Renderer {
             }
         }
         if (this.previewCanvas) {
-            this.previewCanvas.width = width;
-            this.previewCanvas.height = height;
+            if (this.previewCanvas.width !== width) this.previewCanvas.width = width;
+            if (this.previewCanvas.height !== height) this.previewCanvas.height = height;
+            this.clearPreview();
             this.previewCanvas.style.width = width + 'px';
             this.previewCanvas.style.height = height + 'px';
         }
@@ -121,25 +122,6 @@ export default class Renderer {
         } finally {output.width=output.height=1;}
     }
 
-    exportLayerToPNG(layerId) {
-        const layer = this.layerManager.getLayers().find(l => l.id === layerId);
-        if (!layer) return null;
-        const layers = this.layerManager.getLayers();
-        const included = new Set([layer.id]);
-        if (layer.isGroup) {
-            for (let pass = 0; pass < layers.length; pass++) {
-                const count = included.size;
-                for (const item of layers) if (included.has(item.groupId)) included.add(item.id);
-                if (included.size === count) break;
-            }
-        }
-        const output = document.createElement('canvas');
-        output.width = layer.width; output.height = layer.height;
-        try {
-            drawLayers(output.getContext('2d'), layers, { exclude: new Set(layers.filter(item => !included.has(item.id)).map(item => item.id)) });
-            return output.toDataURL('image/png');
-        } finally {output.width=output.height=1;}
-    }
 }
 
 instrumentMethods(Renderer.prototype,["render"],"canvas");

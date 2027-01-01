@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {createHash}=require('node:crypto');
-const {run}=require('./lib/portable-tools.cjs');
+const {run}=require('./lib/run-process.cjs');
 const {updateTarget,targetReleaseNames}=require('../src/main/update-targets.cjs');
 const root=path.resolve(__dirname,'..');
 async function buildNative(platform=process.platform,arch=process.arch){

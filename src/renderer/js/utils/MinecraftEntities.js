@@ -161,5 +161,671 @@ export const MINECRAFT_ENTITIES = [
     "name": "Житель",
     "en": "Villager",
     "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:allay",
+    "minecraftId": "allay",
+    "file": "allay.png",
+    "folder": "entities_minecraft",
+    "name": "Тихоня",
+    "en": "Allay",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:armadillo",
+    "minecraftId": "armadillo",
+    "file": "armadillo.png",
+    "folder": "entities_minecraft",
+    "name": "Броненосец",
+    "en": "Armadillo",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:axolotl",
+    "minecraftId": "axolotl",
+    "file": "axolotl.png",
+    "folder": "entities_minecraft",
+    "name": "Аксолотль",
+    "en": "Axolotl",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:bat",
+    "minecraftId": "bat",
+    "file": "bat.png",
+    "folder": "entities_minecraft",
+    "name": "Летучая мышь",
+    "en": "Bat",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:bee",
+    "minecraftId": "bee",
+    "file": "bee.png",
+    "folder": "entities_minecraft",
+    "name": "Пчела",
+    "en": "Bee",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:blaze",
+    "minecraftId": "blaze",
+    "file": "blaze.png",
+    "folder": "entities_minecraft",
+    "name": "Всполох",
+    "en": "Blaze",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:bogged",
+    "minecraftId": "bogged",
+    "file": "bogged.png",
+    "folder": "entities_minecraft",
+    "name": "Болотник",
+    "en": "Bogged",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:breeze",
+    "minecraftId": "breeze",
+    "file": "breeze.png",
+    "folder": "entities_minecraft",
+    "name": "Вихрь",
+    "en": "Breeze",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:camel",
+    "minecraftId": "camel",
+    "file": "camel.png",
+    "folder": "entities_minecraft",
+    "name": "Верблюд",
+    "en": "Camel",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:camel_husk",
+    "minecraftId": "camel_husk",
+    "file": "camel_husk.png",
+    "folder": "entities_minecraft",
+    "name": "Верблюд-кадавр",
+    "en": "Camel Husk",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:cat",
+    "minecraftId": "cat",
+    "file": "cat.png",
+    "folder": "entities_minecraft",
+    "name": "Кошка",
+    "en": "Cat",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:cod",
+    "minecraftId": "cod",
+    "file": "cod.png",
+    "folder": "entities_minecraft",
+    "name": "Треска",
+    "en": "Cod",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:copper_golem",
+    "minecraftId": "copper_golem",
+    "file": "copper_golem.png",
+    "folder": "entities_minecraft",
+    "name": "Медный голем",
+    "en": "Copper Golem",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:creaking",
+    "minecraftId": "creaking",
+    "file": "creaking.png",
+    "folder": "entities_minecraft",
+    "name": "Скрипун",
+    "en": "Creaking",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:dolphin",
+    "minecraftId": "dolphin",
+    "file": "dolphin.png",
+    "folder": "entities_minecraft",
+    "name": "Дельфин",
+    "en": "Dolphin",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:donkey",
+    "minecraftId": "donkey",
+    "file": "donkey.png",
+    "folder": "entities_minecraft",
+    "name": "Осёл",
+    "en": "Donkey",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:elder_guardian",
+    "minecraftId": "elder_guardian",
+    "file": "elder_guardian.png",
+    "folder": "entities_minecraft",
+    "name": "Древний страж",
+    "en": "Elder Guardian",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:ender_dragon",
+    "minecraftId": "ender_dragon",
+    "file": "ender_dragon.png",
+    "folder": "entities_minecraft",
+    "name": "Эндер-дракон",
+    "en": "Ender Dragon",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:endermite",
+    "minecraftId": "endermite",
+    "file": "endermite.png",
+    "folder": "entities_minecraft",
+    "name": "Эндермит",
+    "en": "Endermite",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:evoker",
+    "minecraftId": "evoker",
+    "file": "evoker.png",
+    "folder": "entities_minecraft",
+    "name": "Заклинатель",
+    "en": "Evoker",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:fox",
+    "minecraftId": "fox",
+    "file": "fox.png",
+    "folder": "entities_minecraft",
+    "name": "Лисица",
+    "en": "Fox",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:frog",
+    "minecraftId": "frog",
+    "file": "frog.png",
+    "folder": "entities_minecraft",
+    "name": "Лягушка",
+    "en": "Frog",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:frostbite",
+    "minecraftId": "frostbite",
+    "file": "frostbite.png",
+    "folder": "entities_minecraft",
+    "name": "Мерзляк",
+    "en": "Frostbite",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:giant",
+    "minecraftId": "giant",
+    "file": "giant.png",
+    "folder": "entities_minecraft",
+    "name": "Гигант",
+    "en": "Giant",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:glow_squid",
+    "minecraftId": "glow_squid",
+    "file": "glow_squid.png",
+    "folder": "entities_minecraft",
+    "name": "Светящийся спрут",
+    "en": "Glow Squid",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:goat",
+    "minecraftId": "goat",
+    "file": "goat.png",
+    "folder": "entities_minecraft",
+    "name": "Коза",
+    "en": "Goat",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:guardian",
+    "minecraftId": "guardian",
+    "file": "guardian.png",
+    "folder": "entities_minecraft",
+    "name": "Страж",
+    "en": "Guardian",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:happy_ghast",
+    "minecraftId": "happy_ghast",
+    "file": "happy_ghast.png",
+    "folder": "entities_minecraft",
+    "name": "Счастливый гаст",
+    "en": "Happy Ghast",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:hoglin",
+    "minecraftId": "hoglin",
+    "file": "hoglin.png",
+    "folder": "entities_minecraft",
+    "name": "Хоглин",
+    "en": "Hoglin",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:horse",
+    "minecraftId": "horse",
+    "file": "horse.png",
+    "folder": "entities_minecraft",
+    "name": "Лошадь",
+    "en": "Horse",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:illusioner",
+    "minecraftId": "illusioner",
+    "file": "illusioner.png",
+    "folder": "entities_minecraft",
+    "name": "Иллюзор",
+    "en": "Illusioner",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:llama",
+    "minecraftId": "llama",
+    "file": "llama.png",
+    "folder": "entities_minecraft",
+    "name": "Лама",
+    "en": "Llama",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:mooshroom",
+    "minecraftId": "mooshroom",
+    "file": "mooshroom.png",
+    "folder": "entities_minecraft",
+    "name": "Муушрум",
+    "en": "Mooshroom",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:mule",
+    "minecraftId": "mule",
+    "file": "mule.png",
+    "folder": "entities_minecraft",
+    "name": "Мул",
+    "en": "Mule",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:nautilus",
+    "minecraftId": "nautilus",
+    "file": "nautilus.png",
+    "folder": "entities_minecraft",
+    "name": "Наутилус",
+    "en": "Nautilus",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:ocelot",
+    "minecraftId": "ocelot",
+    "file": "ocelot.png",
+    "folder": "entities_minecraft",
+    "name": "Оцелот",
+    "en": "Ocelot",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:panda",
+    "minecraftId": "panda",
+    "file": "panda.png",
+    "folder": "entities_minecraft",
+    "name": "Панда",
+    "en": "Panda",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:parched",
+    "minecraftId": "parched",
+    "file": "parched.png",
+    "folder": "entities_minecraft",
+    "name": "Пустынник",
+    "en": "Parched",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:parrot",
+    "minecraftId": "parrot",
+    "file": "parrot.png",
+    "folder": "entities_minecraft",
+    "name": "Попугай",
+    "en": "Parrot",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:phantom",
+    "minecraftId": "phantom",
+    "file": "phantom.png",
+    "folder": "entities_minecraft",
+    "name": "Фантом",
+    "en": "Phantom",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:piglin",
+    "minecraftId": "piglin",
+    "file": "piglin.png",
+    "folder": "entities_minecraft",
+    "name": "Пиглин",
+    "en": "Piglin",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:piglin_brute",
+    "minecraftId": "piglin_brute",
+    "file": "piglin_brute.png",
+    "folder": "entities_minecraft",
+    "name": "Брутальный пиглин",
+    "en": "Piglin Brute",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:pillager",
+    "minecraftId": "pillager",
+    "file": "pillager.png",
+    "folder": "entities_minecraft",
+    "name": "Разбойник",
+    "en": "Pillager",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:polar_bear",
+    "minecraftId": "polar_bear",
+    "file": "polar_bear.png",
+    "folder": "entities_minecraft",
+    "name": "Белый медведь",
+    "en": "Polar Bear",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:pufferfish",
+    "minecraftId": "pufferfish",
+    "file": "pufferfish.png",
+    "folder": "entities_minecraft",
+    "name": "Иглобрюх",
+    "en": "Pufferfish",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:rabbit",
+    "minecraftId": "rabbit",
+    "file": "rabbit.png",
+    "folder": "entities_minecraft",
+    "name": "Кролик",
+    "en": "Rabbit",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:ravager",
+    "minecraftId": "ravager",
+    "file": "ravager.png",
+    "folder": "entities_minecraft",
+    "name": "Разоритель",
+    "en": "Ravager",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:salmon",
+    "minecraftId": "salmon",
+    "file": "salmon.png",
+    "folder": "entities_minecraft",
+    "name": "Лосось",
+    "en": "Salmon",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:sheep",
+    "minecraftId": "sheep",
+    "file": "sheep.png",
+    "folder": "entities_minecraft",
+    "name": "Овца",
+    "en": "Sheep",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:shulker",
+    "minecraftId": "shulker",
+    "file": "shulker.png",
+    "folder": "entities_minecraft",
+    "name": "Шалкер",
+    "en": "Shulker",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:silverfish",
+    "minecraftId": "silverfish",
+    "file": "silverfish.png",
+    "folder": "entities_minecraft",
+    "name": "Чешуйница",
+    "en": "Silverfish",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:skeleton_horse",
+    "minecraftId": "skeleton_horse",
+    "file": "skeleton_horse.png",
+    "folder": "entities_minecraft",
+    "name": "Лошадь-скелет",
+    "en": "Skeleton Horse",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:sniffer",
+    "minecraftId": "sniffer",
+    "file": "sniffer.png",
+    "folder": "entities_minecraft",
+    "name": "Нюхач",
+    "en": "Sniffer",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:snow_golem",
+    "minecraftId": "snow_golem",
+    "file": "snow_golem.png",
+    "folder": "entities_minecraft",
+    "name": "Снежный голем",
+    "en": "Snow Golem",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:squid",
+    "minecraftId": "squid",
+    "file": "squid.png",
+    "folder": "entities_minecraft",
+    "name": "Спрут",
+    "en": "Squid",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:stray",
+    "minecraftId": "stray",
+    "file": "stray.png",
+    "folder": "entities_minecraft",
+    "name": "Зимогор",
+    "en": "Stray",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:strider",
+    "minecraftId": "strider",
+    "file": "strider.png",
+    "folder": "entities_minecraft",
+    "name": "Лавомерка",
+    "en": "Strider",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:sulfur_cube",
+    "minecraftId": "sulfur_cube",
+    "file": "sulfur_cube.png",
+    "folder": "entities_minecraft",
+    "name": "Серный куб",
+    "en": "Sulfur Cube",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:tadpole",
+    "minecraftId": "tadpole",
+    "file": "tadpole.png",
+    "folder": "entities_minecraft",
+    "name": "Головастик",
+    "en": "Tadpole",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:trader_llama",
+    "minecraftId": "trader_llama",
+    "file": "trader_llama.png",
+    "folder": "entities_minecraft",
+    "name": "Лама торговца",
+    "en": "Trader Llama",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:tropical_fish",
+    "minecraftId": "tropical_fish",
+    "file": "tropical_fish.png",
+    "folder": "entities_minecraft",
+    "name": "Тропическая рыба",
+    "en": "Tropical Fish",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:turtle",
+    "minecraftId": "turtle",
+    "file": "turtle.png",
+    "folder": "entities_minecraft",
+    "name": "Черепаха",
+    "en": "Turtle",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:vex",
+    "minecraftId": "vex",
+    "file": "vex.png",
+    "folder": "entities_minecraft",
+    "name": "Вредина",
+    "en": "Vex",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:vindicator",
+    "minecraftId": "vindicator",
+    "file": "vindicator.png",
+    "folder": "entities_minecraft",
+    "name": "Поборник",
+    "en": "Vindicator",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:wandering_trader",
+    "minecraftId": "wandering_trader",
+    "file": "wandering_trader.png",
+    "folder": "entities_minecraft",
+    "name": "Странствующий торговец",
+    "en": "Wandering Trader",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:warden",
+    "minecraftId": "warden",
+    "file": "warden.png",
+    "folder": "entities_minecraft",
+    "name": "Хранитель",
+    "en": "Warden",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:witch",
+    "minecraftId": "witch",
+    "file": "witch.png",
+    "folder": "entities_minecraft",
+    "name": "Ведьма",
+    "en": "Witch",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:wither",
+    "minecraftId": "wither",
+    "file": "wither.png",
+    "folder": "entities_minecraft",
+    "name": "Визер",
+    "en": "Wither",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:wolf",
+    "minecraftId": "wolf",
+    "file": "wolf.png",
+    "folder": "entities_minecraft",
+    "name": "Волк",
+    "en": "Wolf",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:zoglin",
+    "minecraftId": "zoglin",
+    "file": "zoglin.png",
+    "folder": "entities_minecraft",
+    "name": "Зоглин",
+    "en": "Zoglin",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:zombie_horse",
+    "minecraftId": "zombie_horse",
+    "file": "zombie_horse.png",
+    "folder": "entities_minecraft",
+    "name": "Лошадь-зомби",
+    "en": "Zombie Horse",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:zombie_nautilus",
+    "minecraftId": "zombie_nautilus",
+    "file": "zombie_nautilus.png",
+    "folder": "entities_minecraft",
+    "name": "Наутилус-зомби",
+    "en": "Zombie Nautilus",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:zombie_villager",
+    "minecraftId": "zombie_villager",
+    "file": "zombie_villager.png",
+    "folder": "entities_minecraft",
+    "name": "Крестьянин-зомби",
+    "en": "Zombie Villager",
+    "category": "entity_renders"
+  },
+  {
+    "id": "entity_render:zombified_piglin",
+    "minecraftId": "zombified_piglin",
+    "file": "zombified_piglin.png",
+    "folder": "entities_minecraft",
+    "name": "Зомбифицированный пиглин",
+    "en": "Zombified Piglin",
+    "category": "entity_renders"
   }
 ];

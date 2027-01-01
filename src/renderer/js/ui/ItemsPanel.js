@@ -1,4 +1,15 @@
-import {bindAttribute, bindText, translate, getLanguage, uiLabel, localeValue} from '../core/Locale.mjs';
+import {library} from '../utils/MinecraftLibrary.js';
+import {indexResource,inCategory,searchResources} from '../core/ResourceSearch.mjs';
+import {resourceGrid} from './ResourceGrid.js';
+import {installPreview,inspectResource,label} from './ResourceStudio.js';
+const CARD_SIZE=40;
+const groups=[
+    ['variants','Варианты мобов','Mob variants'],['transport','Транспорт и игрок','Transport and player'],
+    ['building','Строительство','Building'],['decor','Декор','Decor'],['hostile','Враждебные','Hostile'],
+    ['peaceful','Мирные','Passive'],['neutral','Нейтральные','Neutral'],
+    ['hud','Интерфейс','Interface'],['weather','Окружение','Environment']
+].map(([id,name,en])=>({id,name,en,icon:'category'}));
+import {bindAttribute, bindText, getLanguage} from '../core/Locale.mjs';
 import { MINECRAFT_ITEMS, ITEM_CATEGORIES } from '../utils/MinecraftItems.js';
 import { MINECRAFT_BLOCKS } from '../utils/MinecraftBlocks.js';
 import { MINECRAFT_ENTITIES } from '../utils/MinecraftEntities.js';
@@ -10,15 +21,12 @@ export default class ItemsPanel {
         this.tools = tools;
         this.history = history;
 
-        // Pre-compute search keys for instant zero-allocation search
-        this.items = [...MINECRAFT_ITEMS, ...MINECRAFT_BLOCKS, ...MINECRAFT_ENTITIES].map(item => ({
-            ...item, _searchKey: `${item.name || ''} ${item.en || ''} ${item.id || ''} ${item.pack || ''}`.toLowerCase()
-        }));
+        this.items=[...MINECRAFT_ITEMS,...MINECRAFT_BLOCKS,...MINECRAFT_ENTITIES,...library].map(indexResource);
         this.itemsById = new Map(this.items.map(item => [item.id, item]));
 
         this.favorites=new Set(this.readSavedItems('molly-items-favorites-v1'));
         this.recent=this.readSavedItems('molly-items-recent-v1');
-        this.categories = [ITEM_CATEGORIES[0], {id:'favorites',name:'Избранное',icon:'star'}, {id:'recent',name:'Недавние',icon:'history'}, { id: 'block_renders', name: 'Объёмные блоки', icon: 'deployed_code' }, {id:'entity_renders',name:'Сущности',icon:'egg'}, ...ITEM_CATEGORIES.slice(1)];
+        this.categories = [ITEM_CATEGORIES[0], {id:'favorites',name:'Избранное',icon:'star'}, {id:'recent',name:'Недавние',icon:'history'}, { id: 'block_renders', name: 'Объёмные блоки', icon: 'deployed_code' }, {id:'entity_renders',name:'Сущности',icon:'egg'}, ...groups,...ITEM_CATEGORIES.slice(1)];
         this.activeCategory = 'all';
         this.searchQuery = '';
         this.searchDebounceTimer = null;
@@ -31,6 +39,10 @@ export default class ItemsPanel {
         this.countBadge = document.getElementById('items-count-badge');
         this.emptyState = document.getElementById('items-empty-state');
 
+        if(this.gridElement){
+            this.virtual=resourceGrid(this.gridElement);
+            installPreview(this);
+        }
         this.init();
         window.addEventListener('storage',event=>{
             if(!['molly-items-favorites-v1','molly-items-recent-v1'].includes(event.key))return;
@@ -42,23 +54,27 @@ export default class ItemsPanel {
         this.setupEventDelegation();
         this.renderCategories();
         this.setupListeners();
-        this.renderItems();
+        // The catalog is below the inspector and hidden in generator projects.
+        if (this.panelElement && typeof IntersectionObserver !== 'undefined') {
+            this.startObserver = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) this.renderItems();
+            }, {rootMargin:'160px'});
+            this.startObserver.observe(this.panelElement);
+        } else this.renderItems();
     }
 
     setupEventDelegation() {
         if (!this.gridElement) return;
         this.gridElement.setAttribute('role','group');bindAttribute(this.gridElement, "aria-label", 'Ресурсы Minecraft');
         this.gridElement.addEventListener('contextmenu',event=>{
-            const card=event.target.closest('.md-item-card');if(!card)return;event.preventDefault();this.toggleFavorite(card.dataset.id);
+            const card=event.target.closest('.md-item-card');if(!card)return;event.preventDefault();inspectResource(this,this.itemsById.get(card.dataset.id));
         });
         this.gridElement.addEventListener('keydown',event=>{
             const card=event.target.closest('.md-item-card');if(!card)return;
-            if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();event.stopPropagation();this.toggleFavorite(card.dataset.id);return;}
+            if(event.key==='ContextMenu'||event.shiftKey&&event.key==='F10'){event.preventDefault();event.stopPropagation();inspectResource(this,this.itemsById.get(card.dataset.id));return;}
             if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
             event.preventDefault();event.stopPropagation();
-            const cards=[...this.gridElement.querySelectorAll('.md-item-card')],index=cards.indexOf(card),columns=getComputedStyle(this.gridElement).gridTemplateColumns.split(' ').length;
-            let next=event.key==='Home'?0:event.key==='End'?cards.length-1:index+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[event.key]||0);
-            next=Math.max(0,Math.min(cards.length-1,next));cards.forEach((item,i)=>item.tabIndex=i===next?0:-1);cards[next]?.focus();
+            this.virtual.move(+card.dataset.index,event.key);
         });
 
         this.gridElement.addEventListener('click', (e) => {
@@ -66,7 +82,9 @@ export default class ItemsPanel {
             if (!card) return;
             const itemId = card.dataset.id;
             const item = this.itemsById.get(itemId);
-            if (item) this.addItemToCanvas(item);
+            if(!item)return;
+            if(e.altKey)inspectResource(this,item);
+            else this.addItemToCanvas(item);
         });
 
         this.gridElement.addEventListener('dragstart', (e) => {
@@ -75,7 +93,7 @@ export default class ItemsPanel {
             const itemId = card.dataset.id;
             const item = this.itemsById.get(itemId);
             if (item) {
-                e.dataTransfer.setData('application/minecraft-item', JSON.stringify(item));
+                e.dataTransfer.setData('application/minecraft-item', JSON.stringify({id:item.id}));
                 e.dataTransfer.setData('text/plain', item.id);
                 e.dataTransfer.effectAllowed = 'copy';
                 card.classList.add('dragging');
@@ -159,7 +177,7 @@ export default class ItemsPanel {
             icon.innerText = cat.icon || 'grid_view';
 
             const span = document.createElement('span');
-            bindText(span, cat.name);
+            if(cat.en)span.textContent=label(cat);else bindText(span, cat.name);
 
             chip.appendChild(icon);
             chip.appendChild(span);
@@ -187,41 +205,28 @@ export default class ItemsPanel {
     getFilteredItems() {
         const source=this.activeCategory==='favorites'?this.items.filter(item=>this.favorites.has(item.id))
             :this.activeCategory==='recent'?this.recent.map(id=>this.itemsById.get(id)).filter(Boolean):this.items;
-        const hasCategory = !['all','favorites','recent'].includes(this.activeCategory);
-        const query = this.searchQuery;
+        const filtered=['favorites','recent'].includes(this.activeCategory)?source:source.filter(i=>inCategory(i,this.activeCategory));
+        return searchResources(filtered,this.searchQuery);
+    }
 
-        if (!hasCategory && !query) {
-            return source;
-        }
-
-        return source.filter(item => {
-            if (hasCategory && item.category !== this.activeCategory) {
-                return false;
-            }
-            if (query && !item._searchKey.includes(query)) {
-                return false;
-            }
-            return true;
-        });
+    url(item){
+        return item.url||'assets/'+(item.folder||'items_minecraft')+'/'+item.file;
     }
 
     renderItems() {
-        if (!this.gridElement) return;
-        const generation=this.renderGeneration=(this.renderGeneration||0)+1;
-        this._itemObserver?.disconnect();
-
-        if (this._renderChunkTimer) {
-            cancelAnimationFrame(this._renderChunkTimer);
-            this._renderChunkTimer = null;
-        }
-
-        const filtered = this.getFilteredItems();
+        this.startObserver?.disconnect();
+        this.startObserver=null;
+        if(!this.gridElement)return;
+        const filtered=this.getFilteredItems();
+        const key=JSON.stringify([this.activeCategory,this.searchQuery]);
+        const reset=key!==this.lastKey;
+        this.lastKey=key;
         if (this.countBadge) {
             this.countBadge.innerText = filtered.length;
         }
 
         if (filtered.length === 0) {
-            this.gridElement.replaceChildren();
+            this.virtual.show([],null,CARD_SIZE,true);
             this.gridElement.style.display = 'none';
             if (this.emptyState) this.emptyState.style.display = 'flex';
             return;
@@ -230,27 +235,24 @@ export default class ItemsPanel {
         this.gridElement.style.display = 'grid';
         if (this.emptyState) this.emptyState.style.display = 'none';
 
-        this.gridElement.innerHTML = '';
+
 
         const createCard = (item) => {
             const cell = document.createElement('button');
             cell.type = 'button';
             cell.className = 'md-item-card';
-            bindAttribute(cell, "title", "{0} [{1}]\nID: {2}\nНажмите или перетащите на холст\nПравой кнопкой / Shift+F10 — {3}", {0: localeValue(item.name || item.id, item.en || item.id), 1: item.en || '', 2: item.id, 3: uiLabel(this.favorites.has(item.id)?'убрать из избранного':'в избранное')});
+            cell.setAttribute('aria-label',label(item));
+            cell.setAttribute('aria-haspopup','dialog');
             cell.tabIndex=-1;
             cell.dataset.id = item.id;
             cell.draggable = true;
 
-            const folder = item.folder || 'items_minecraft';
-            const assetPath = `assets/${folder}/${item.file}`;
-
+            const assetPath=this.url(item);
             const img = document.createElement('img');
             img.src = assetPath;
-            img.alt = item.name || item.id;
+            img.alt = '';
             img.decoding = 'async';
-            // Tinted previews decode through an off-DOM image, which must not
-            // wait for the visibility-based lazy loader.
-            img.loading = item.designable ? 'eager' : 'lazy';
+            img.loading = 'lazy';
             img.draggable = false;
             img.width = 32;
             img.height = 32;
@@ -270,48 +272,14 @@ export default class ItemsPanel {
             return cell;
         };
 
-        const INITIAL_BATCH = 60;
-        const fragment = document.createDocumentFragment();
-        const firstCount = Math.min(filtered.length, INITIAL_BATCH);
-
-        for (let i = 0; i < firstCount; i++) {
-            fragment.appendChild(createCard(filtered[i]));
-        }
-        this.gridElement.appendChild(fragment);
-        this.gridElement.firstElementChild?.setAttribute('tabindex','0');
-
-        if (filtered.length > INITIAL_BATCH) {
-            let currentIndex = INITIAL_BATCH;
-            const BATCH_SIZE = 80;
-
-            const renderNextBatch = () => {
-                if(generation!==this.renderGeneration)return;
-                this._itemObserver?.disconnect();
-                const batchFrag = document.createDocumentFragment();
-                const limit = Math.min(filtered.length, currentIndex + BATCH_SIZE);
-                for (let i = currentIndex; i < limit; i++) {
-                    batchFrag.appendChild(createCard(filtered[i]));
-                }
-                this.gridElement.appendChild(batchFrag);
-                currentIndex = limit;
-
-                if (currentIndex < filtered.length) {
-                    if(this._itemObserver)this._itemObserver.observe(this.gridElement.lastElementChild);
-                    else this._renderChunkTimer = requestAnimationFrame(renderNextBatch);
-                }
-            };
-            if(typeof IntersectionObserver!=='undefined'){
-                this._itemObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))renderNextBatch();},{root:this.gridElement.parentElement,rootMargin:'200px'});
-                this._itemObserver.observe(this.gridElement.lastElementChild);
-            }else this._renderChunkTimer = requestAnimationFrame(renderNextBatch);
-        }
+        this.virtual.show(filtered,createCard,CARD_SIZE,reset);
     }
 
-    async addItemToCanvas(item, targetX = null, targetY = null) {
-        item = this.itemsById.get(item?.id);
+    async addItemToCanvas(item,targetX=null,targetY=null,preparedUrl=null) {
+        item=this.itemsById.get(item?.id);
         const app = window.mollyEditor;
         if (!item || !app) return false;
-        const result = await app.importImage(`assets/${item.folder || 'items_minecraft'}/${item.file}`, {
+        const result = await app.importImage(preparedUrl||this.url(item), {
             name: getLanguage()==='en'?(item.en||item.name||item.id):(item.name||item.en||item.id), position: 'item', x: targetX, y: targetY
         });
         if (!result) return false;
@@ -338,4 +306,3 @@ export default class ItemsPanel {
         if(card){this.gridElement.querySelectorAll('.md-item-card').forEach(item=>item.tabIndex=item===card?0:-1);card.focus();}
     }
 }
-

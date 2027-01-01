@@ -1,10 +1,8 @@
 import {installDiagnostics} from './Diagnostics.mjs';
 import {syncAmbientWeather} from '../ui/AmbientWeather.js';
-import {syncUISounds} from '../ui/UISounds.js';
 import {syncSeasonalDetails} from '../ui/SeasonalDetails.js';
 import {syncDeveloperMonitor} from '../ui/DeveloperMonitor.js';
 import {installLiquidGlassMotion} from '../ui/LiquidGlassMotion.js';
-import {syncBasementPalette} from '../utils/Palettes.js';
 /**
  * SettingsManager - Pure Material Design 3 Configuration and Dynamic Color Manager.
  * Manages standard themes and the experimental Minecraft dark/light pair,
@@ -15,7 +13,6 @@ import {normalizeShortcutBindings} from './Shortcuts.mjs';
 import {setLanguage, LANGUAGES} from './Locale.mjs';
 
 export const NUMERIC_SETTING_RANGES = {
-    uiSoundVolume: [0, 100],
     gridOpacity: [0, 100], gridMinZoom: [1, 32], undoLimit: [10, 200],
     snapThreshold: [0, 64], exportScale: [1, 16], autosaveInterval: [0, 10],
     weatherSpeed: [25, 200], weatherWind: [-100, 100], weatherOpacity: [15, 100], weatherSize: [25, 400]
@@ -28,8 +25,6 @@ export default class SettingsManager {
         this.defaults = {
             theme: 'dark',
             language: 'ru',
-            fontFamily: 'google-sans',
-            accentFontFamily: 'google-sans',
             accentColor: 'auto',
             uiScale: '100%',
             animationsEnabled: true,
@@ -41,7 +36,6 @@ export default class SettingsManager {
             liquidGlassEnabled: false,
             seasonalDetailsEnabled: true,
             developerUnlocked: false,
-            basementPaletteUnlocked: false,
             developerLayoutBounds: false,
             developerWeatherBounds: false,
             developerPerformance: false,
@@ -49,9 +43,6 @@ export default class SettingsManager {
             developerPixelGrid: false,
             developerTitleMesh: false,
             developerHoliday: 'auto',
-            uiSoundProfile: 'auto',
-            uiSoundsEnabled: false,
-            uiSoundVolume: 35,
             weatherEffect: 'none',
             weatherDensity: 'normal',
             weatherLeaves: 'all',
@@ -78,12 +69,7 @@ export default class SettingsManager {
             exportScale: 1,
             exportTrim: false,
             autosaveInterval: 0,
-            confirmClose: true,
-            discordRPC: true,
-            discordShowProject: true,
-            discordShowTool: true,
-            discordShowTime: true,
-            discordClientId: '1543550000133574677'
+            confirmClose: true
         };
 
         this.settings = this.loadSettings();
@@ -96,8 +82,6 @@ export default class SettingsManager {
                     this.settings = this.normalizeSettings(data.key === 'all' ? data.settings : { ...this.settings, [data.key]: data.value });
                     this.settings.theme = this.normalizeTheme(this.settings.theme);
                     this.settings.accentColor = this.normalizeAccentColor(this.settings.accentColor);
-                    this.settings.fontFamily = 'google-sans';
-                    this.settings.accentFontFamily = 'google-sans';
                     if (data.key === 'all') {
                         this.applyAll();
                     } else {
@@ -116,8 +100,6 @@ export default class SettingsManager {
                         this.settings = this.normalizeSettings(JSON.parse(e.newValue));
                         this.settings.theme = this.normalizeTheme(this.settings.theme);
                         this.settings.accentColor = this.normalizeAccentColor(this.settings.accentColor);
-                        this.settings.fontFamily = 'google-sans';
-                        this.settings.accentFontFamily = 'google-sans';
                         this.applyAll();
                         this.bus?.emit('SETTINGS_CHANGED', { key: 'all', settings: this.settings });
                     } catch (_) {}
@@ -152,7 +134,6 @@ export default class SettingsManager {
         }
         const choices = {
             developerHoliday:['auto','newyear','christmas','halloween','studioBirthday','authorBirthday'],
-            uiSoundProfile: ['auto','soft','pixel'],
             language: LANGUAGES.map(language=>language.id),
             weatherEffect: ['none', 'rain', 'snow', 'leaves'],
             weatherDensity: ['light', 'normal', 'dense'],
@@ -169,8 +150,6 @@ export default class SettingsManager {
         }
         settings.theme = this.normalizeTheme(settings.theme);
         settings.accentColor = this.normalizeAccentColor(settings.accentColor);
-        settings.fontFamily = settings.accentFontFamily = 'google-sans';
-        settings.discordClientId = this.defaults.discordClientId;
         settings.shortcutBindings = normalizeShortcutBindings(values.shortcutBindings);
         return settings;
     }
@@ -200,7 +179,6 @@ export default class SettingsManager {
     }
 
     set(key, value) {
-        if (key === 'fontFamily' || key === 'accentFontFamily') value = 'google-sans';
         if (key === 'theme') value = this.normalizeTheme(value);
         if (key === 'accentColor') value = this.normalizeAccentColor(value);
         if (!Object.hasOwn(this.defaults, key)) return;
@@ -233,6 +211,8 @@ export default class SettingsManager {
         try {
             const parsed = JSON.parse(jsonStr);
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+            // An unrelated JSON document must not silently reset every setting.
+            if (!Object.keys(parsed).some(key => Object.hasOwn(this.defaults, key))) return false;
             this.settings = this.normalizeSettings(parsed);
             this.saveSettings();
             this.applyAll();
@@ -333,7 +313,6 @@ export default class SettingsManager {
     }
 
     apply(key, value) {
-        if(key==='basementPaletteUnlocked')syncBasementPalette(value);
         if(key==='developerUnlocked'||key==='developerWeatherBounds')document.documentElement.classList.toggle('developer-weather-bounds',this.settings.developerUnlocked&&this.settings.developerWeatherBounds);
         if(key==='developerUnlocked'||key==='developerPerformance')syncDeveloperMonitor(this.settings.developerUnlocked&&this.settings.developerPerformance);
         if((key==='developerHoliday'||key==='developerUnlocked')&&!this.applyingAll)syncSeasonalDetails(this.settings);
@@ -353,11 +332,6 @@ export default class SettingsManager {
             case 'cardMotionEnabled':root.classList.toggle('no-card-motion',value===false);break;
             case 'themeTransitionsEnabled':root.classList.toggle('no-theme-transition',value===false);break;
             case 'saveFeedbackEnabled':root.classList.toggle('no-save-feedback',value===false);break;
-            case 'uiSoundProfile':syncUISounds(this.settings);break;
-            case 'uiSoundsEnabled':
-            case 'uiSoundVolume':
-                syncUISounds(this.settings);
-                break;
             case 'language':
                 setLanguage(value);
                 globalThis.window?.desktopAPI?.setLanguage?.(value)?.catch(error => console.warn('Native language:', error));
@@ -377,15 +351,6 @@ export default class SettingsManager {
                 break;
             }
 
-            case 'fontFamily': {
-                root.style.setProperty('--md-sys-font-family', "'Google Sans', sans-serif");
-                break;
-            }
-
-            case 'accentFontFamily': {
-                root.style.setProperty('--md-sys-font-accent', "'Google Sans', sans-serif");
-                break;
-            }
 
             case 'pipetteSampleSize': {
                 const sample = document.getElementById('pipette-sample');
@@ -444,14 +409,6 @@ export default class SettingsManager {
                 root.setAttribute('data-checker', value);
                 break;
 
-            case 'discordRPC':
-                window.desktopAPI?.setDiscordEnabled?.(value)?.catch?.(() => {});
-                break;
-
-            case 'discordClientId':
-                window.desktopAPI?.setDiscordClientId?.(value)?.catch?.(() => {});
-                break;
-
             case 'showPixelGrid':
             case 'gridOpacity':
             case 'gridColor':
@@ -489,7 +446,7 @@ export default class SettingsManager {
         const secondarySaturation = hsl.s === 0 ? 0 : clamp(Math.round(hsl.s * 0.35), 10, 28);
         const tertiarySaturation = hsl.s === 0 ? 0 : clamp(Math.round(hsl.s * 0.65), 24, 52);
         const secondaryRgb = this.readableAccentTone(hsl.h, secondarySaturation, isLight ? 40 : 80, isLight);
-        const secondaryContainerRgb = this.hslToRgb(hsl.h, secondarySaturation, isLight ? 92 : 28);
+        const secondaryContainerRgb = this.hslToRgb(hsl.h, secondarySaturation, isLight ? 78 : 28);
         const tertiaryHue = (hsl.h + 40) % 360;
         const tertiaryRgb = this.readableAccentTone(tertiaryHue, tertiarySaturation, isLight ? 40 : 80, isLight);
         const tertiaryContainerRgb = this.hslToRgb(tertiaryHue, tertiarySaturation, isLight ? 92 : 32);

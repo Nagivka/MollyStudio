@@ -87,7 +87,7 @@ test('successful tab close releases current and historical caches while a refuse
     const current=new Layer('current','',12,8),removed=new Layer('removed','',12,8),otherLayer=new Layer('other','',12,8);
     const currentState=textured(current),removedState=textured(removed);textured(otherLayer);
     const project={id:'p',name:'P',layers:[current],undoStack:[{layer:removed}]},other={id:'other',layers:[otherLayer]},app=Object.create(App.prototype);
-    let allow=false;Object.assign(app,{projects:[project,other],activeProjectId:'p',tools:{finishDocument:()=>true},settingsManager:{get:()=>false},showToast(){},updateDiscordPresence(){},loadProjectState(id){this.activeProjectId=id;},projectManager:{waitForPendingSaves:async()=>{},flushProject:async()=>allow,releaseProject(){}}});
+    let allow=false;Object.assign(app,{projects:[project,other],activeProjectId:'p',tools:{finishDocument:()=>true},settingsManager:{get:()=>false},showToast(){},loadProjectState(id){this.activeProjectId=id;},projectManager:{waitForPendingSaves:async()=>{},flushProject:async()=>allow,releaseProject(){}}});
     assert.equal(await app.closeProject('p'),false);assert.equal(current.fxCanvas.width,12);assert.equal(removed.fxCanvas.width,12);
     allow=true;assert.equal(await app.closeProject('p'),true);released([...currentState.buffers,...removedState.buffers]);
     assert.equal(otherLayer.fxCanvas.width,12);assert.equal(current.sourceCanvas,currentState.master);assert.deepEqual(app.projects,[other]);

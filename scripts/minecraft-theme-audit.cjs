@@ -42,7 +42,7 @@ const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
         }
         for(const theme of editorOnly?[]:['minecraft','light-minecraft']) {
             for(const [width,height,zoom,language] of [[1440,900,1,'ru'],[1000,760,1.25,'en']]) {
-                for(const tab of ['appearance','effects','canvas','tools','export','discord','backup','hotkeys','about']) {
+                for(const tab of ['appearance','effects','canvas','tools','export','backup','hotkeys','about']) {
                     await win.loadFile(path.join(root,'src/renderer/settings.html'),{query:{tab}});
                     win.setContentSize(width,height);win.webContents.setZoomFactor(zoom);
                     await win.page.evaluate(async ({theme,language})=>{

@@ -225,7 +225,7 @@ export class ButtonGeneratorController extends ButtonGeneratorModel {
             if (!v.startsWith('#')) v = '#' + v;
             if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
                 this.setMasterColor(v);
-            }
+            } else e.target.value = this.masterBaseColor;
         });
 
         solidColorBox?.addEventListener('dragover', (e) => {
@@ -429,7 +429,7 @@ export class ButtonGeneratorController extends ButtonGeneratorModel {
                 if (!val.startsWith('#')) val = '#' + val;
                 if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
                     this.setGradientStopColor(idx, val);
-                }
+                } else e.target.value = this.gradientColors[idx];
             });
             row.appendChild(textInput);
 

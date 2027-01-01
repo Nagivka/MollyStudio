@@ -54,7 +54,8 @@ test('legacy gradient reapplies decorations after every RGB reset and ends with 
     assert.equal(formatGradient('', [], 'hex'), '');
 });
 test('generated block catalog has unique IDs, translated names and valid transparent PNGs', async () => {
-    assert.ok(MINECRAFT_BLOCKS.length>=800);
+    assert.equal(MINECRAFT_BLOCKS.length,1313);
+    for(const id of ['chest','lava','oak_door','redstone_wire','air','white_wall_banner']) assert.ok(MINECRAFT_BLOCKS.some(item=>item.minecraftId===id));
     assert.equal(new Set(MINECRAFT_BLOCKS.map(item=>item.id)).size,MINECRAFT_BLOCKS.length);
     for (const item of MINECRAFT_BLOCKS) {
         assert.match(item.file,/^[a-z0-9_]+\.png$/);
@@ -66,7 +67,8 @@ test('generated block catalog has unique IDs, translated names and valid transpa
 });
 
 test('entity catalog preserves its namespace and uses correctly sized RGBA resources', async () => {
-    assert.ok(MINECRAFT_ENTITIES.length>=18);
+    assert.equal(MINECRAFT_ENTITIES.filter(item=>item.minecraftId!=='ghast_shooting').length,91);
+    for(const id of ['ender_dragon','wither','allay','camel_husk','ghast_shooting']) assert.ok(MINECRAFT_ENTITIES.some(item=>item.minecraftId===id));
     const ids=new Set();
     for(const item of MINECRAFT_ENTITIES){
         assert.ok(!ids.has(item.id));ids.add(item.id);

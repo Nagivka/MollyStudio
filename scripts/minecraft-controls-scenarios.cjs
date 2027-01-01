@@ -114,7 +114,7 @@ const {app, root, ready, makeWindow, settle} = require('./lib/electron-harness.c
                             return {face:s.backgroundColor,bevel,border:s.borderTopColor,rect:[r.x,r.y,r.width,r.height],scale:s.scale,filter:s.filter};
                         });
                         await win.page.mouse.move(2,2);await settle(win);const normal=await sample();
-                        await win.page.locator('#action').hover();await settle(win);const hover=await sample();
+                        await win.page.locator('#action').hover();await win.page.waitForFunction(()=>document.querySelector('#action').matches(':hover'));await settle(win);const hover=await sample();
                         const brightness=color=>color.match(/[\d.]+/g).slice(0,3).map(Number).reduce((a,b)=>a+b,0);
                         assert(brightness(hover.face)<brightness(normal.face)&&brightness(hover.bevel)>brightness(normal.bevel), 'hover darkens only face and brightens bevel');
                         assert(hover.border===normal.border&&hover.rect.join()===normal.rect.join(), 'hover preserves outline and hit area');

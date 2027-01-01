@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),net=require('node:net'),{spawn,execFileSync}=require('node:child_process'),{once}=require('node:events');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright-core'),{PNG}=require('pngjs'),{distributionLayout}=require('./lib/distribution-layout.cjs');
-const {run}=require('./lib/portable-tools.cjs');
+const {run}=require('./lib/run-process.cjs');
 const root=path.resolve(__dirname,'..'),delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 async function waitForProject(context, file) {
@@ -50,7 +50,8 @@ async function checkProjectAssociation(executable, fixture) {
     const executable=process.argv[2]?path.resolve(process.argv[2]):distributionLayout(path.join(root,report.unpacked),process.platform).executable;
     const env={...process.env};for(const key of ['MOLLY_TEST_PROFILE','MOLLY_MANUAL_CHECK','ELECTRON_RUN_AS_NODE','NODE_OPTIONS'])delete env[key];
     if(wayland){delete env.DISPLAY;env.XDG_CONFIG_HOME=path.dirname(profile);env.WAYLAND_DEBUG='client';}
-    if(appImage)env.APPIMAGE_EXTRACT_AND_RUN='1';
+    // The FUSE run matches a double click on a desktop without libfuse2.
+    if(appImage&&process.argv[4]!=='fuse')env.APPIMAGE_EXTRACT_AND_RUN='1';
     let child,browser,log='';
     try{
         if(installed)await checkProjectAssociation(executable,fixture);

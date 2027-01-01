@@ -45,6 +45,12 @@ codepoints = set()
 for file in sorted((ROOT / 'src/renderer').rglob('*')):
     if file.suffix not in {'.js', '.mjs', '.html', '.css', '.json'}:
         continue
+    # Generated Minecraft identifiers are data, not UI ligatures.
+    if file.relative_to(ROOT / 'src/renderer').as_posix() in {
+        'vendor/psd.mjs', 'js/utils/MinecraftLibrary.js', 'js/utils/MinecraftEntities.js', 'assets/entities_minecraft/manifest.json',
+        'js/utils/MinecraftBlocks.js', 'assets/blocks_minecraft/manifest.json',
+    }:
+        continue
     text = file.read_text(encoding='utf-8')
     tokens.update(re.findall(r'[a-z][a-z_0-9]*', text))
     codepoints.update(ord(char) for char in text if ord(char) >= 0xE000 and ord(char) in cmap)

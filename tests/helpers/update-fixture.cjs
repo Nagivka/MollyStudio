@@ -47,7 +47,7 @@ async function installFixture(electron,runtime,profile) {
             assets:files.map(file=>({name:file.name,size:file.bytes.length,browser_download_url:security.downloadBase(version)+file.name}))}));
         const data=content.get(url.split('/').pop());if(!data)throw Error('fixture request');return data;
     };
-    const service=new UpdateService({app:fakeApp,windows:runtime.windows,testMode:false,platform:'win32',arch:'x64',portable:false,
+    const service=new UpdateService({app:fakeApp,windows:runtime.windows,testMode:false,platform:'win32',arch:'x64',
         request,publicKey,engineFactory:()=>engine,now:()=>time});await service.ready;
     // Keep the private test process alive after its final real editor closes.
     // The inert install callback below is inspected from Playwright afterwards.

@@ -3,7 +3,7 @@
 No source pack files are changed. GUI transforms, inherited elements/textures,
 UV rotation, element rotation, alpha, first animation frames and item tints are
 resolved offline. Entity/special renderers are deliberately reported as skipped.
-Run: python scripts/generate-minecraft-resources.py "path/to/pack" --version 26.4-snapshot-6
+Run: python scripts/generate-minecraft-resources.py "path/to/pack" --version 26.4
 """
 import argparse
 import hashlib
@@ -87,7 +87,7 @@ class Renderer:
             return image.getpixel((int((1 - temperature) * (image.width - 1)), int((1 - rainfall) * (image.height - 1))))[:3]
         return (255, 255, 255)
 
-    def render(self, name, tints):
+    def render(self, name, tints, collect=None):
         model = self.model(name)
         elements = model.get('elements', [])
         if not elements:
@@ -96,7 +96,7 @@ class Renderer:
         angles = transform.get('rotation', [30, 225, 0])
         scale = transform.get('scale', [.625] * 3)
         translation = transform.get('translation', [0] * 3)
-        fragments = [[] for _ in range(SIZE * SIZE)]
+        fragments = [[] for _ in range(SIZE * SIZE)] if collect is None else None
         face_id = 0
 
         def project(point, element_rotation=None):
@@ -108,6 +108,8 @@ class Renderer:
                     factor = 1 / math.cos(math.radians(angle))
                     point = [value if 'xyz'[i] == axis else value * factor for i, value in enumerate(point)]
                 point = [point[i] + origin[i] for i in range(3)]
+            if collect is not None:
+                return [v-8 for v in point]
             point = [(point[i] - 8) * scale[i] for i in range(3)]
             for axis, angle in [('y', angles[1]), ('x', angles[0]), ('z', angles[2])]:
                 point = rotate(point, axis, angle)
@@ -132,9 +134,11 @@ class Renderer:
                 # Clockwise screen polygon means a front-facing model face.
                 a, b, c = points[:3]
                 cross = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
-                if cross >= -1e-8:
+                if collect is None and cross >= -1e-8:
                     continue
                 texture_name = face['texture']
+                if texture_name in model.get('textures', {}):
+                    texture_name = '#' + texture_name
                 visited = set()
                 while isinstance(texture_name, str) and texture_name.startswith('#'):
                     if texture_name in visited:
@@ -150,6 +154,9 @@ class Renderer:
                 offset = (face.get('rotation', 0) // 90) % 4
                 uvs = uvs[-offset:] + uvs[:-offset] if offset else uvs
                 tint = self.tint(tints, face.get('tintindex'))
+                if collect is not None:
+                    collect(texture_name, texture, tint, points, uvs)
+                    continue
                 shade = 1 if model.get('gui_light') == 'front' or element.get('shade') is False else {'up':1,'down':.55,'north':.78,'south':.78,'east':.64,'west':.64}[side]
                 covered = set()
                 for indices in ((0,1,2),(0,2,3)):
@@ -176,6 +183,8 @@ class Renderer:
                             color = tuple(round(rgba[i]*tint[i]/255*shade) for i in range(3))+(rgba[3],)
                             fragments[pixel].append((round(depth, 7),face_id,color))
         image = Image.new('RGBA',(SIZE,SIZE))
+        if collect is not None:
+            return
         result = []
         for layers in fragments:
             rgb, alpha = [0.,0.,0.], 0.

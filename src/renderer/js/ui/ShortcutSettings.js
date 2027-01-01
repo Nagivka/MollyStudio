@@ -24,23 +24,23 @@ export function renderShortcutSettings(container,settings){
             const reset=document.createElement('button');reset.className='md-icon-btn';reset.type='button';bindAttribute(reset, "aria-label", "Сбросить сочетание: {0}", {0: uiLabel(command.label)});
             reset.innerHTML='<i class="material-symbols-rounded" aria-hidden="true">restart_alt</i>';reset.disabled=!Object.hasOwn(bindings,command.id);
             button.addEventListener('click',()=>{
-                if(recording){recording.button.textContent=recording.label;recording.button.removeAttribute('aria-pressed');}
+                if(recording){bindText(recording.button,recording.label);recording.button.removeAttribute('aria-pressed');}
                 recording={command,button,label};bindText(button, 'Нажмите сочетание…');button.setAttribute('aria-pressed','true');bindText(status, "Запись: {0}.", {0: uiLabel(command.label)});
             });
             button.addEventListener('keydown',event=>{
                 if(recording?.button!==button)return;
-                if(event.key==='Tab'){recording=null;button.textContent=label;button.removeAttribute('aria-pressed');return;}
+                if(event.key==='Tab'){recording=null;bindText(button,label);button.removeAttribute('aria-pressed');return;}
                 event.preventDefault();event.stopPropagation();
-                if(event.key==='Escape'){recording=null;button.textContent=label;button.removeAttribute('aria-pressed');bindText(status, 'Назначение отменено.');return;}
+                if(event.key==='Escape'){recording=null;bindText(button,label);button.removeAttribute('aria-pressed');bindText(status, 'Назначение отменено.');return;}
                 if(['Control','Shift','Alt','Meta'].includes(event.key))return;
                 const chord=event.key==='Backspace'?'':eventChord(event);
                 if(chord===null||normalizeChord(chord)===null){bindText(status, 'Выберите букву, цифру или функциональную клавишу с модификаторами.');return;}
                 const current=settings.get('shortcutBindings')||{},conflict=chord&&shortcutConflict(command.id,chord,current);
                 if(conflict){bindText(status, "{0} уже используется: {1}.", {0: displayChord(chord), 1: uiLabel(conflict.label)});return;}
-                settings.set('shortcutBindings',{...current,[command.id]:chord});status.textContent=`${command.label}: ${displayChord(chord)}.`;
+                settings.set('shortcutBindings',{...current,[command.id]:chord});bindText(status, "{0}: {1}.", {0: uiLabel(command.label), 1: chord ? displayChord(chord) : uiLabel('Не назначено')});
                 populate();list.querySelector(`[data-shortcut-id="${command.id}"] button`)?.focus();
             });
-            button.addEventListener('blur',()=>{if(recording?.button===button){recording=null;button.textContent=label;button.removeAttribute('aria-pressed');}});
+            button.addEventListener('blur',()=>{if(recording?.button===button){recording=null;bindText(button,label);button.removeAttribute('aria-pressed');}});
             reset.addEventListener('click',()=>{
                 const current={...(settings.get('shortcutBindings')||{})};delete current[command.id];
                 const conflict=command.keys.filter(Boolean).map(chord=>shortcutConflict(command.id,chord,current)).find(Boolean);

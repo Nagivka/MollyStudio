@@ -205,3 +205,11 @@ test('prefix history restores text shadows and each independent corner together'
     commands[0].execute();assert.deepEqual(project.prefixData,after);
     assert.equal(editor.commitPendingEdit(),true);assert.equal(commands.length,1);
 });
+
+test('command palette alias respects an existing user assignment',()=>{
+    const palette=SHORTCUT_COMMANDS.find(c=>c.id==='studio-commands');
+    assert.deepEqual(shortcutKeys(palette),['Ctrl+KeyK','Ctrl+Shift+KeyP']);
+    const custom=normalizeShortcutBindings({'file-new':'Ctrl+Shift+KeyP'});
+    assert.equal(custom['file-new'],'Ctrl+Shift+KeyP');
+    assert.deepEqual(shortcutKeys(palette,custom),['Ctrl+KeyK']);
+});

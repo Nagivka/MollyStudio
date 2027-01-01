@@ -44,32 +44,6 @@ export class DrawCommand {
     }
 }
 
-export class TransformCommand extends DrawCommand {
-    constructor(layer, beforeData, afterData, oldSnap, oldBox, newSnap, newBox) {
-        super(layer, beforeData, afterData, 'Трансформация', 'open_with');
-        this.oldSnap = oldSnap;
-        this.oldBox = oldBox ? { ...oldBox } : null;
-        this.newSnap = newSnap;
-        this.newBox = newBox ? { ...newBox } : null;
-    }
-
-    execute() {
-        super.execute();
-        if (this.layer) {
-            this.layer.transformSnapshot = this.newSnap;
-            this.layer.currentBox = this.newBox ? { ...this.newBox } : null;
-        }
-    }
-
-    undo() {
-        super.undo();
-        if (this.layer) {
-            this.layer.transformSnapshot = this.oldSnap;
-            this.layer.currentBox = this.oldBox ? { ...this.oldBox } : null;
-        }
-    }
-}
-
 export class AddLayerCommand {
     constructor(layerManager, layer, index = null) {
         this.layerManager = layerManager;

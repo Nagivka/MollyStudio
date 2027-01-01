@@ -54,3 +54,12 @@ test('live layer creation and duplication reject unsaveable allocations before c
     manager.layers=[{width:4096,height:4096,sourceCanvas:{width:4096,height:4096}}];
     assert.equal(manager.canAllocateLayers(1,40*1024*1024),false);
 });
+
+test('mask PNGs count toward project limits and must match their layer',()=>{
+    const doc=maskDataUrl=>project({layers:[{id:'masked',width:32,height:32,dataUrl:pngData(),maskDataUrl}]});
+    const info=validateProjectDocument(doc(pngData()));
+    assert.equal(info.pixelCount,2048);
+    assert.equal(info.encodedBytes,pngData().length*2);
+    assert.throws(()=>validateProjectDocument(doc(pngData(16,32))));
+    assert.throws(()=>validateProjectDocument(doc('file:///mask.png')));
+});

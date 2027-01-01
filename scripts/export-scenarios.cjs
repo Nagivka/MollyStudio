@@ -29,14 +29,13 @@ async function exerciseExport(){
     } finally {
         projectManager.prepareLayerImages=prepareLayerImages;
     }
-    await panel.open('selected');panel.get('trim').checked=true;panel.get('scale').value='2';await panel.preview();
-    expect(panel.get('source').value==='project','Legacy selected-layer request uses the entire project');
+    await panel.open();panel.get('trim').checked=true;panel.get('scale').value='2';await panel.preview();
+    expect(panel.get('source').value==='project','Canvas exports the entire project');
     expect(panel.get('dimensions').textContent.startsWith('32 × 34 px'),'Preview crops and scales the complete visible composition');
     const result=await panel.run();expect(result?.count===1,'Whole project exports as one PNG');
-    const pngFile=result.file;panel.close();await panel.open('project',true);
-    expect(panel.get('source').value==='project'&&panel.get('scale').value==='2'&&panel.get('trim').checked,'Repeat restores useful PNG options');
-    panel.get('format').value='sheet';panel.get('names').value='VIP\nADMIN';await panel.preview();
-    expect(panel.get('format').value==='png','Legacy format cannot restore removed batch exports');
+    const pngFile=result.file;panel.close();await panel.open();
+    expect(panel.get('source').value==='project'&&panel.get('scale').value==='1'&&!panel.get('trim').checked&&!document.querySelector('[data-action="file-export-repeat"]'),'Reopening starts from the export settings');
+    expect([...panel.get('source').options].map(o=>o.value).join(',')==='project,molly-layers','Only full projects and split prefix masks are supported');
     const originalSaver=panel.saveBytes;
     panel.saveBytes=async()=>{throw Error('Disk fixture unavailable');};
     expect(await panel.run()===false&&panel.get('error').textContent==='Disk fixture unavailable'&&!panel.get('save').disabled,'Write failure is reported and controls recover');
@@ -46,10 +45,35 @@ async function exerciseExport(){
     expect(await panel.run()===false&&panel.get('error').textContent.includes('Проект изменился'),'Changed document cannot export a stale revision');
     panel.close();
     app.addProject('Prefix project','none',32,32,false,'prefix');await app.prefixEditor.renderer.load();
-    const before=JSON.stringify(app.getActiveProject().prefixData);await panel.open('prefixes');
+    const before=JSON.stringify(app.getActiveProject().prefixData);await panel.open();
     expect(panel.get('source').value==='project','Prefix export uses the entire prefix project');
+    panel.get('source').value='molly-layers';
+    panel.get('trim').checked=true;
+    panel.get('scale').value='4';
+    await panel.preview();
+    expect(!panel.get('save').disabled && panel.read().scale===1 && !panel.read().trim,'MollyPrefixes uses the original untrimmed dimensions');
+    const split=await panel.run();
+    expect(split?.count===2 && split.file.endsWith('.zip'),'MollyPrefixes produces a two-image ZIP');
+    panel.close();
+    await panel.open();
+    expect(panel.get('source').value==='project' && panel.read().format==='png','Reopening returns prefixes to a single PNG');
+    panel.get('source').value='molly-layers';
+    const original=panel.context.prefixData;
+    panel.context.prefixData={blocks:[{text:'',background:'solid'}]};
+    await panel.preview();
+    expect(panel.get('save').disabled && panel.get('error').textContent.includes('Введите текст') && !panel.get('files').children.length && !panel.get('dimensions').textContent,'Empty text clears the obsolete ZIP preview');
+    panel.context.prefixData={blocks:[{text:'ABC',background:'none',borderWidth:0}]};
+    await panel.preview();
+    expect(panel.get('save').disabled && panel.get('error').textContent.includes('фон'),'Empty background is rejected');
+    panel.context.prefixData={blocks:[{text:'W'.repeat(64),font:'minecraft',letterSpacing:8}]};
+    await panel.preview();
+    expect(panel.get('save').disabled && panel.get('error').textContent.includes('256'),'Large masks are rejected before saving');
+    panel.context.prefixData=original;
+    panel.get('source').value='project';
+    await panel.preview();
+    expect(!panel.get('scale').closest('label').hidden && !panel.get('trim').closest('label').hidden,'Switching back restores normal PNG controls');
     expect(JSON.stringify(app.getActiveProject().prefixData)===before,'Preparing export leaves prefix data unchanged');
-    return {checks,pngFile};
+    return {checks,pngFile,zipFile:split.file};
 }
 
 (async()=>{
@@ -61,6 +85,24 @@ async function exerciseExport(){
         const image=nativeImage.createFromBuffer(await fs.readFile(path.join(profile,result.pngFile)));
         if(image.getSize().width!==32||image.getSize().height!==34)throw Error('Written PNG dimensions differ from preview');
         result.checks.push('Written PNG matches preview dimensions');
+        const archive=unzipStored(await fs.readFile(path.join(profile,result.zipFile)));
+        const manifest=JSON.parse(archive.get('manifest.json'));
+        const layers=['background.png','text.png'].map((name,index)=>{
+            const png=require('pngjs').PNG.sync.read(archive.get(name));
+            const record=manifest.images[index];
+            if(record.file!==name || record.width!==png.width || record.height!==png.height)throw Error('Incorrect ZIP manifest');
+            let visible=false;
+            for(let i=0;i<png.data.length;i+=4){
+                const [r,g,b,a]=png.data.subarray(i,i+4);
+                if(!a)continue;
+                visible=true;
+                if(r!==g || r!==b || (index===1 && r!==255))throw Error('Invalid mask color in '+name);
+            }
+            if(!visible)throw Error('Empty mask in '+name);
+            return png;
+        });
+        if(layers[0].width!==layers[1].width || layers[0].height!==layers[1].height)throw Error('Mismatched layer dimensions');
+        result.checks.push('Exported background and white text masks match their manifest and dimensions');
         for(const [theme,width,height,zoom] of [['dark',1280,900,1],['light',850,760,1],['dark',760,780,1.5]]){
             win.setContentSize(width,height);win.webContents.setZoomFactor(zoom);await win.webContents.executeJavaScript(`window.mollyEditor.settingsManager.set('theme','${theme}')`);await settle(win);
             const fits=await win.webContents.executeJavaScript(`(()=>{const d=document.querySelector('.export-dialog'),r=d.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&d.scrollWidth<=d.clientWidth+1;})()`);

@@ -159,10 +159,9 @@
 
     /* FLAT containers: outer outline + the same highlight on every inner edge. */
     & :is(.md-panel, .m3-card, .settings-group, .settings-win-sidebar,
-        .settings-win-content-wrap, .new-win-card, .card-explorer-panel,
-        .launcher-recent-panel, .launcher-drop-zone, .md-modal, .m3-modal,
-        .settings-modal, .m3-dialog, .md-menu-dropdown, .m3-menu-dropdown,
-        .m3-layer-context-menu, .btn-gen-modal, .prefix-editor-section, .modal,
+        .settings-win-content-wrap, .new-win-card,
+        .launcher-recent-panel,
+        .m3-layer-context-menu, .btn-gen-modal, .modal,
         .m3-confirm-dialog, .utility-dialog, .history-dialog, .diagnostics-dialog,
         .export-dialog, .gui-preview-dialog, .asset-picker-dialog, .design-gallery-dialog, .menu-dropdown, .tool-popover) {
         border: 2px solid var(--mc-edge);
@@ -238,12 +237,12 @@
             transform: none;
         }
 
-        &:is(.active, .selected, .primary, .md-btn-primary, .m3-btn-primary, [aria-pressed="true"], [aria-selected="true"]) {
+        &:is(.active, .selected, .primary, .m3-btn-primary, [aria-pressed="true"], [aria-selected="true"]) {
             --mc-base: var(--md-primary-container);
             --mc-ink: var(--md-on-primary-container);
         }
 
-        &:is(.danger, .m3-btn-danger, .titlebar-btn-close:hover) {
+        &:is(.danger, .titlebar-btn-close:hover) {
             --mc-base: #c63535;
             --mc-ink: #ffffff;
         }
@@ -272,11 +271,11 @@
         box-shadow: inset 0 2px 0 color-mix(in srgb, var(--md-surface-container-lowest) 80%, black);
     }
 
-    & :is(.m3-segmented-control, .md-switch-track, .md-switch-thumb,
-        .m3-switch-track, .m3-switch-thumb, .md-tab, .theme-badge,
+    & :is(.md-switch-track, .md-switch-thumb,
+        .m3-switch-track, .m3-switch-thumb, .theme-badge,
         .settings-theme-card, .theme-card-preview, .md-color-chip,
         .settings-accent-swatch, .color-preview-circle, .color-square-slot,
-        .swatch-btn, .shading-ramp-slot, input[type="checkbox"], .md-checkbox, .m3-checkbox) {
+        .swatch-btn, .shading-ramp-slot, input[type="checkbox"]) {
         border-radius: 0 !important;
     }
 
@@ -442,7 +441,7 @@
         line-height: 20px;
     }
     & .doc-tab { min-height: 32px; height: 32px; line-height: 20px; padding-block: 0; }
-    & :is(.md-icon-btn, .md-icon-btn-micro, .btn-icon-sm, .layer-btn, .cat-nav-btn, .titlebar-btn, .prefix-icon-action) {
+    & :is(.md-icon-btn, .md-icon-btn-micro, .layer-btn, .cat-nav-btn, .titlebar-btn, .prefix-icon-action) {
         width: 32px;
         min-width: 32px;
         height: 32px;
@@ -468,7 +467,7 @@
     & :is(.settings-group-title, .settings-win-titlebar-left, .settings-win-titlebar-left > span,
         .buttons-win-titlebar-left > span:not(.material-symbols-rounded), .new-win-titlebar-left > span,
         .titlebar-title, .titlebar-center, .launcher-hero-title, .launcher-welcome h2,
-        .settings-modal-title, .new-win-title) {
+        .settings-modal-title) {
         font-family: var(--md-sys-font-accent) !important;
         font-size: 24px;
         font-weight: 400;
@@ -672,6 +671,8 @@
             &:focus-visible { z-index: 1; }
         }
     }
+    /* Pixel labels are wider: share the row by content instead of splitting words. */
+    & .text-kind-selector.m3-segmented-button > .m3-segment-item { flex: 1 1 auto; min-width: min-content; padding-inline: 4px; overflow-wrap: normal; }
     /* These groups may wrap. Every new row needs a complete outer edge;
        a single-row border-sharing rule cannot identify a flex line's start. */
     & .m3-segmented-button:is(.button-style-selector, .prefix-shadow-modes),
@@ -701,7 +702,7 @@
         }
     }
     & :is(.settings-win-titlebar, .custom-titlebar, .buttons-win-titlebar, .new-win-titlebar) .titlebar-btn { color: #202020; }
-    & :is(.settings-win-shell, .settings-modal) {
+    & :is(.settings-win-shell) {
         --ui-control-height: 48px;
         --mc-segment-height: 56px;
         --mc-range-thumb-size: 32px;
@@ -790,8 +791,7 @@
     /* Keep native scrolling. Auto width enables these WebKit parts in Chromium. */
     & :is(.right-panel, .settings-win-sidebar, .settings-win-content-scroll,
         .layers-list-scroll-body, .md-items-grid-container, .md-panel-body, .ui-disclosure-body,
-        .buttons-sidebar-scroll-area, .utility-tabs, .utility-body, .prefix-scroll,
-        .prefix-block-list, .doc-tabs-container, #prefix-editor) {
+        .buttons-sidebar-scroll-area, .utility-tabs, .utility-body, .prefix-scroll, .doc-tabs-container, #prefix-editor) {
         scrollbar-width: auto;
         scrollbar-color: auto;
     }

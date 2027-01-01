@@ -14,7 +14,7 @@ on:
       APPLE_TEAM_ID:
         required: false
   push:
-    branches: ['codex/cross-platform-compatibility']
+    branches: ['codex/cross-platform-compatibility', 'codex/mollystudio-150-validation', 'codex/linux-mac-stability']
 permissions:
   contents: read
 concurrency:
@@ -87,7 +87,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y rpm xvfb libgtk-3-0 libnss3 libasound2t64 libgbm1 libfuse2t64 libglib2.0-bin weston wl-clipboard xdotool
+          sudo apt-get install -y rpm xvfb libgtk-3-0 libnss3 libasound2t64 libgbm1 fuse3 libglib2.0-bin weston wl-clipboard xdotool
           sudo chown root:root node_modules/electron/dist/chrome-sandbox
           sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
       - run: npm run typecheck && npm run core:verify && npm test && npm run audit
@@ -109,11 +109,11 @@ jobs:
       - name: Build native distributions
         run: npm run dist -- ${{ matrix.platform }} ${{ matrix.arch }}
         env:
-          CSC_LINK: ${{ matrix.platform == 'darwin' && secrets.MAC_CSC_LINK || '' }}
-          CSC_KEY_PASSWORD: ${{ matrix.platform == 'darwin' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CSC_LINK: ${{ matrix.platform == 'darwin' && !startsWith(github.ref_name, 'codex/') && secrets.MAC_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ matrix.platform == 'darwin' && !startsWith(github.ref_name, 'codex/') && secrets.MAC_CSC_KEY_PASSWORD || '' }}
+          APPLE_ID: ${{ !startsWith(github.ref_name, 'codex/') && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ !startsWith(github.ref_name, 'codex/') && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ !startsWith(github.ref_name, 'codex/') && secrets.APPLE_TEAM_ID || '' }}
       - name: Check packaged application
         id: packaged
         run: |

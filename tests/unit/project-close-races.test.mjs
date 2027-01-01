@@ -58,7 +58,7 @@ test('an exceptional tab-close failure clears its guard so the same tab can be c
     scoped(t,'document',{getElementById:()=>null});scoped(t,'requestAnimationFrame',callback=>callback());
     const oldError=console.error;console.error=()=>{};t.after(()=>{console.error=oldError;});
     const project={id:'a',name:'A'},other={id:'b',name:'B'},app=Object.create(App.prototype);let attempts=0;
-    Object.assign(app,{projects:[project,other],activeProjectId:'a',tools:{finishDocument:()=>true},settingsManager:{get:()=>false},showToast(){},updateDiscordPresence(){},loadProjectState(id){this.activeProjectId=id;},projectManager:{waitForPendingSaves:async()=>{},flushProject:async()=>{if(++attempts===1)throw Error('storage unavailable');return true;},releaseProject(){}}});
+    Object.assign(app,{projects:[project,other],activeProjectId:'a',tools:{finishDocument:()=>true},settingsManager:{get:()=>false},showToast(){},loadProjectState(id){this.activeProjectId=id;},projectManager:{waitForPendingSaves:async()=>{},flushProject:async()=>{if(++attempts===1)throw Error('storage unavailable');return true;},releaseProject(){}}});
     assert.equal(await app.closeProject('a'),false);assert.equal(project.closing,false);assert.equal(app.projects.length,2);
     assert.equal(await app.closeProject('a'),true);assert.equal(app.activeProjectId,'b');assert.deepEqual(app.projects,[other]);
 });

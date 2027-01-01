@@ -476,6 +476,7 @@ export default class ButtonGeneratorModal extends ButtonGeneratorModel {
             let v = e.target.value.trim();
             if (!v.startsWith('#')) v = '#' + v;
             if (/^#[0-9A-Fa-f]{6}$/.test(v)) this.setMasterColor(v);
+            else e.target.value = this.masterBaseColor;
         });
 
         solidBox?.addEventListener('dragover', (e) => {
@@ -672,7 +673,7 @@ export default class ButtonGeneratorModal extends ButtonGeneratorModel {
                 if (!val.startsWith('#')) val = '#' + val;
                 if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
                     this.setGradientStopColor(idx, val);
-                }
+                } else e.target.value = this.gradientColors[idx];
             });
             row.appendChild(textInput);
 

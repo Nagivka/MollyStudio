@@ -1,3 +1,5 @@
+import {normalizeRecipe} from './ResourceRecipe.mjs';
+import {autoVersion} from './StudioStore.mjs';
 import {normalizeButtonData} from './ButtonDocument.mjs';
 import {captureSaveSnapshot,matchesSaveSnapshot} from './typed/SaveSnapshot.mjs';
 import {instrumentMethods} from './Performance.mjs';
@@ -336,6 +338,7 @@ export default class ProjectManager {
                 visible: layer.visible,
                 locked: layer.locked,
                 alphaLocked: !!layer.alphaLocked,
+                frameTicks:layer.frameTicks||2,frameTrack:layer.frameTrack,frameGap:layer.frameGap,frameOrder:layer.frameOrder,clipped:!!layer.clipped, link:layer.link||null, adjustment:layer.adjustment||null, smart:layer.smart||null,
                 opacity: layer.opacity,
                 blendMode: layer.blendMode,
                 colorLabel: layer.colorLabel || 'none',
@@ -349,6 +352,8 @@ export default class ProjectManager {
                 objectType: layer.objectType || null,
                 fx: layer.fx ? JSON.parse(JSON.stringify(layer.fx)) : null,
                 sourceRect: layer.sourceRect ? { ...layer.sourceRect } : null,
+                ...(layer.sourceCanvas?.resourceRecipe?{resourceRecipe:normalizeRecipe(layer.sourceCanvas.resourceRecipe)}:{}),
+                ...(layer.rasterMask?{maskDataUrl:this.encodeMaster(layer.rasterMask.canvas),maskDisabled:layer.rasterMask.disabled,maskBackground:layer.rasterMask.background}:{}),
                 sourceDataUrl: images.sourceDataUrl,
                 dataUrl: images.dataUrl
             };
@@ -423,7 +428,7 @@ export default class ProjectManager {
         const stagedLayers = [];
         const releaseStaged = () => {
             for (const layer of stagedLayers) {
-                const canvases = new Set([layer.canvas,layer.thumbCanvas,layer.sourceCanvas,layer.fxCanvas,...Object.values(layer.fxScratch)]);
+                const canvases = new Set([layer.canvas,layer.thumbCanvas,layer.sourceCanvas,layer.rasterMask?.canvas,layer.fxCanvas,...Object.values(layer.fxScratch)]);
                 for (const canvas of canvases) if (canvas) canvas.width = canvas.height = 1;
             }
         };
@@ -438,6 +443,7 @@ export default class ProjectManager {
                 stagedLayers.push(layer);
                 Object.assign(layer, {
                     isBase: !!entry.isBase, visible: entry.visible !== false, locked: !!entry.locked,
+                    frameTicks:entry.frameTicks||2,frameTrack:entry.frameTrack,frameGap:entry.frameGap,frameOrder:entry.frameOrder,clipped:!!entry.clipped,link:entry.link||null,adjustment:entry.adjustment||null,smart:entry.smart||null,
                     alphaLocked: !!entry.alphaLocked, opacity: entry.opacity == null ? 1 : Number(entry.opacity),
                     blendMode: entry.blendMode || 'source-over',
                     colorLabel: normalizeLayerLabel(entry.colorLabel),
@@ -456,6 +462,13 @@ export default class ProjectManager {
                 }
                 layer.invalidateSource();
                 layer.buttonData=normalizeButtonData(entry.buttonData);
+                if (entry.maskDataUrl) {
+                    const image = await decodeProjectImage(entry.maskDataUrl);
+                    if (image.naturalWidth !== width || image.naturalHeight !== height) throw Error('Неверный размер маски слоя.');
+                    const canvas = Object.assign(document.createElement('canvas'),{width,height});
+                    canvas.getContext('2d').drawImage(image,0,0);
+                    layer.rasterMask = {canvas,disabled:entry.maskDisabled===true,background:entry.maskBackground===255?255:0};
+                }
                 if (entry.sourceDataUrl && entry.sourceRect) {
                     const image = await decodeProjectImage(entry.sourceDataUrl);
                     const canvas = document.createElement('canvas');
@@ -465,6 +478,7 @@ export default class ProjectManager {
                     context.imageSmoothingEnabled = false;
                     try {
                         context.drawImage(image, 0, 0);
+                        if(entry.resourceRecipe)canvas.resourceRecipe=normalizeRecipe(entry.resourceRecipe);
                         layer.setMasterSource(canvas, entry.sourceRect);
                     } catch (error) { canvas.width = canvas.height = 1; throw error; }
                 }
@@ -524,7 +538,6 @@ export default class ProjectManager {
             this.app.bus.emit('CANVAS_UPDATED');
             this.app.updateProjectTypeUI?.(project);
             this.app.renderTabs();
-            this.app.updateDiscordPresence?.();
             this.markClean(project.id);
             this.markSaved(project.id);
             return project;
@@ -651,7 +664,7 @@ export default class ProjectManager {
         const layers = projectId === this.app.activeProjectId ? this.app.layerManager.getLayers() : project.layers || [];
         const config = projectId === this.app.activeProjectId ? this.app.config : project.config;
         return JSON.stringify([config, project.name, project.bg, project.templatePath, project.templateName, project.hasFrame, project.prefixData, project.titleData, readWorkspaceState(this.app, project), layers.map(layer =>
-            [layer.id, layer.type === 'text' && layer.textData || ((project.type === 'prefix' && layer.objectType === 'prefix')||(project.type==='title'&&layer.objectType==='title')) ? null : (layer.contentIdentity ?? layer.contentRevision ?? 0), layer.width, layer.height, layer.name, layer.visible, layer.locked, layer.alphaLocked,
+            [layer.id, layer.type === 'text' && layer.textData || ((project.type === 'prefix' && layer.objectType === 'prefix')||(project.type==='title'&&layer.objectType==='title')) ? null : (layer.contentIdentity ?? layer.contentRevision ?? 0), layer.width, layer.height, layer.name, layer.visible, layer.locked, layer.alphaLocked,layer.frameTicks||2,layer.frameTrack||1,layer.frameGap||0,layer.frameOrder,!!layer.clipped,layer.link,layer.adjustment,layer.smart?.id,
                 layer.opacity, layer.blendMode, layer.groupId, layer.textData, layer.shapeData, layer.buttonData, layer.fx, layer.colorLabel])]);
     }
 
@@ -808,6 +821,9 @@ export default class ProjectManager {
             validateProjectDocument(serialized);
             
             await writeRecoveryDraft(localStorage, this.getDraftId(projectId), serialized);
+            autoVersion(serialized).catch(()=>{
+                if(!this.versionWarning){this.versionWarning=true;this.app.showToast?.('Не удалось сохранить автоматическую версию','warning');}
+            });
             this.autosaveFailures.delete(projectId);
             // A live stroke changes raster revisions before it commits a
             // history action. Do not mark that newer preview as durably saved.

@@ -1,4 +1,5 @@
-import { bindAttribute, bindText } from '../core/Locale.mjs';
+import { showToast } from '../ui/Toast.js';
+import { bindAttribute } from '../core/Locale.mjs';
 import {inspectorBounds} from '../core/LayoutMetrics.mjs';
 
 import { createProjectFromForm, resolveGuiTemplate } from '../core/ProjectFactory.mjs';
@@ -6,63 +7,19 @@ import { createProjectFromForm, resolveGuiTemplate } from '../core/ProjectFactor
 /** App-facing controller methods; document serialization lives in core. */
 export default class WindowLayoutController {
     setupResizablePanels() {
-        // 1. Right Inspector Width Resizer
-        const vResizer = document.getElementById('right-panel-resizer');
-        const savedPanelWidth = localStorage.getItem('molly_panel_width');
-        const bounds=()=>inspectorBounds(window.innerWidth,document.getElementById('main-toolbar')?.getBoundingClientRect().width||56,document.documentElement.dataset.theme?.includes('minecraft'));
-        if (savedPanelWidth && Number.isFinite(Number(savedPanelWidth))) {
-            const {minimum,maximum}=bounds();
-            document.documentElement.style.setProperty('--md-panel-width', `${Math.max(minimum,Math.min(maximum,Number(savedPanelWidth)))}px`);
-        }
-
-        if (vResizer) {
-            let isDraggingV = false;
-            let startX = 0;
-            let startWidth = 250;
-
-            vResizer.addEventListener('pointerdown', (e) => {
-                if(e.button!==0)return;
-                isDraggingV = true;
-                startX = e.clientX;
-                const panel = document.getElementById('main-right-panel');
-                startWidth = panel ? panel.getBoundingClientRect().width : 250;
-                document.body.classList.add('resizing-v');
-                vResizer.setPointerCapture(e.pointerId);
+        const panel = document.getElementById('main-right-panel');
+        const inspector = document.getElementById('right-panel-resizer');
+        if (panel && inspector) {
+            this.setupLayoutHandle(inspector.parentElement, {
+                handle: inspector, key: 'molly_panel_width', property: '--md-panel-width',
+                label: 'Ширина панели свойств', direction: -1,
+                bounds: () => inspectorBounds(window.innerWidth,
+                    document.getElementById('main-toolbar')?.getBoundingClientRect().width || 56,
+                    document.documentElement.dataset.theme?.includes('minecraft')),
+                measure: () => panel.getBoundingClientRect().width,
+                observe: panel, reset: () => this.autoLayout?.scheduleUpdate()
             });
 
-            window.addEventListener('pointermove', (e) => {
-                if (!isDraggingV) return;
-                const dx = startX - e.clientX;
-                const {minimum,maximum:maxAllowed}=bounds();
-                const newWidth = Math.max(minimum, Math.min(maxAllowed, startWidth + dx));
-                document.documentElement.style.setProperty('--md-panel-width', `${newWidth}px`);
-                localStorage.setItem('molly_panel_width', newWidth);
-                this.colorPicker?.resizeSB();
-            });
-
-            const stopDragV = (e) => {
-                if (isDraggingV) {
-                    isDraggingV = false;
-                    document.body.classList.remove('resizing-v');
-                    this.colorPicker?.resizeSB();
-                    if (e.pointerId != null) {
-                        try { vResizer.releasePointerCapture(e.pointerId); } catch (_) {}
-                    }
-                }
-            };
-
-            window.addEventListener('pointerup', stopDragV);
-            window.addEventListener('pointercancel', stopDragV);
-            window.addEventListener('blur', stopDragV);
-            vResizer.addEventListener('lostpointercapture', stopDragV);
-
-            const panel = document.getElementById('main-right-panel');
-            if (panel && window.ResizeObserver) {
-                const ro = new ResizeObserver(() => {
-                    this.colorPicker?.resizeSB();
-                });
-                ro.observe(panel);
-            }
         }
 
         const workspace = document.querySelector('.workspace-layout');
@@ -89,59 +46,85 @@ export default class WindowLayoutController {
         });
     }
 
-    setupLayoutHandle(parent, {key, property, label, className, minimum, maximum, measure, vertical = false, direction = 1}) {
+    setupLayoutHandle(parent, {key, property, label, className, minimum, maximum, measure,
+        vertical = false, direction = 1, handle = document.createElement('div'),
+        bounds = () => ({minimum, maximum}), observe, reset}) {
         if (!parent) return;
-        const handle = document.createElement('div');
         const style = document.documentElement.style;
-        handle.className = `layout-resizer ${className}`;
+        if (className) handle.className = className;
+        handle.classList.add('layout-resizer');
         handle.tabIndex = 0;
         handle.setAttribute('role', 'separator');
         handle.setAttribute('aria-orientation', vertical ? 'horizontal' : 'vertical');
-        handle.setAttribute('aria-valuemin', minimum);
-        handle.setAttribute('aria-valuemax', maximum);
         bindAttribute(handle, 'aria-label', label);
-        bindAttribute(handle, 'title', label);
-        parent.append(handle);
-        const apply = (value) => {
-            const size = Math.round(Math.max(minimum, Math.min(maximum, value)));
-            style.setProperty(property, `${size}px`);
+        if (!handle.title) bindAttribute(handle, 'title', label);
+        if (!handle.parentElement) parent.append(handle);
+
+        const reflect = value => {
+            const {minimum, maximum} = bounds();
+            const size = Math.round(Math.max(minimum, Math.min(maximum, value || minimum)));
+            handle.setAttribute('aria-valuemin', minimum);
+            handle.setAttribute('aria-valuemax', maximum);
             handle.setAttribute('aria-valuenow', size);
             return size;
         };
-        const save = (size) => localStorage.setItem(key, size);
-        const saved = Number(localStorage.getItem(key));
-        if (saved > 0 && Number.isFinite(saved)) apply(saved);
-        handle.addEventListener('focus', () => handle.setAttribute('aria-valuenow', Math.round(measure() || minimum)));
-        handle.addEventListener('dblclick', () => {
+        const apply = value => {
+            const size = reflect(value);
+            style.setProperty(property, size + 'px');
+            return size;
+        };
+        const save = size => localStorage.setItem(key, size);
+        const restore = () => {
             style.removeProperty(property);
             localStorage.removeItem(key);
-            handle.setAttribute('aria-valuenow', Math.round(measure() || minimum));
-        });
+            reset?.();
+            requestAnimationFrame(() => reflect(measure()));
+        };
+        const saved = Number(localStorage.getItem(key));
+        if (saved > 0 && Number.isFinite(saved)) apply(saved);
+        const sync = () => reflect(measure());
+        sync();
+        handle.addEventListener('focus', sync);
+        handle.addEventListener('dblclick', restore);
+        if (observe) new ResizeObserver(() => { sync(); this.colorPicker?.resizeSB(); }).observe(observe);
+
         const coordinate = event => vertical ? event.clientY : event.clientX;
         let drag;
         handle.addEventListener('pointerdown', event => {
             if (event.button !== 0 || drag) return;
             handle.focus({preventScroll: true});
             handle.setPointerCapture(event.pointerId);
-            drag = {id: event.pointerId, start: coordinate(event), size: measure() || minimum};
+            drag = {id: event.pointerId, start: coordinate(event), size: measure(), previous: style.getPropertyValue(property)};
             handle.classList.add('dragging');
         });
         handle.addEventListener('pointermove', event => {
             if (drag?.id !== event.pointerId) return;
             drag.value = apply(drag.size + direction * (coordinate(event) - drag.start));
         });
-        handle.addEventListener('lostpointercapture', event => {
-            if (drag?.id !== event.pointerId) return;
-            if (drag.value !== undefined) save(drag.value);
+        const finish = event => {
+            if (!drag || (event.pointerId != null && drag.id !== event.pointerId)) return;
+            const {id, previous, value} = drag;
             drag = null;
             handle.classList.remove('dragging');
-        });
+            if (event.type === 'pointercancel' || event.key === 'Escape') {
+                style.setProperty(property, previous);
+                sync();
+            } else if (value !== undefined) save(value);
+            if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+        };
+        for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(type, finish);
+        window.addEventListener('blur', finish);
         handle.addEventListener('keydown', event => {
-            const delta = (vertical ? {ArrowUp: -8, ArrowDown: 8} : {ArrowLeft: -8, ArrowRight: 8})[event.key];
-            if (!delta) return;
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+            const delta = (vertical ? {ArrowUp: -1, ArrowDown: 1} : {ArrowLeft: -1, ArrowRight: 1})[event.key];
+            if (drag ? event.key !== 'Escape' : !delta && !['Home', 'End', 'Enter'].includes(event.key)) return;
             event.preventDefault();
             event.stopPropagation();
-            save(apply((measure() || minimum) + direction * delta));
+            if (drag) return finish(event);
+            if (event.key === 'Enter') return restore();
+            const range = bounds();
+            save(apply(event.key === 'Home' ? range.minimum : event.key === 'End' ? range.maximum
+                : measure() + direction * delta * (event.shiftKey ? 1 : 8)));
         });
     }
 
@@ -192,68 +175,21 @@ export default class WindowLayoutController {
         modal.classList.add('show');
     }
 
-    showToast(message, icon = 'info', duration = 2800, actions = [], values = {}) {
-        let toastContainer = document.getElementById('toast-container');
-        if (!toastContainer) {
-            toastContainer = document.createElement('div');
-            toastContainer.id = 'toast-container';
-            toastContainer.className = 'toast-container';
-            document.body.appendChild(toastContainer);
-        }
-
-        const toast = document.createElement('div');
-        toast.className = 'md-toast';
-        const iconElement = document.createElement('i');
-        iconElement.className = 'material-symbols-rounded toast-icon';
-        iconElement.textContent = icon;
-        const messageElement = document.createElement('span');
-        messageElement.className = 'toast-message';
-        bindText(messageElement, message, values);
-        toast.append(iconElement, messageElement);
-        if (actions.length) {
-            toast.classList.add('toast-with-actions');
-            toast.setAttribute('role','status');
-            const controls=document.createElement('div');controls.className='toast-actions';
-            for(const action of actions){
-                const button=document.createElement('button');button.type='button';button.className='md-btn outlined';
-                bindText(button,action.label);
-                button.addEventListener('click',async()=>{
-                    for(const control of controls.querySelectorAll('button'))control.disabled=true;
-                    try { if(await action.run()!==false)toast.remove(); }
-                    catch(error){this.showToast(error.message,'error');}
-                    finally {for(const control of controls.querySelectorAll('button'))control.disabled=false;}
-                });
-                controls.append(button);
-            }
-            const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='md-icon-btn';
-            bindAttribute(dismiss,'aria-label','Закрыть уведомление');
-            dismiss.innerHTML='<i class="material-symbols-rounded" aria-hidden="true">close</i>';
-            dismiss.addEventListener('click',()=>toast.remove());controls.append(dismiss);toast.append(controls);
-        }
-
-        toastContainer.appendChild(toast);
-        requestAnimationFrame(() => {
-            toast.classList.add('show');
-        });
-
-        if(duration>0)setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => {
-                toast.remove();
-            }, 300);
-        }, duration);
-        return toast;
+    showToast(...args) {
+        return showToast(...args);
     }
 
     setupModals() {
         const newProjModal = document.getElementById('new-project-modal');
         const tplModal = document.getElementById('template-modal');
         const canvasSizeModal = document.getElementById('canvas-size-modal');
+        const recolorModal = document.getElementById('recolor-modal');
         
         const closeModals = () => {
             newProjModal?.classList.remove('show');
             tplModal?.classList.remove('show');
             canvasSizeModal?.classList.remove('show');
+            recolorModal?.classList.remove('show');
         };
 
         document.querySelectorAll('.btn-close-modal, .btn-cancel-modal').forEach(btn => {
@@ -268,6 +204,9 @@ export default class WindowLayoutController {
         });
         canvasSizeModal?.addEventListener('click', (e) => {
             if (e.target === canvasSizeModal) closeModals();
+        });
+        recolorModal?.addEventListener('click', (e) => {
+            if (e.target === recolorModal) closeModals();
         });
 
         document.addEventListener('keydown', (e) => {
@@ -521,6 +460,9 @@ export default class WindowLayoutController {
         });
 
         btnApply?.addEventListener('click', () => {
+            // A linked side can leave the supported range while the other is typed.
+            const invalid = [wInput, hInput].find(input => input && (!input.value || !input.checkValidity()));
+            if (invalid) { invalid.reportValidity(); return; }
             const newW = parseInt(wInput?.value, 10) || this.config.width;
             const newH = parseInt(hInput?.value, 10) || this.config.height;
             const mode = document.querySelector('input[name="canvas-resize-mode"]:checked')?.value || 'crop';

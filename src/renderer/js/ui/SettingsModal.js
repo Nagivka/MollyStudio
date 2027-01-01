@@ -1,5 +1,5 @@
+import { showToast } from './Toast.js';
 import {revealTheme} from './VisualEffects.js';
-import {uiSounds} from './UISounds.js';
 import {openDiagnostics} from './DiagnosticsDialog.js';
 import {actionButtonHTML} from './Controls.mjs';
 import {developerChannel} from './DeveloperTools.js';
@@ -16,10 +16,9 @@ import {mountUpdatePanel} from './UpdatePanel.js';
  * 2. Canvas & Grid (Pixel Grid, Opacity, Zoom threshold, Checkerboard, Wheel navigation)
  * 3. Tools & Drawing (Smart Magnetic Guides, Pixel-Perfect Pencil, Aspect lock, Pipette, Undo Depth)
  * 4. Export & Autosave (Upscale scale, Trim transparency, Autosave interval, Close confirmation)
- * 5. Discord RPC (Real-time Live connection status, custom client ID, toggles, reconnect button)
- * 6. Data & Backup (Export JSON, Import JSON, Clear recent projects, Factory reset)
- * 7. Hotkeys (Searchable hotkeys cheatsheet with category filtering)
- * 8. About (Local application metadata)
+ * 5. Data & Backup (Export JSON, Import JSON, Clear recent projects, Factory reset)
+ * 6. Hotkeys (Searchable hotkeys cheatsheet with category filtering)
+ * 7. About (Local application metadata)
  */
 import { confirmDialog } from './ConfirmDialog.js';
 import { getApplicationInfo } from './ApplicationInfo.js';
@@ -31,7 +30,6 @@ export default class SettingsModal {
         this.settings = settingsManager;
         this.modalEl = null;
         this.activeTab = 'appearance';
-        this.discordPollTimer = null;
 
         this.themes = [
             // 5 Тёмных тем
@@ -68,44 +66,6 @@ export default class SettingsModal {
             { name: 'Electric Violet', hex: '#7C3AED' },
             { name: 'Cosmic Indigo', hex: '#6366F1' },
             { name: 'Slate Graphite', hex: '#64748B' }
-        ];
-
-        this.hotkeysData = [
-            { key: 'V / K', desc: 'Инструмент перемещения, свободной трансформации и магнита', cat: 'Инструменты' },
-            { key: 'M', desc: 'Прямоугольное выделение с плавающим переносом', cat: 'Инструменты' },
-            { key: 'B', desc: 'Кисть', cat: 'Инструменты' },
-            { key: 'P', desc: 'Карандаш Pixel-Perfect', cat: 'Инструменты' },
-            { key: 'E', desc: 'Ластик', cat: 'Инструменты' },
-            { key: 'G', desc: 'Заливка', cat: 'Инструменты' },
-            { key: 'Shift+G', desc: 'Градиентная заливка', cat: 'Инструменты' },
-            { key: 'I', desc: 'Пипетка цвета', cat: 'Инструменты' },
-            { key: 'L', desc: 'Линия, Shift для привязки 45°', cat: 'Инструменты' },
-            { key: 'U', desc: 'Контур прямоугольника, Shift для квадрата', cat: 'Инструменты' },
-            { key: 'Shift+U', desc: 'Залитый прямоугольник, Shift для квадрата', cat: 'Инструменты' },
-            { key: 'C', desc: 'Контур эллипса, Shift для круга', cat: 'Инструменты' },
-            { key: 'Shift+C', desc: 'Залитый эллипс, Shift для круга', cat: 'Инструменты' },
-            { key: 'T', desc: 'Текст Minecraft с цветами', cat: 'Инструменты' },
-            { key: 'H / Пробел', desc: 'Панорамирование холста', cat: 'Инструменты' },
-            { key: 'СКМ Колесико', desc: 'Панорамирование холста перетаскиванием', cat: 'Инструменты' },
-            { key: 'Удержание Alt', desc: 'Быстрая пипетка цвета с авто-возвратом к инструменту', cat: 'Рисование' },
-            { key: 'Shift+X', desc: 'Переключить зеркальную симметрию по горизонтали', cat: 'Рисование' },
-            { key: 'Shift+Y', desc: 'Переключить зеркальную симметрию по вертикали', cat: 'Рисование' },
-            { key: 'X', desc: 'Поменять основной и фоновый цвета', cat: 'Цвет' },
-            { key: 'D', desc: 'Сбросить цвета по умолчанию к чёрному и белому', cat: 'Цвет' },
-            { key: '[ / ]', desc: 'Уменьшить или увеличить размер инструмента', cat: 'Рисование' },
-            { key: 'Ctrl+Z', desc: 'Отменить действие', cat: 'Правка' },
-            { key: 'Ctrl+Y', desc: 'Повторить действие', cat: 'Правка' },
-            { key: 'Ctrl+C', desc: 'Скопировать выделенную область в буфер', cat: 'Выделение' },
-            { key: 'Ctrl+X', desc: 'Вырезать выделенную область в буфер', cat: 'Выделение' },
-            { key: 'Ctrl+V', desc: 'Вставить из буфера обмена', cat: 'Выделение' },
-            { key: 'Ctrl+D / Esc', desc: 'Снять выделение', cat: 'Выделение' },
-            { key: 'Ctrl+A', desc: 'Выделить весь холст', cat: 'Выделение' },
-            { key: 'Ctrl+Shift+I', desc: 'Инвертировать выделение', cat: 'Выделение' },
-            { key: 'Ctrl+\'', desc: 'Переключить пиксельную сетку', cat: 'Вид' },
-            { key: 'F', desc: 'Подогнать холст под экран', cat: 'Вид' },
-            { key: 'Ctrl+0', desc: 'Сбросить масштаб холста к 100%', cat: 'Вид' },
-            { key: 'Ctrl+,', desc: 'Параметры программы', cat: 'Окно' },
-            { key: 'Ctrl+Shift+E', desc: 'Экспорт в PNG', cat: 'Файл' }
         ];
 
         this.init();
@@ -166,10 +126,6 @@ export default class SettingsModal {
                         <button class="settings-tab-btn m3-bubble-action" id="settings-modal-tab-export" data-tab="export" role="tab" aria-controls="settings-content-area" aria-selected="false" type="button">
                             <i class="material-symbols-rounded">download</i>
                             <span><!--i18n-->Сохранение</span>
-                        </button>
-                        <button class="settings-tab-btn m3-bubble-action" id="settings-modal-tab-discord" data-tab="discord" role="tab" aria-controls="settings-content-area" aria-selected="false" type="button">
-                            <i class="material-symbols-rounded">sports_esports</i>
-                            <span>Discord RPC</span>
                         </button>
                         <button class="settings-tab-btn m3-bubble-action" id="settings-modal-tab-backup" data-tab="backup" role="tab" aria-controls="settings-content-area" aria-selected="false" type="button">
                             <i class="material-symbols-rounded">database</i>
@@ -232,10 +188,6 @@ export default class SettingsModal {
         this.disposeWeather?.();
         this.disposeWeather = null;
         this.disposeGlass?.();this.disposeGlass=null;
-        if (this.discordPollTimer) {
-            clearInterval(this.discordPollTimer);
-            this.discordPollTimer = null;
-        }
     }
 
     toggle() {
@@ -284,9 +236,6 @@ export default class SettingsModal {
             case 'export':
                 this.renderExportTab(contentArea);
                 break;
-            case 'discord':
-                this.renderDiscordTab(contentArea);
-                break;
             case 'backup':
                 this.renderBackupTab(contentArea);
                 break;
@@ -320,7 +269,7 @@ export default class SettingsModal {
         this.disposeUpdates = mountUpdatePanel(section);
         void getApplicationInfo().then(info => {
             if (!section.isConnected) return;
-            const labels = { installed: 'Установленная версия', portable: 'Portable', development: 'Запуск из исходников', unsupported: 'Другая платформа', browser: 'Веб-предпросмотр' };
+            const labels = { installed: 'Установленная версия', development: 'Запуск из исходников', unsupported: 'Другая платформа', browser: 'Веб-предпросмотр' };
             bindText(section.querySelector('[data-about-version]'), info.buildVersion && info.buildVersion !== info.version ? '{0} · сборка {1}' : '{0}', {0:info.version,1:info.buildVersion});
             section.querySelector('[data-about-author]').textContent = info.author;
             section.querySelector('[data-about-license]').textContent = info.license;
@@ -503,23 +452,6 @@ export default class SettingsModal {
             <div class="settings-divider"></div>
 
             <div class="settings-group">
-                <div class="settings-group-title"><!--i18n-->Звуки интерфейса</div>
-                <div class="settings-group-desc"><!--i18n-->Тихие звуки нажатий, переключения вкладок и успешного сохранения. По умолчанию выключены.</div>
-                <label class="md-switch">
-                    <input type="checkbox" id="setting-ui-sounds" ${this.settings.get('uiSoundsEnabled')?'checked':''}>
-                    <span class="md-switch-track"><span class="md-switch-thumb"></span></span>
-                    <span class="md-switch-label"><!--i18n-->Включить звуки интерфейса</span>
-                </label>
-                <div class="settings-row-wrap" style="margin-top:16px">
-                    <div class="settings-col">
-                        <label for="setting-ui-sound-volume" class="settings-col-label"><!--i18n-->Громкость звуков</label>
-                        <input type="range" id="setting-ui-sound-volume" min="0" max="100" step="1" value="${this.settings.get('uiSoundVolume')}" ${this.settings.get('uiSoundsEnabled')?'':'disabled'}>
-                        <output for="setting-ui-sound-volume" id="ui-sound-volume-value">${this.settings.get('uiSoundVolume')}%</output>
-                    </div>
-                    <button type="button" class="md-btn outlined" data-ui-sound-preview ${this.settings.get('uiSoundsEnabled')?'':'disabled'}><i class="material-symbols-rounded" aria-hidden="true">volume_up</i><span><!--i18n-->Проверить звук</span></button>
-                </div>
-            </div>
-            <div class="settings-group">
                 <div class="settings-group-title"><!--i18n-->Плотность интерфейса и анимации</div>
                 <div class="settings-group-desc"><!--i18n-->Масштаб элементов управления и эффекты нажатия</div>
 
@@ -583,17 +515,6 @@ export default class SettingsModal {
         sec.querySelector('#setting-animations-toggle')?.addEventListener('change', (e) => {
             this.settings.set('animationsEnabled', e.target.checked);
         });
-        const soundToggle=sec.querySelector('#setting-ui-sounds'),soundVolume=sec.querySelector('#setting-ui-sound-volume'),soundPreview=sec.querySelector('[data-ui-sound-preview]');
-        soundToggle.addEventListener('change',()=>{
-            this.settings.set('uiSoundsEnabled',soundToggle.checked);
-            soundVolume.disabled=soundPreview.disabled=!soundToggle.checked;
-        });
-        soundVolume.addEventListener('input',()=>{
-            this.settings.set('uiSoundVolume',Number(soundVolume.value));
-            sec.querySelector('#ui-sound-volume-value').value=soundVolume.value+'%';
-        });
-        soundPreview.addEventListener('click',()=>uiSounds.play('save'));
-
         if(effects)this.disposeWeather = renderWeatherSettings(sec, this.settings);
 
         const presetsContainer = sec.querySelector('#settings-accent-presets');
@@ -677,21 +598,18 @@ export default class SettingsModal {
                 customInput?.setAttribute('aria-invalid', 'true');
             }
         });
-        const soundGroup=sec.querySelector('#setting-ui-sounds').closest('.settings-group'),animationGroup=sec.querySelector('#setting-animations-toggle').closest('.settings-group');
+        const animationGroup=sec.querySelector('#setting-animations-toggle').closest('.settings-group');
         if(effects){
             bindText(animationGroup.querySelector('.settings-group-title'),'Анимации интерфейса');
-            for(const group of [...sec.children])if(group!==soundGroup&&group!==animationGroup&&!group.querySelector('[data-weather-range]'))group.remove();
+            for(const group of [...sec.children])if(group!==animationGroup&&!group.querySelector('[data-weather-range]'))group.remove();
             animationGroup.querySelector('#setting-ui-scale-select').closest('.settings-col').remove();
             const controls=document.createElement('div');controls.className='settings-group';
             controls.innerHTML=`<div class="settings-group-title">${labelHTML('Эффекты интерфейса')}</div>${[['clickEffectsEnabled','Отклик на нажатие'],['animatedAccentsEnabled','Анимированные акценты'],['cardMotionEnabled','Движение карточек'],['themeTransitionsEnabled','Переход между темами'],['saveFeedbackEnabled','Подтверждение сохранения']].map(([key,label])=>`<label class="md-switch" style="display:flex;margin-block:12px"><input type="checkbox" data-ui-effect="${key}" ${this.settings.get(key)?'checked':''}><span class="md-switch-track"><span class="md-switch-thumb"></span></span><span class="md-switch-label">${labelHTML(label)}</span></label>`).join('')}`;
             controls.querySelectorAll('[data-ui-effect]').forEach(input=>input.addEventListener('change',()=>this.settings.set(input.dataset.uiEffect,input.checked)));sec.prepend(controls);
-            this.disposeGlass=renderLiquidGlassSettings(controls,this.settings);
             const seasonal=document.createElement('label');seasonal.className='md-switch';seasonal.style.cssText='display:flex;margin-block:16px';
             seasonal.innerHTML=`<input type="checkbox" id="setting-seasonal-details" ${this.settings.get('seasonalDetailsEnabled')?'checked':''}><span class="md-switch-track"><span class="md-switch-thumb"></span></span><span class="md-switch-label">${labelHTML('Праздничные детали')}</span>`;
             seasonal.querySelector('input').addEventListener('change',event=>this.settings.set('seasonalDetailsEnabled',event.target.checked));controls.append(seasonal);
-            const profile=document.createElement('label');profile.className='prop-field-block';profile.innerHTML=`${labelHTML('Набор звуков')}<select class="md-select" id="setting-ui-sound-profile">${[['auto','По теме'],['soft','Мягкие'],['pixel','Пиксельные']].map(([key,label])=>`<option value="${key}">${labelHTML(label)}</option>`).join('')}</select>`;
-            soundGroup.append(profile);const select=profile.querySelector('select');select.value=this.settings.get('uiSoundProfile');select.addEventListener('change',()=>this.settings.set('uiSoundProfile',select.value));
-        }else{soundGroup.remove();animationGroup.querySelector('#setting-animations-toggle').closest('.settings-col').remove();bindText(animationGroup.querySelector('.settings-group-title'),'Плотность интерфейса');}
+        }else{this.disposeGlass=renderLiquidGlassSettings(sec,this.settings);animationGroup.querySelector('#setting-animations-toggle').closest('.settings-col').remove();bindText(animationGroup.querySelector('.settings-group-title'),'Плотность интерфейса');}
     }
 
     // =========================================================================
@@ -978,141 +896,6 @@ export default class SettingsModal {
     }
 
     // =========================================================================
-    // Tab 5: Discord RPC
-    // =========================================================================
-    renderDiscordTab(container) {
-        let discordRPC = this.settings.get('discordRPC') ?? true;
-        let showProj = this.settings.get('discordShowProject') ?? true;
-        let showTool = this.settings.get('discordShowTool') ?? true;
-        let showTime = this.settings.get('discordShowTime') ?? true;
-
-        const sec = document.createElement('div');
-        sec.className = 'settings-section';
-
-        sec.innerHTML = `
-            <div class="settings-group">
-                <div class="settings-group-title">Discord Rich Presence</div>
-                <div class="settings-group-desc"><!--i18n-->Трансляция вашей активности, редактируемого проекта и инструмента в Discord</div>
-
-                <!-- Live Status Card -->
-                <div class="discord-status-card" id="discord-live-card">
-                    <div class="discord-status-badge">
-                        <span class="discord-status-dot disconnected" id="discord-status-dot"></span>
-                        <span id="discord-status-text"><!--i18n-->Проверка статуса подключения...</span>
-                    </div>
-                    <button class="md-btn tonal m3-bubble-action" id="btn-reconnect-discord" type="button" style="height: 28px; font-size: 11px;">
-                        <i class="material-symbols-rounded" style="font-size: 16px;">refresh</i><!--i18n--> Переподключить
-                    </button>
-                </div>
-
-                <div style="margin-top: 14px;">
-                    <label class="md-switch">
-                        <input type="checkbox" id="setting-discord-rpc" ${discordRPC ? 'checked' : ''}>
-                        <span class="md-switch-track"><span class="md-switch-thumb"></span></span>
-                        <span class="md-switch-label"><!--i18n-->Включить интеграцию с Discord RPC</span>
-                    </label>
-                </div>
-
-                <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px; padding-left: 6px;">
-                    <label class="md-switch">
-                        <input type="checkbox" id="setting-discord-proj" ${showProj ? 'checked' : ''} ${!discordRPC ? 'disabled' : ''}>
-                        <span class="md-switch-track"><span class="md-switch-thumb"></span></span>
-                        <span class="md-switch-label"><!--i18n-->Показывать имя текущего проекта в статусе</span>
-                    </label>
-
-                    <label class="md-switch">
-                        <input type="checkbox" id="setting-discord-tool" ${showTool ? 'checked' : ''} ${!discordRPC ? 'disabled' : ''}>
-                        <span class="md-switch-track"><span class="md-switch-thumb"></span></span>
-                        <span class="md-switch-label"><!--i18n-->Показывать активный инструмент рисования</span>
-                    </label>
-
-                    <label class="md-switch">
-                        <input type="checkbox" id="setting-discord-time" ${showTime ? 'checked' : ''} ${!discordRPC ? 'disabled' : ''}>
-                        <span class="md-switch-track"><span class="md-switch-thumb"></span></span>
-                        <span class="md-switch-label"><!--i18n-->Показывать таймер времени сессии</span>
-                    </label>
-                </div>
-            </div>
-        `;
-
-        container.appendChild(sec);
-
-        const rpcToggle = sec.querySelector('#setting-discord-rpc');
-        const projToggle = sec.querySelector('#setting-discord-proj');
-        const toolToggle = sec.querySelector('#setting-discord-tool');
-        const timeToggle = sec.querySelector('#setting-discord-time');
-        const btnReconnect = sec.querySelector('#btn-reconnect-discord');
-
-        const updateStatusUI = async () => {
-            const dot = sec.querySelector('#discord-status-dot');
-            const txt = sec.querySelector('#discord-status-text');
-            if (!dot || !txt) return;
-
-            if (!window.desktopAPI?.getDiscordStatus) {
-                dot.className = 'discord-status-dot disconnected';
-                bindText(txt, 'Работает в браузере, системная интеграция недоступна');
-                return;
-            }
-
-            try {
-                const status = await window.desktopAPI.getDiscordStatus();
-                if (status.isReady || status.ready) {
-                    dot.className = 'discord-status-dot connected';
-                    bindText(txt, "Подключено к Discord: {0}", {0: status.user?.username || 'Авторизован'});
-                } else if (status.connected) {
-                    dot.className = 'discord-status-dot connecting';
-                    bindText(txt, 'Подключение к Discord IPC...');
-                } else if (!status.enabled) {
-                    dot.className = 'discord-status-dot disconnected';
-                    bindText(txt, 'Интеграция отключена в настройках');
-                } else {
-                    dot.className = 'discord-status-dot disconnected';
-                    bindText(txt, 'Discord не запущен или канал IPC закрыт');
-                }
-            } catch (_) {
-                dot.className = 'discord-status-dot disconnected';
-                bindText(txt, 'Ошибка проверки Discord RPC');
-            }
-        };
-
-        updateStatusUI();
-        this.discordPollTimer = setInterval(updateStatusUI, 3500);
-
-        btnReconnect?.addEventListener('click', async () => {
-            const txt = sec.querySelector('#discord-status-text');
-            if (txt) bindText(txt, 'Переподключение к Discord...');
-            try {
-                await window.desktopAPI?.reconnectDiscord?.();
-                setTimeout(updateStatusUI, 600);
-            } catch (_) {}
-        });
-
-        rpcToggle?.addEventListener('change', (e) => {
-            const enabled = e.target.checked;
-            this.settings.set('discordRPC', enabled);
-            if (projToggle) projToggle.disabled = !enabled;
-            if (toolToggle) toolToggle.disabled = !enabled;
-            if (timeToggle) timeToggle.disabled = !enabled;
-            if (window.desktopAPI?.setDiscordEnabled) {
-                window.desktopAPI.setDiscordEnabled(enabled);
-            }
-            setTimeout(updateStatusUI, 400);
-        });
-
-        projToggle?.addEventListener('change', (e) => {
-            this.settings.set('discordShowProject', e.target.checked);
-        });
-
-        toolToggle?.addEventListener('change', (e) => {
-            this.settings.set('discordShowTool', e.target.checked);
-        });
-
-        timeToggle?.addEventListener('change', (e) => {
-            this.settings.set('discordShowTime', e.target.checked);
-        });
-    }
-
-    // =========================================================================
     // Tab 6: Data & Backup (Данные и сброс)
     // =========================================================================
     renderBackupTab(container) {
@@ -1154,8 +937,22 @@ export default class SettingsModal {
 
         container.appendChild(sec);
 
-        sec.querySelector('#btn-export-settings-json')?.addEventListener('click', () => {
+        sec.querySelector('#btn-export-settings-json')?.addEventListener('click', async () => {
             const json = this.settings.exportSettingsJSON();
+            // The desktop application rejects browser downloads, so the file has
+            // to go through the native dialog to actually reach the disk.
+            if (window.desktopAPI?.showSaveDialog) {
+                try {
+                    const result = await window.desktopAPI.showSaveDialog({ defaultPath: 'molly_settings.json', filters: [{ name: 'JSON', extensions: ['json'] }] });
+                    if (result.canceled || !result.filePath) return;
+                    await window.desktopAPI.writeFile(result.filePath, json);
+                    this.showToast('Настройки сохранены в файл');
+                } catch (error) {
+                    console.error('Settings export:', error);
+                    showToast('Не удалось сохранить файл настроек', 'error', 3200);
+                }
+                return;
+            }
             const blob = new Blob([json], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1168,6 +965,8 @@ export default class SettingsModal {
 
         sec.querySelector('#btn-import-settings-file')?.addEventListener('change', (e) => {
             const file = e.target.files?.[0];
+            // Choosing the same file again must start a new import.
+            e.target.value = '';
             if (!file) return;
             if (file.size > 1024 * 1024) { this.showToast('Файл настроек превышает 1 МБ'); return; }
             const reader = new FileReader();
@@ -1178,7 +977,7 @@ export default class SettingsModal {
                     this.showToast('Настройки успешно импортированы!');
                     this.switchTab('appearance');
                 } else {
-                    this.showToast('Ошибка импорта: неверный формат JSON');
+                    this.showToast('Файл не содержит настроек MollyStudio. Текущие настройки сохранены.');
                 }
             };
             reader.readAsText(file);
@@ -1215,23 +1014,6 @@ export default class SettingsModal {
     }
 
     showToast(text) {
-        let container = document.getElementById('toast-container');
-        if (!container) {
-            container = document.createElement('div');
-            container.id = 'toast-container';
-            container.className = 'toast-container';
-            document.body.appendChild(container);
-        }
-
-        const toast = document.createElement('div');
-        toast.className = 'md-toast';
-        toast.innerHTML = `<i class="material-symbols-rounded toast-icon">info</i><span>${labelHTML(text)}</span>`;
-        container.appendChild(toast);
-
-        requestAnimationFrame(() => toast.classList.add('show'));
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 250);
-        }, 3200);
+        return showToast(text, 'info', 3200);
     }
 }

@@ -946,6 +946,42 @@ export const MINECRAFT_BLOCKS = [
     "category": "block_renders"
   },
   {
+    "id": "block_render:calcite_pillar",
+    "minecraftId": "calcite_pillar",
+    "file": "calcite_pillar.png",
+    "folder": "blocks_minecraft",
+    "name": "Кальцитовая колонна",
+    "en": "Calcite Pillar",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:calcite_slab",
+    "minecraftId": "calcite_slab",
+    "file": "calcite_slab.png",
+    "folder": "blocks_minecraft",
+    "name": "Кальцитовая плита",
+    "en": "Calcite Slab",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:calcite_stairs",
+    "minecraftId": "calcite_stairs",
+    "file": "calcite_stairs.png",
+    "folder": "blocks_minecraft",
+    "name": "Кальцитовые ступеньки",
+    "en": "Calcite Stairs",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:calcite_wall",
+    "minecraftId": "calcite_wall",
+    "file": "calcite_wall.png",
+    "folder": "blocks_minecraft",
+    "name": "Кальцитовая ограда",
+    "en": "Calcite Wall",
+    "category": "block_renders"
+  },
+  {
     "id": "block_render:calibrated_sculk_sensor",
     "minecraftId": "calibrated_sculk_sensor",
     "file": "calibrated_sculk_sensor.png",
@@ -1195,6 +1231,15 @@ export const MINECRAFT_BLOCKS = [
     "folder": "blocks_minecraft",
     "name": "Резной песчаник",
     "en": "Chiseled Sandstone",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:chiseled_soulshale",
+    "minecraftId": "chiseled_soulshale",
+    "file": "chiseled_soulshale.png",
+    "folder": "blocks_minecraft",
+    "name": "Резной сланец душ",
+    "en": "Chiseled Soulshale",
     "category": "block_renders"
   },
   {
@@ -4753,6 +4798,78 @@ export const MINECRAFT_BLOCKS = [
     "category": "block_renders"
   },
   {
+    "id": "block_render:polished_calcite",
+    "minecraftId": "polished_calcite",
+    "file": "polished_calcite.png",
+    "folder": "blocks_minecraft",
+    "name": "Полированный кальцит",
+    "en": "Polished Calcite",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_brick_slab",
+    "minecraftId": "polished_calcite_brick_slab",
+    "file": "polished_calcite_brick_slab.png",
+    "folder": "blocks_minecraft",
+    "name": "Плита из полированных кальцитовых кирпичей",
+    "en": "Polished Calcite Brick Slab",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_brick_stairs",
+    "minecraftId": "polished_calcite_brick_stairs",
+    "file": "polished_calcite_brick_stairs.png",
+    "folder": "blocks_minecraft",
+    "name": "Ступеньки из полированных кальцитовых кирпичей",
+    "en": "Polished Calcite Brick Stairs",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_brick_wall",
+    "minecraftId": "polished_calcite_brick_wall",
+    "file": "polished_calcite_brick_wall.png",
+    "folder": "blocks_minecraft",
+    "name": "Ограда из полированных кальцитовых кирпичей",
+    "en": "Polished Calcite Brick Wall",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_bricks",
+    "minecraftId": "polished_calcite_bricks",
+    "file": "polished_calcite_bricks.png",
+    "folder": "blocks_minecraft",
+    "name": "Полированные кальцитовые кирпичи",
+    "en": "Polished Calcite Bricks",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_slab",
+    "minecraftId": "polished_calcite_slab",
+    "file": "polished_calcite_slab.png",
+    "folder": "blocks_minecraft",
+    "name": "Плита из полированного кальцита",
+    "en": "Polished Calcite Slab",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_stairs",
+    "minecraftId": "polished_calcite_stairs",
+    "file": "polished_calcite_stairs.png",
+    "folder": "blocks_minecraft",
+    "name": "Ступеньки из полированного кальцита",
+    "en": "Polished Calcite Stairs",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:polished_calcite_wall",
+    "minecraftId": "polished_calcite_wall",
+    "file": "polished_calcite_wall.png",
+    "folder": "blocks_minecraft",
+    "name": "Ограда из полированного кальцита",
+    "en": "Polished Calcite Wall",
+    "category": "block_renders"
+  },
+  {
     "id": "block_render:polished_cinnabar",
     "minecraftId": "polished_cinnabar",
     "file": "polished_cinnabar.png",
@@ -7432,6 +7549,4272 @@ export const MINECRAFT_BLOCKS = [
     "folder": "blocks_minecraft",
     "name": "Жёлтые шерстяные ступеньки",
     "en": "Yellow Wool Stairs",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_door",
+    "minecraftId": "acacia_door",
+    "file": "acacia_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Акациевая дверь",
+    "en": "Acacia Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_hanging_sign",
+    "minecraftId": "acacia_hanging_sign",
+    "file": "acacia_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Акациевая подвесная табличка",
+    "en": "Acacia Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_sapling",
+    "minecraftId": "acacia_sapling",
+    "file": "acacia_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец акации",
+    "en": "Acacia Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_sign",
+    "minecraftId": "acacia_sign",
+    "file": "acacia_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Акациевая табличка",
+    "en": "Acacia Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_wall_hanging_sign",
+    "minecraftId": "acacia_wall_hanging_sign",
+    "file": "acacia_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Акациевая настенная подвесная табличка",
+    "en": "Acacia Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:acacia_wall_sign",
+    "minecraftId": "acacia_wall_sign",
+    "file": "acacia_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Акациевая настенная табличка",
+    "en": "Acacia Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:activator_rail",
+    "minecraftId": "activator_rail",
+    "file": "activator_rail.png",
+    "folder": "blocks_minecraft",
+    "name": "Активирующие рельсы",
+    "en": "Activator Rail",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:allium",
+    "minecraftId": "allium",
+    "file": "allium.png",
+    "folder": "blocks_minecraft",
+    "name": "Лук-батун",
+    "en": "Allium",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:amethyst_cluster",
+    "minecraftId": "amethyst_cluster",
+    "file": "amethyst_cluster.png",
+    "folder": "blocks_minecraft",
+    "name": "Аметистовая друза",
+    "en": "Amethyst Cluster",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:attached_melon_stem",
+    "minecraftId": "attached_melon_stem",
+    "file": "attached_melon_stem.png",
+    "folder": "blocks_minecraft",
+    "name": "Прикреплённый стебель арбуза",
+    "en": "Attached Melon Stem",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:attached_pumpkin_stem",
+    "minecraftId": "attached_pumpkin_stem",
+    "file": "attached_pumpkin_stem.png",
+    "folder": "blocks_minecraft",
+    "name": "Прикреплённый стебель тыквы",
+    "en": "Attached Pumpkin Stem",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:azure_bluet",
+    "minecraftId": "azure_bluet",
+    "file": "azure_bluet.png",
+    "folder": "blocks_minecraft",
+    "name": "Хаустония серая",
+    "en": "Azure Bluet",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo",
+    "minecraftId": "bamboo",
+    "file": "bamboo.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбук",
+    "en": "Bamboo",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_door",
+    "minecraftId": "bamboo_door",
+    "file": "bamboo_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбуковая дверь",
+    "en": "Bamboo Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_hanging_sign",
+    "minecraftId": "bamboo_hanging_sign",
+    "file": "bamboo_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбуковая подвесная табличка",
+    "en": "Bamboo Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_sapling",
+    "minecraftId": "bamboo_sapling",
+    "file": "bamboo_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Побег бамбука",
+    "en": "Bamboo Shoot",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_sign",
+    "minecraftId": "bamboo_sign",
+    "file": "bamboo_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбуковая табличка",
+    "en": "Bamboo Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_wall_hanging_sign",
+    "minecraftId": "bamboo_wall_hanging_sign",
+    "file": "bamboo_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбуковая настенная подвесная табличка",
+    "en": "Bamboo Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bamboo_wall_sign",
+    "minecraftId": "bamboo_wall_sign",
+    "file": "bamboo_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбуковая настенная табличка",
+    "en": "Bamboo Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:beetroots",
+    "minecraftId": "beetroots",
+    "file": "beetroots.png",
+    "folder": "blocks_minecraft",
+    "name": "Свёкла",
+    "en": "Beetroots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bell",
+    "minecraftId": "bell",
+    "file": "bell.png",
+    "folder": "blocks_minecraft",
+    "name": "Колокол",
+    "en": "Bell",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:big_dripleaf_stem",
+    "minecraftId": "big_dripleaf_stem",
+    "file": "big_dripleaf_stem.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель большой бросянки",
+    "en": "Big Dripleaf Stem",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_door",
+    "minecraftId": "birch_door",
+    "file": "birch_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Берёзовая дверь",
+    "en": "Birch Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_hanging_sign",
+    "minecraftId": "birch_hanging_sign",
+    "file": "birch_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Берёзовая подвесная табличка",
+    "en": "Birch Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_sapling",
+    "minecraftId": "birch_sapling",
+    "file": "birch_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец берёзы",
+    "en": "Birch Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_sign",
+    "minecraftId": "birch_sign",
+    "file": "birch_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Берёзовая табличка",
+    "en": "Birch Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_wall_hanging_sign",
+    "minecraftId": "birch_wall_hanging_sign",
+    "file": "birch_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Берёзовая настенная подвесная табличка",
+    "en": "Birch Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:birch_wall_sign",
+    "minecraftId": "birch_wall_sign",
+    "file": "birch_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Берёзовая настенная табличка",
+    "en": "Birch Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_bed",
+    "minecraftId": "black_bed",
+    "file": "black_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрная кровать",
+    "en": "Black Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_candle",
+    "minecraftId": "black_candle",
+    "file": "black_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрная свеча",
+    "en": "Black Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_candle_cake",
+    "minecraftId": "black_candle_cake",
+    "file": "black_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с чёрной свечой",
+    "en": "Cake with Black Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_stained_glass_pane",
+    "minecraftId": "black_stained_glass_pane",
+    "file": "black_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрная стеклянная панель",
+    "en": "Black Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_bed",
+    "minecraftId": "blue_bed",
+    "file": "blue_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Синяя кровать",
+    "en": "Blue Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_candle",
+    "minecraftId": "blue_candle",
+    "file": "blue_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Синяя свеча",
+    "en": "Blue Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_candle_cake",
+    "minecraftId": "blue_candle_cake",
+    "file": "blue_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с синей свечой",
+    "en": "Cake with Blue Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_orchid",
+    "minecraftId": "blue_orchid",
+    "file": "blue_orchid.png",
+    "folder": "blocks_minecraft",
+    "name": "Синяя орхидея",
+    "en": "Blue Orchid",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_stained_glass_pane",
+    "minecraftId": "blue_stained_glass_pane",
+    "file": "blue_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Синяя стеклянная панель",
+    "en": "Blue Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brain_coral",
+    "minecraftId": "brain_coral",
+    "file": "brain_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Коралл-мозговик",
+    "en": "Brain Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brain_coral_fan",
+    "minecraftId": "brain_coral_fan",
+    "file": "brain_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Веерный коралл-мозговик",
+    "en": "Brain Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brain_coral_wall_fan",
+    "minecraftId": "brain_coral_wall_fan",
+    "file": "brain_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Горизонтальный веерный коралл-мозговик",
+    "en": "Brain Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brewing_stand",
+    "minecraftId": "brewing_stand",
+    "file": "brewing_stand.png",
+    "folder": "blocks_minecraft",
+    "name": "Зельеварка",
+    "en": "Brewing Stand",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_bed",
+    "minecraftId": "brown_bed",
+    "file": "brown_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневая кровать",
+    "en": "Brown Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_candle",
+    "minecraftId": "brown_candle",
+    "file": "brown_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневая свеча",
+    "en": "Brown Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_candle_cake",
+    "minecraftId": "brown_candle_cake",
+    "file": "brown_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с коричневой свечой",
+    "en": "Cake with Brown Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_mushroom",
+    "minecraftId": "brown_mushroom",
+    "file": "brown_mushroom.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневый гриб",
+    "en": "Brown Mushroom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_stained_glass_pane",
+    "minecraftId": "brown_stained_glass_pane",
+    "file": "brown_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневая стеклянная панель",
+    "en": "Brown Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bubble_coral",
+    "minecraftId": "bubble_coral",
+    "file": "bubble_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Пузырчатый коралл",
+    "en": "Bubble Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bubble_coral_fan",
+    "minecraftId": "bubble_coral_fan",
+    "file": "bubble_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Веерный пузырчатый коралл",
+    "en": "Bubble Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bubble_coral_wall_fan",
+    "minecraftId": "bubble_coral_wall_fan",
+    "file": "bubble_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Горизонтальный веерный пузырчатый коралл",
+    "en": "Bubble Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bush",
+    "minecraftId": "bush",
+    "file": "bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Куст",
+    "en": "Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cactus_flower",
+    "minecraftId": "cactus_flower",
+    "file": "cactus_flower.png",
+    "folder": "blocks_minecraft",
+    "name": "Цветок кактуса",
+    "en": "Cactus Flower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cake",
+    "minecraftId": "cake",
+    "file": "cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт",
+    "en": "Cake",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:campfire",
+    "minecraftId": "campfire",
+    "file": "campfire.png",
+    "folder": "blocks_minecraft",
+    "name": "Костёр",
+    "en": "Campfire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:candle",
+    "minecraftId": "candle",
+    "file": "candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Свеча",
+    "en": "Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:candle_cake",
+    "minecraftId": "candle_cake",
+    "file": "candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт со свечой",
+    "en": "Cake with Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:carrots",
+    "minecraftId": "carrots",
+    "file": "carrots.png",
+    "folder": "blocks_minecraft",
+    "name": "Морковь",
+    "en": "Carrots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cauldron",
+    "minecraftId": "cauldron",
+    "file": "cauldron.png",
+    "folder": "blocks_minecraft",
+    "name": "Котёл",
+    "en": "Cauldron",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cave_vines",
+    "minecraftId": "cave_vines",
+    "file": "cave_vines.png",
+    "folder": "blocks_minecraft",
+    "name": "Пещерная лоза",
+    "en": "Cave Vines",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cave_vines_plant",
+    "minecraftId": "cave_vines_plant",
+    "file": "cave_vines_plant.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель пещерной лозы",
+    "en": "Cave Vines Plant",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_door",
+    "minecraftId": "cherry_door",
+    "file": "cherry_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Вишнёвая дверь",
+    "en": "Cherry Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_hanging_sign",
+    "minecraftId": "cherry_hanging_sign",
+    "file": "cherry_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Вишнёвая подвесная табличка",
+    "en": "Cherry Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_sapling",
+    "minecraftId": "cherry_sapling",
+    "file": "cherry_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец вишни",
+    "en": "Cherry Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_sign",
+    "minecraftId": "cherry_sign",
+    "file": "cherry_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Вишнёвая табличка",
+    "en": "Cherry Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_wall_hanging_sign",
+    "minecraftId": "cherry_wall_hanging_sign",
+    "file": "cherry_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Вишнёвая настенная подвесная табличка",
+    "en": "Cherry Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cherry_wall_sign",
+    "minecraftId": "cherry_wall_sign",
+    "file": "cherry_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Вишнёвая настенная табличка",
+    "en": "Cherry Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:closed_eyeblossom",
+    "minecraftId": "closed_eyeblossom",
+    "file": "closed_eyeblossom.png",
+    "folder": "blocks_minecraft",
+    "name": "Закрытая глазалия",
+    "en": "Closed Eyeblossom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cobweb",
+    "minecraftId": "cobweb",
+    "file": "cobweb.png",
+    "folder": "blocks_minecraft",
+    "name": "Паутина",
+    "en": "Cobweb",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cocoa",
+    "minecraftId": "cocoa",
+    "file": "cocoa.png",
+    "folder": "blocks_minecraft",
+    "name": "Какао",
+    "en": "Cocoa",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:comparator",
+    "minecraftId": "comparator",
+    "file": "comparator.png",
+    "folder": "blocks_minecraft",
+    "name": "Редстоуновый компаратор",
+    "en": "Redstone Comparator",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_bars",
+    "minecraftId": "copper_bars",
+    "file": "copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Медные прутья",
+    "en": "Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_chain",
+    "minecraftId": "copper_chain",
+    "file": "copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Медная цепь",
+    "en": "Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_door",
+    "minecraftId": "copper_door",
+    "file": "copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Медная дверь",
+    "en": "Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_lantern",
+    "minecraftId": "copper_lantern",
+    "file": "copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Медный фонарь",
+    "en": "Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_torch",
+    "minecraftId": "copper_torch",
+    "file": "copper_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Медный факел",
+    "en": "Copper Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_wall_torch",
+    "minecraftId": "copper_wall_torch",
+    "file": "copper_wall_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный медный факел",
+    "en": "Copper Wall Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cornflower",
+    "minecraftId": "cornflower",
+    "file": "cornflower.png",
+    "folder": "blocks_minecraft",
+    "name": "Синий василёк",
+    "en": "Cornflower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_door",
+    "minecraftId": "crimson_door",
+    "file": "crimson_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровая дверь",
+    "en": "Crimson Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_fungus",
+    "minecraftId": "crimson_fungus",
+    "file": "crimson_fungus.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровый гриб",
+    "en": "Crimson Fungus",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_hanging_sign",
+    "minecraftId": "crimson_hanging_sign",
+    "file": "crimson_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровая подвесная табличка",
+    "en": "Crimson Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_roots",
+    "minecraftId": "crimson_roots",
+    "file": "crimson_roots.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровые корни",
+    "en": "Crimson Roots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_sign",
+    "minecraftId": "crimson_sign",
+    "file": "crimson_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровая табличка",
+    "en": "Crimson Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_wall_hanging_sign",
+    "minecraftId": "crimson_wall_hanging_sign",
+    "file": "crimson_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровая настенная подвесная табличка",
+    "en": "Crimson Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:crimson_wall_sign",
+    "minecraftId": "crimson_wall_sign",
+    "file": "crimson_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровая настенная табличка",
+    "en": "Crimson Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_bed",
+    "minecraftId": "cyan_bed",
+    "file": "cyan_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовая кровать",
+    "en": "Cyan Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_candle",
+    "minecraftId": "cyan_candle",
+    "file": "cyan_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовая свеча",
+    "en": "Cyan Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_candle_cake",
+    "minecraftId": "cyan_candle_cake",
+    "file": "cyan_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с бирюзовой свечой",
+    "en": "Cake with Cyan Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_stained_glass_pane",
+    "minecraftId": "cyan_stained_glass_pane",
+    "file": "cyan_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовая стеклянная панель",
+    "en": "Cyan Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dandelion",
+    "minecraftId": "dandelion",
+    "file": "dandelion.png",
+    "folder": "blocks_minecraft",
+    "name": "Одуванчик",
+    "en": "Dandelion",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_door",
+    "minecraftId": "dark_oak_door",
+    "file": "dark_oak_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Дверь из тёмного дуба",
+    "en": "Dark Oak Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_hanging_sign",
+    "minecraftId": "dark_oak_hanging_sign",
+    "file": "dark_oak_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Подвесная табличка из тёмного дуба",
+    "en": "Dark Oak Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_sapling",
+    "minecraftId": "dark_oak_sapling",
+    "file": "dark_oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец тёмного дуба",
+    "en": "Dark Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_sign",
+    "minecraftId": "dark_oak_sign",
+    "file": "dark_oak_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Табличка из тёмного дуба",
+    "en": "Dark Oak Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_wall_hanging_sign",
+    "minecraftId": "dark_oak_wall_hanging_sign",
+    "file": "dark_oak_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная подвесная табличка из тёмного дуба",
+    "en": "Dark Oak Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dark_oak_wall_sign",
+    "minecraftId": "dark_oak_wall_sign",
+    "file": "dark_oak_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная табличка из тёмного дуба",
+    "en": "Dark Oak Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_brain_coral",
+    "minecraftId": "dead_brain_coral",
+    "file": "dead_brain_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый коралл-мозговик",
+    "en": "Dead Brain Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_brain_coral_fan",
+    "minecraftId": "dead_brain_coral_fan",
+    "file": "dead_brain_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый веерный коралл-мозговик",
+    "en": "Dead Brain Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_brain_coral_wall_fan",
+    "minecraftId": "dead_brain_coral_wall_fan",
+    "file": "dead_brain_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый горизонтальный веерный коралл-мозговик",
+    "en": "Dead Brain Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_bubble_coral",
+    "minecraftId": "dead_bubble_coral",
+    "file": "dead_bubble_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый пузырчатый коралл",
+    "en": "Dead Bubble Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_bubble_coral_fan",
+    "minecraftId": "dead_bubble_coral_fan",
+    "file": "dead_bubble_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый веерный пузырчатый коралл",
+    "en": "Dead Bubble Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_bubble_coral_wall_fan",
+    "minecraftId": "dead_bubble_coral_wall_fan",
+    "file": "dead_bubble_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый горизонтальный веерный пузырчатый коралл",
+    "en": "Dead Bubble Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_bush",
+    "minecraftId": "dead_bush",
+    "file": "dead_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый куст",
+    "en": "Dead Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_fire_coral",
+    "minecraftId": "dead_fire_coral",
+    "file": "dead_fire_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый огненный коралл",
+    "en": "Dead Fire Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_fire_coral_fan",
+    "minecraftId": "dead_fire_coral_fan",
+    "file": "dead_fire_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый веерный огненный коралл",
+    "en": "Dead Fire Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_fire_coral_wall_fan",
+    "minecraftId": "dead_fire_coral_wall_fan",
+    "file": "dead_fire_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый горизонтальный веерный огненный коралл",
+    "en": "Dead Fire Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_horn_coral",
+    "minecraftId": "dead_horn_coral",
+    "file": "dead_horn_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый роговый коралл",
+    "en": "Dead Horn Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_horn_coral_fan",
+    "minecraftId": "dead_horn_coral_fan",
+    "file": "dead_horn_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый веерный роговый коралл",
+    "en": "Dead Horn Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_horn_coral_wall_fan",
+    "minecraftId": "dead_horn_coral_wall_fan",
+    "file": "dead_horn_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый горизонтальный веерный роговый коралл",
+    "en": "Dead Horn Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_tube_coral",
+    "minecraftId": "dead_tube_coral",
+    "file": "dead_tube_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый трубчатый коралл",
+    "en": "Dead Tube Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_tube_coral_fan",
+    "minecraftId": "dead_tube_coral_fan",
+    "file": "dead_tube_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый веерный трубчатый коралл",
+    "en": "Dead Tube Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dead_tube_coral_wall_fan",
+    "minecraftId": "dead_tube_coral_wall_fan",
+    "file": "dead_tube_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый горизонтальный веерный трубчатый коралл",
+    "en": "Dead Tube Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:detector_rail",
+    "minecraftId": "detector_rail",
+    "file": "detector_rail.png",
+    "folder": "blocks_minecraft",
+    "name": "Рельсы с датчиком",
+    "en": "Detector Rail",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_bars",
+    "minecraftId": "exposed_copper_bars",
+    "file": "exposed_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневшие медные прутья",
+    "en": "Exposed Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_chain",
+    "minecraftId": "exposed_copper_chain",
+    "file": "exposed_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневшая медная цепь",
+    "en": "Exposed Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_door",
+    "minecraftId": "exposed_copper_door",
+    "file": "exposed_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневшая медная дверь",
+    "en": "Exposed Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_lantern",
+    "minecraftId": "exposed_copper_lantern",
+    "file": "exposed_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневший медный фонарь",
+    "en": "Exposed Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:fern",
+    "minecraftId": "fern",
+    "file": "fern.png",
+    "folder": "blocks_minecraft",
+    "name": "Папоротник",
+    "en": "Fern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:fire",
+    "minecraftId": "fire",
+    "file": "fire.png",
+    "folder": "blocks_minecraft",
+    "name": "Огонь",
+    "en": "Fire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:fire_coral",
+    "minecraftId": "fire_coral",
+    "file": "fire_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Огненный коралл",
+    "en": "Fire Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:fire_coral_fan",
+    "minecraftId": "fire_coral_fan",
+    "file": "fire_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Веерный огненный коралл",
+    "en": "Fire Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:fire_coral_wall_fan",
+    "minecraftId": "fire_coral_wall_fan",
+    "file": "fire_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Горизонтальный веерный огненный коралл",
+    "en": "Fire Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:firefly_bush",
+    "minecraftId": "firefly_bush",
+    "file": "firefly_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Куст со светлячками",
+    "en": "Firefly Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:flower_pot",
+    "minecraftId": "flower_pot",
+    "file": "flower_pot.png",
+    "folder": "blocks_minecraft",
+    "name": "Цветочный горшок",
+    "en": "Flower Pot",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:frogspawn",
+    "minecraftId": "frogspawn",
+    "file": "frogspawn.png",
+    "folder": "blocks_minecraft",
+    "name": "Лягушачья икра",
+    "en": "Frogspawn",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:frosted_ice",
+    "minecraftId": "frosted_ice",
+    "file": "frosted_ice.png",
+    "folder": "blocks_minecraft",
+    "name": "Талый лёд",
+    "en": "Frosted Ice",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:glass_pane",
+    "minecraftId": "glass_pane",
+    "file": "glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Стеклянная панель",
+    "en": "Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:glow_item_frame",
+    "minecraftId": "glow_item_frame",
+    "file": "glow_item_frame.png",
+    "folder": "blocks_minecraft",
+    "name": "Светящаяся рамка",
+    "en": "Glow Item Frame",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:glow_lichen",
+    "minecraftId": "glow_lichen",
+    "file": "glow_lichen.png",
+    "folder": "blocks_minecraft",
+    "name": "Светящийся лишайник",
+    "en": "Glow Lichen",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:golden_dandelion",
+    "minecraftId": "golden_dandelion",
+    "file": "golden_dandelion.png",
+    "folder": "blocks_minecraft",
+    "name": "Золотой одуванчик",
+    "en": "Golden Dandelion",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_bed",
+    "minecraftId": "gray_bed",
+    "file": "gray_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Серая кровать",
+    "en": "Gray Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_candle",
+    "minecraftId": "gray_candle",
+    "file": "gray_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Серая свеча",
+    "en": "Gray Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_candle_cake",
+    "minecraftId": "gray_candle_cake",
+    "file": "gray_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с серой свечой",
+    "en": "Cake with Gray Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_stained_glass_pane",
+    "minecraftId": "gray_stained_glass_pane",
+    "file": "gray_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Серая стеклянная панель",
+    "en": "Gray Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_bed",
+    "minecraftId": "green_bed",
+    "file": "green_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёная кровать",
+    "en": "Green Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_candle",
+    "minecraftId": "green_candle",
+    "file": "green_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёная свеча",
+    "en": "Green Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_candle_cake",
+    "minecraftId": "green_candle_cake",
+    "file": "green_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с зелёной свечой",
+    "en": "Cake with Green Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_stained_glass_pane",
+    "minecraftId": "green_stained_glass_pane",
+    "file": "green_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёная стеклянная панель",
+    "en": "Green Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:hanging_roots",
+    "minecraftId": "hanging_roots",
+    "file": "hanging_roots.png",
+    "folder": "blocks_minecraft",
+    "name": "Свисающие корни",
+    "en": "Hanging Roots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:hopper",
+    "minecraftId": "hopper",
+    "file": "hopper.png",
+    "folder": "blocks_minecraft",
+    "name": "Воронка",
+    "en": "Hopper",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:horn_coral",
+    "minecraftId": "horn_coral",
+    "file": "horn_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Роговый коралл",
+    "en": "Horn Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:horn_coral_fan",
+    "minecraftId": "horn_coral_fan",
+    "file": "horn_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Веерный роговый коралл",
+    "en": "Horn Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:horn_coral_wall_fan",
+    "minecraftId": "horn_coral_wall_fan",
+    "file": "horn_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Горизонтальный веерный роговый коралл",
+    "en": "Horn Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:ice_crystal",
+    "minecraftId": "ice_crystal",
+    "file": "ice_crystal.png",
+    "folder": "blocks_minecraft",
+    "name": "Ледяной кристалл",
+    "en": "Ice Crystal",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:icicle",
+    "minecraftId": "icicle",
+    "file": "icicle.png",
+    "folder": "blocks_minecraft",
+    "name": "Сосулька",
+    "en": "Icicle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:iron_bars",
+    "minecraftId": "iron_bars",
+    "file": "iron_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Железные прутья",
+    "en": "Iron Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:iron_chain",
+    "minecraftId": "iron_chain",
+    "file": "iron_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Железная цепь",
+    "en": "Iron Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:iron_door",
+    "minecraftId": "iron_door",
+    "file": "iron_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Железная дверь",
+    "en": "Iron Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:item_frame",
+    "minecraftId": "item_frame",
+    "file": "item_frame.png",
+    "folder": "blocks_minecraft",
+    "name": "Рамка",
+    "en": "Item Frame",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_door",
+    "minecraftId": "jungle_door",
+    "file": "jungle_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Дверь из джунглевого дерева",
+    "en": "Jungle Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_hanging_sign",
+    "minecraftId": "jungle_hanging_sign",
+    "file": "jungle_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Подвесная табличка из джунглевого дерева",
+    "en": "Jungle Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_sapling",
+    "minecraftId": "jungle_sapling",
+    "file": "jungle_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец джунглевого дерева",
+    "en": "Jungle Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_sign",
+    "minecraftId": "jungle_sign",
+    "file": "jungle_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Табличка из джунглевого дерева",
+    "en": "Jungle Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_wall_hanging_sign",
+    "minecraftId": "jungle_wall_hanging_sign",
+    "file": "jungle_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная подвесная табличка из джунглевого дерева",
+    "en": "Jungle Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:jungle_wall_sign",
+    "minecraftId": "jungle_wall_sign",
+    "file": "jungle_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная табличка из джунглевого дерева",
+    "en": "Jungle Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:kelp",
+    "minecraftId": "kelp",
+    "file": "kelp.png",
+    "folder": "blocks_minecraft",
+    "name": "Ламинария",
+    "en": "Kelp",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:kelp_plant",
+    "minecraftId": "kelp_plant",
+    "file": "kelp_plant.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель ламинарии",
+    "en": "Kelp Plant",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:ladder",
+    "minecraftId": "ladder",
+    "file": "ladder.png",
+    "folder": "blocks_minecraft",
+    "name": "Лестница",
+    "en": "Ladder",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lantern",
+    "minecraftId": "lantern",
+    "file": "lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Фонарь",
+    "en": "Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:large_amethyst_bud",
+    "minecraftId": "large_amethyst_bud",
+    "file": "large_amethyst_bud.png",
+    "folder": "blocks_minecraft",
+    "name": "Большой аметистовый бутон",
+    "en": "Large Amethyst Bud",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:large_fern",
+    "minecraftId": "large_fern",
+    "file": "large_fern.png",
+    "folder": "blocks_minecraft",
+    "name": "Раскидистый папоротник",
+    "en": "Large Fern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lava_cauldron",
+    "minecraftId": "lava_cauldron",
+    "file": "lava_cauldron.png",
+    "folder": "blocks_minecraft",
+    "name": "Котёл с лавой",
+    "en": "Lava Cauldron",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:leaf_litter",
+    "minecraftId": "leaf_litter",
+    "file": "leaf_litter.png",
+    "folder": "blocks_minecraft",
+    "name": "Сухие листья",
+    "en": "Leaf Litter",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lever",
+    "minecraftId": "lever",
+    "file": "lever.png",
+    "folder": "blocks_minecraft",
+    "name": "Рычаг",
+    "en": "Lever",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_bed",
+    "minecraftId": "light_blue_bed",
+    "file": "light_blue_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубая кровать",
+    "en": "Light Blue Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_candle",
+    "minecraftId": "light_blue_candle",
+    "file": "light_blue_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубая свеча",
+    "en": "Light Blue Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_candle_cake",
+    "minecraftId": "light_blue_candle_cake",
+    "file": "light_blue_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с голубой свечой",
+    "en": "Cake with Light Blue Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_stained_glass_pane",
+    "minecraftId": "light_blue_stained_glass_pane",
+    "file": "light_blue_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубая стеклянная панель",
+    "en": "Light Blue Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_bed",
+    "minecraftId": "light_gray_bed",
+    "file": "light_gray_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серая кровать",
+    "en": "Light Gray Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_candle",
+    "minecraftId": "light_gray_candle",
+    "file": "light_gray_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серая свеча",
+    "en": "Light Gray Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_candle_cake",
+    "minecraftId": "light_gray_candle_cake",
+    "file": "light_gray_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт со светло-серой свечой",
+    "en": "Cake with Light Gray Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_stained_glass_pane",
+    "minecraftId": "light_gray_stained_glass_pane",
+    "file": "light_gray_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серая стеклянная панель",
+    "en": "Light Gray Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lilac",
+    "minecraftId": "lilac",
+    "file": "lilac.png",
+    "folder": "blocks_minecraft",
+    "name": "Сирень",
+    "en": "Lilac",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lily_of_the_valley",
+    "minecraftId": "lily_of_the_valley",
+    "file": "lily_of_the_valley.png",
+    "folder": "blocks_minecraft",
+    "name": "Ландыш",
+    "en": "Lily of the Valley",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lily_pad",
+    "minecraftId": "lily_pad",
+    "file": "lily_pad.png",
+    "folder": "blocks_minecraft",
+    "name": "Кувшинка",
+    "en": "Lily Pad",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_bed",
+    "minecraftId": "lime_bed",
+    "file": "lime_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовая кровать",
+    "en": "Lime Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_candle",
+    "minecraftId": "lime_candle",
+    "file": "lime_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовая свеча",
+    "en": "Lime Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_candle_cake",
+    "minecraftId": "lime_candle_cake",
+    "file": "lime_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с лаймовой свечой",
+    "en": "Cake with Lime Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_stained_glass_pane",
+    "minecraftId": "lime_stained_glass_pane",
+    "file": "lime_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовая стеклянная панель",
+    "en": "Lime Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_bed",
+    "minecraftId": "magenta_bed",
+    "file": "magenta_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурная кровать",
+    "en": "Magenta Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_candle",
+    "minecraftId": "magenta_candle",
+    "file": "magenta_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурная свеча",
+    "en": "Magenta Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_candle_cake",
+    "minecraftId": "magenta_candle_cake",
+    "file": "magenta_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с пурпурной свечой",
+    "en": "Cake with Magenta Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_stained_glass_pane",
+    "minecraftId": "magenta_stained_glass_pane",
+    "file": "magenta_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурная стеклянная панель",
+    "en": "Magenta Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_door",
+    "minecraftId": "mangrove_door",
+    "file": "mangrove_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровая дверь",
+    "en": "Mangrove Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_hanging_sign",
+    "minecraftId": "mangrove_hanging_sign",
+    "file": "mangrove_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровая подвесная табличка",
+    "en": "Mangrove Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_propagule",
+    "minecraftId": "mangrove_propagule",
+    "file": "mangrove_propagule.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровый отросток",
+    "en": "Mangrove Propagule",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_sign",
+    "minecraftId": "mangrove_sign",
+    "file": "mangrove_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровая табличка",
+    "en": "Mangrove Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_wall_hanging_sign",
+    "minecraftId": "mangrove_wall_hanging_sign",
+    "file": "mangrove_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровая настенная подвесная табличка",
+    "en": "Mangrove Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:mangrove_wall_sign",
+    "minecraftId": "mangrove_wall_sign",
+    "file": "mangrove_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровая настенная табличка",
+    "en": "Mangrove Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:medium_amethyst_bud",
+    "minecraftId": "medium_amethyst_bud",
+    "file": "medium_amethyst_bud.png",
+    "folder": "blocks_minecraft",
+    "name": "Средний аметистовый бутон",
+    "en": "Medium Amethyst Bud",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:melon_stem",
+    "minecraftId": "melon_stem",
+    "file": "melon_stem.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель арбуза",
+    "en": "Melon Stem",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:nether_portal",
+    "minecraftId": "nether_portal",
+    "file": "nether_portal.png",
+    "folder": "blocks_minecraft",
+    "name": "Портал Незера",
+    "en": "Nether Portal",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:nether_sprouts",
+    "minecraftId": "nether_sprouts",
+    "file": "nether_sprouts.png",
+    "folder": "blocks_minecraft",
+    "name": "Незерские ростки",
+    "en": "Nether Sprouts",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:nether_wart",
+    "minecraftId": "nether_wart",
+    "file": "nether_wart.png",
+    "folder": "blocks_minecraft",
+    "name": "Незерский нарост",
+    "en": "Nether Wart",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_door",
+    "minecraftId": "oak_door",
+    "file": "oak_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Дубовая дверь",
+    "en": "Oak Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_hanging_sign",
+    "minecraftId": "oak_hanging_sign",
+    "file": "oak_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Дубовая подвесная табличка",
+    "en": "Oak Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_sapling",
+    "minecraftId": "oak_sapling",
+    "file": "oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец дуба",
+    "en": "Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_sign",
+    "minecraftId": "oak_sign",
+    "file": "oak_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Дубовая табличка",
+    "en": "Oak Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_wall_hanging_sign",
+    "minecraftId": "oak_wall_hanging_sign",
+    "file": "oak_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Дубовая настенная подвесная табличка",
+    "en": "Oak Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oak_wall_sign",
+    "minecraftId": "oak_wall_sign",
+    "file": "oak_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Дубовая настенная табличка",
+    "en": "Oak Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:open_eyeblossom",
+    "minecraftId": "open_eyeblossom",
+    "file": "open_eyeblossom.png",
+    "folder": "blocks_minecraft",
+    "name": "Раскрытая глазалия",
+    "en": "Open Eyeblossom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_bed",
+    "minecraftId": "orange_bed",
+    "file": "orange_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевая кровать",
+    "en": "Orange Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_candle",
+    "minecraftId": "orange_candle",
+    "file": "orange_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевая свеча",
+    "en": "Orange Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_candle_cake",
+    "minecraftId": "orange_candle_cake",
+    "file": "orange_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с оранжевой свечой",
+    "en": "Cake with Orange Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_stained_glass_pane",
+    "minecraftId": "orange_stained_glass_pane",
+    "file": "orange_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевая стеклянная панель",
+    "en": "Orange Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_tulip",
+    "minecraftId": "orange_tulip",
+    "file": "orange_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевый тюльпан",
+    "en": "Orange Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxeye_daisy",
+    "minecraftId": "oxeye_daisy",
+    "file": "oxeye_daisy.png",
+    "folder": "blocks_minecraft",
+    "name": "Ромашка",
+    "en": "Oxeye Daisy",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_bars",
+    "minecraftId": "oxidized_copper_bars",
+    "file": "oxidized_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленные медные прутья",
+    "en": "Oxidized Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_chain",
+    "minecraftId": "oxidized_copper_chain",
+    "file": "oxidized_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленная медная цепь",
+    "en": "Oxidized Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_door",
+    "minecraftId": "oxidized_copper_door",
+    "file": "oxidized_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленная медная дверь",
+    "en": "Oxidized Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_lantern",
+    "minecraftId": "oxidized_copper_lantern",
+    "file": "oxidized_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленный медный фонарь",
+    "en": "Oxidized Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_hanging_moss",
+    "minecraftId": "pale_hanging_moss",
+    "file": "pale_hanging_moss.png",
+    "folder": "blocks_minecraft",
+    "name": "Свисающий бледный мох",
+    "en": "Pale Hanging Moss",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_door",
+    "minecraftId": "pale_oak_door",
+    "file": "pale_oak_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Дверь из бледного дуба",
+    "en": "Pale Oak Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_hanging_sign",
+    "minecraftId": "pale_oak_hanging_sign",
+    "file": "pale_oak_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Подвесная табличка из бледного дуба",
+    "en": "Pale Oak Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_sapling",
+    "minecraftId": "pale_oak_sapling",
+    "file": "pale_oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец бледного дуба",
+    "en": "Pale Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_sign",
+    "minecraftId": "pale_oak_sign",
+    "file": "pale_oak_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Табличка из бледного дуба",
+    "en": "Pale Oak Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_wall_hanging_sign",
+    "minecraftId": "pale_oak_wall_hanging_sign",
+    "file": "pale_oak_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная подвесная табличка из бледного дуба",
+    "en": "Pale Oak Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pale_oak_wall_sign",
+    "minecraftId": "pale_oak_wall_sign",
+    "file": "pale_oak_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная табличка из бледного дуба",
+    "en": "Pale Oak Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:peony",
+    "minecraftId": "peony",
+    "file": "peony.png",
+    "folder": "blocks_minecraft",
+    "name": "Пион",
+    "en": "Peony",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_bed",
+    "minecraftId": "pink_bed",
+    "file": "pink_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовая кровать",
+    "en": "Pink Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_candle",
+    "minecraftId": "pink_candle",
+    "file": "pink_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовая свеча",
+    "en": "Pink Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_candle_cake",
+    "minecraftId": "pink_candle_cake",
+    "file": "pink_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с розовой свечой",
+    "en": "Cake with Pink Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_petals",
+    "minecraftId": "pink_petals",
+    "file": "pink_petals.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовые лепестки",
+    "en": "Pink Petals",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_stained_glass_pane",
+    "minecraftId": "pink_stained_glass_pane",
+    "file": "pink_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовая стеклянная панель",
+    "en": "Pink Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_tulip",
+    "minecraftId": "pink_tulip",
+    "file": "pink_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый тюльпан",
+    "en": "Pink Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:piston_head",
+    "minecraftId": "piston_head",
+    "file": "piston_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Головка поршня",
+    "en": "Piston Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pitcher_crop",
+    "minecraftId": "pitcher_crop",
+    "file": "pitcher_crop.png",
+    "folder": "blocks_minecraft",
+    "name": "Росток кувшинницы",
+    "en": "Pitcher Crop",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pitcher_plant",
+    "minecraftId": "pitcher_plant",
+    "file": "pitcher_plant.png",
+    "folder": "blocks_minecraft",
+    "name": "Кувшинница",
+    "en": "Pitcher Plant",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pointed_dripstone",
+    "minecraftId": "pointed_dripstone",
+    "file": "pointed_dripstone.png",
+    "folder": "blocks_minecraft",
+    "name": "Капельник",
+    "en": "Pointed Dripstone",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_door",
+    "minecraftId": "poplar_door",
+    "file": "poplar_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Тополевая дверь",
+    "en": "Poplar Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_hanging_sign",
+    "minecraftId": "poplar_hanging_sign",
+    "file": "poplar_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Тополевая подвесная табличка",
+    "en": "Poplar Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_sapling",
+    "minecraftId": "poplar_sapling",
+    "file": "poplar_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец тополя",
+    "en": "Poplar Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_sign",
+    "minecraftId": "poplar_sign",
+    "file": "poplar_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Тополевая табличка",
+    "en": "Poplar Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_wall_hanging_sign",
+    "minecraftId": "poplar_wall_hanging_sign",
+    "file": "poplar_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Тополевая настенная подвесная табличка",
+    "en": "Poplar Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poplar_wall_sign",
+    "minecraftId": "poplar_wall_sign",
+    "file": "poplar_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Тополевая настенная табличка",
+    "en": "Poplar Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:poppy",
+    "minecraftId": "poppy",
+    "file": "poppy.png",
+    "folder": "blocks_minecraft",
+    "name": "Мак",
+    "en": "Poppy",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potatoes",
+    "minecraftId": "potatoes",
+    "file": "potatoes.png",
+    "folder": "blocks_minecraft",
+    "name": "Картофель",
+    "en": "Potatoes",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_acacia_sapling",
+    "minecraftId": "potted_acacia_sapling",
+    "file": "potted_acacia_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец акации в горшке",
+    "en": "Potted Acacia Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_allium",
+    "minecraftId": "potted_allium",
+    "file": "potted_allium.png",
+    "folder": "blocks_minecraft",
+    "name": "Лук-батун в горшке",
+    "en": "Potted Allium",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_azalea_bush",
+    "minecraftId": "potted_azalea_bush",
+    "file": "potted_azalea_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Азалия в горшке",
+    "en": "Potted Azalea",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_azure_bluet",
+    "minecraftId": "potted_azure_bluet",
+    "file": "potted_azure_bluet.png",
+    "folder": "blocks_minecraft",
+    "name": "Хаустония серая в горшке",
+    "en": "Potted Azure Bluet",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_bamboo",
+    "minecraftId": "potted_bamboo",
+    "file": "potted_bamboo.png",
+    "folder": "blocks_minecraft",
+    "name": "Бамбук в горшке",
+    "en": "Potted Bamboo",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_birch_sapling",
+    "minecraftId": "potted_birch_sapling",
+    "file": "potted_birch_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец берёзы в горшке",
+    "en": "Potted Birch Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_blue_orchid",
+    "minecraftId": "potted_blue_orchid",
+    "file": "potted_blue_orchid.png",
+    "folder": "blocks_minecraft",
+    "name": "Синяя орхидея в горшке",
+    "en": "Potted Blue Orchid",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_brown_mushroom",
+    "minecraftId": "potted_brown_mushroom",
+    "file": "potted_brown_mushroom.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневый гриб в горшке",
+    "en": "Potted Brown Mushroom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_cactus",
+    "minecraftId": "potted_cactus",
+    "file": "potted_cactus.png",
+    "folder": "blocks_minecraft",
+    "name": "Кактус в горшке",
+    "en": "Potted Cactus",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_cherry_sapling",
+    "minecraftId": "potted_cherry_sapling",
+    "file": "potted_cherry_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец вишни в горшке",
+    "en": "Potted Cherry Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_closed_eyeblossom",
+    "minecraftId": "potted_closed_eyeblossom",
+    "file": "potted_closed_eyeblossom.png",
+    "folder": "blocks_minecraft",
+    "name": "Закрытая глазалия в горшке",
+    "en": "Potted Closed Eyeblossom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_cornflower",
+    "minecraftId": "potted_cornflower",
+    "file": "potted_cornflower.png",
+    "folder": "blocks_minecraft",
+    "name": "Синий василёк в горшке",
+    "en": "Potted Cornflower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_crimson_fungus",
+    "minecraftId": "potted_crimson_fungus",
+    "file": "potted_crimson_fungus.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровый гриб в горшке",
+    "en": "Potted Crimson Fungus",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_crimson_roots",
+    "minecraftId": "potted_crimson_roots",
+    "file": "potted_crimson_roots.png",
+    "folder": "blocks_minecraft",
+    "name": "Багровые корни в горшке",
+    "en": "Potted Crimson Roots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_dandelion",
+    "minecraftId": "potted_dandelion",
+    "file": "potted_dandelion.png",
+    "folder": "blocks_minecraft",
+    "name": "Одуванчик в горшке",
+    "en": "Potted Dandelion",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_dark_oak_sapling",
+    "minecraftId": "potted_dark_oak_sapling",
+    "file": "potted_dark_oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец тёмного дуба в горшке",
+    "en": "Potted Dark Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_dead_bush",
+    "minecraftId": "potted_dead_bush",
+    "file": "potted_dead_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Мёртвый куст в горшке",
+    "en": "Potted Dead Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_fern",
+    "minecraftId": "potted_fern",
+    "file": "potted_fern.png",
+    "folder": "blocks_minecraft",
+    "name": "Папоротник в горшке",
+    "en": "Potted Fern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_flowering_azalea_bush",
+    "minecraftId": "potted_flowering_azalea_bush",
+    "file": "potted_flowering_azalea_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Цветущая азалия в горшке",
+    "en": "Potted Flowering Azalea",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_golden_dandelion",
+    "minecraftId": "potted_golden_dandelion",
+    "file": "potted_golden_dandelion.png",
+    "folder": "blocks_minecraft",
+    "name": "Золотой одуванчик в горшке",
+    "en": "Potted Golden Dandelion",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_jungle_sapling",
+    "minecraftId": "potted_jungle_sapling",
+    "file": "potted_jungle_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец джунглевого дерева в горшке",
+    "en": "Potted Jungle Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_lily_of_the_valley",
+    "minecraftId": "potted_lily_of_the_valley",
+    "file": "potted_lily_of_the_valley.png",
+    "folder": "blocks_minecraft",
+    "name": "Ландыш в горшке",
+    "en": "Potted Lily of the Valley",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_mangrove_propagule",
+    "minecraftId": "potted_mangrove_propagule",
+    "file": "potted_mangrove_propagule.png",
+    "folder": "blocks_minecraft",
+    "name": "Мангровый отросток в горшке",
+    "en": "Potted Mangrove Propagule",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_oak_sapling",
+    "minecraftId": "potted_oak_sapling",
+    "file": "potted_oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец дуба в горшке",
+    "en": "Potted Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_open_eyeblossom",
+    "minecraftId": "potted_open_eyeblossom",
+    "file": "potted_open_eyeblossom.png",
+    "folder": "blocks_minecraft",
+    "name": "Раскрытая глазалия в горшке",
+    "en": "Potted Open Eyeblossom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_orange_tulip",
+    "minecraftId": "potted_orange_tulip",
+    "file": "potted_orange_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевый тюльпан в горшке",
+    "en": "Potted Orange Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_oxeye_daisy",
+    "minecraftId": "potted_oxeye_daisy",
+    "file": "potted_oxeye_daisy.png",
+    "folder": "blocks_minecraft",
+    "name": "Ромашка в горшке",
+    "en": "Potted Oxeye Daisy",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_pale_oak_sapling",
+    "minecraftId": "potted_pale_oak_sapling",
+    "file": "potted_pale_oak_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец бледного дуба в горшке",
+    "en": "Potted Pale Oak Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_pink_tulip",
+    "minecraftId": "potted_pink_tulip",
+    "file": "potted_pink_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый тюльпан в горшке",
+    "en": "Potted Pink Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_poplar_sapling",
+    "minecraftId": "potted_poplar_sapling",
+    "file": "potted_poplar_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец тополя в горшке",
+    "en": "Potted Poplar Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_poppy",
+    "minecraftId": "potted_poppy",
+    "file": "potted_poppy.png",
+    "folder": "blocks_minecraft",
+    "name": "Мак в горшке",
+    "en": "Potted Poppy",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_red_mushroom",
+    "minecraftId": "potted_red_mushroom",
+    "file": "potted_red_mushroom.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный гриб в горшке",
+    "en": "Potted Red Mushroom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_red_tulip",
+    "minecraftId": "potted_red_tulip",
+    "file": "potted_red_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный тюльпан в горшке",
+    "en": "Potted Red Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_spruce_sapling",
+    "minecraftId": "potted_spruce_sapling",
+    "file": "potted_spruce_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец ели в горшке",
+    "en": "Potted Spruce Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_torchflower",
+    "minecraftId": "potted_torchflower",
+    "file": "potted_torchflower.png",
+    "folder": "blocks_minecraft",
+    "name": "Факельник в горшке",
+    "en": "Potted Torchflower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_warped_fungus",
+    "minecraftId": "potted_warped_fungus",
+    "file": "potted_warped_fungus.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённый гриб в горшке",
+    "en": "Potted Warped Fungus",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_warped_roots",
+    "minecraftId": "potted_warped_roots",
+    "file": "potted_warped_roots.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённые корни в горшке",
+    "en": "Potted Warped Roots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_white_tulip",
+    "minecraftId": "potted_white_tulip",
+    "file": "potted_white_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Белый тюльпан в горшке",
+    "en": "Potted White Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:potted_wither_rose",
+    "minecraftId": "potted_wither_rose",
+    "file": "potted_wither_rose.png",
+    "folder": "blocks_minecraft",
+    "name": "Визерская роза в горшке",
+    "en": "Potted Wither Rose",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:powder_snow",
+    "minecraftId": "powder_snow",
+    "file": "powder_snow.png",
+    "folder": "blocks_minecraft",
+    "name": "Рыхлый снег",
+    "en": "Powder Snow",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:powder_snow_cauldron",
+    "minecraftId": "powder_snow_cauldron",
+    "file": "powder_snow_cauldron.png",
+    "folder": "blocks_minecraft",
+    "name": "Котёл с рыхлым снегом",
+    "en": "Powder Snow Cauldron",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:powered_rail",
+    "minecraftId": "powered_rail",
+    "file": "powered_rail.png",
+    "folder": "blocks_minecraft",
+    "name": "Энергорельсы",
+    "en": "Powered Rail",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pumpkin_stem",
+    "minecraftId": "pumpkin_stem",
+    "file": "pumpkin_stem.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель тыквы",
+    "en": "Pumpkin Stem",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_bed",
+    "minecraftId": "purple_bed",
+    "file": "purple_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовая кровать",
+    "en": "Purple Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_candle",
+    "minecraftId": "purple_candle",
+    "file": "purple_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовая свеча",
+    "en": "Purple Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_candle_cake",
+    "minecraftId": "purple_candle_cake",
+    "file": "purple_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с фиолетовой свечой",
+    "en": "Cake with Purple Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_stained_glass_pane",
+    "minecraftId": "purple_stained_glass_pane",
+    "file": "purple_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовая стеклянная панель",
+    "en": "Purple Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:rail",
+    "minecraftId": "rail",
+    "file": "rail.png",
+    "folder": "blocks_minecraft",
+    "name": "Рельсы",
+    "en": "Rail",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_bed",
+    "minecraftId": "red_bed",
+    "file": "red_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Красная кровать",
+    "en": "Red Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_candle",
+    "minecraftId": "red_candle",
+    "file": "red_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Красная свеча",
+    "en": "Red Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_candle_cake",
+    "minecraftId": "red_candle_cake",
+    "file": "red_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с красной свечой",
+    "en": "Cake with Red Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_mushroom",
+    "minecraftId": "red_mushroom",
+    "file": "red_mushroom.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный гриб",
+    "en": "Red Mushroom",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_shrub",
+    "minecraftId": "red_shrub",
+    "file": "red_shrub.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный куст",
+    "en": "Red Shrub",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_stained_glass_pane",
+    "minecraftId": "red_stained_glass_pane",
+    "file": "red_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Красная стеклянная панель",
+    "en": "Red Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_tulip",
+    "minecraftId": "red_tulip",
+    "file": "red_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный тюльпан",
+    "en": "Red Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:redstone_torch",
+    "minecraftId": "redstone_torch",
+    "file": "redstone_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Редстоуновый факел",
+    "en": "Redstone Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:redstone_wall_torch",
+    "minecraftId": "redstone_wall_torch",
+    "file": "redstone_wall_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный редстоуновый факел",
+    "en": "Redstone Wall Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:redstone_wire",
+    "minecraftId": "redstone_wire",
+    "file": "redstone_wire.png",
+    "folder": "blocks_minecraft",
+    "name": "Редстоуновый провод",
+    "en": "Redstone Wire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:repeater",
+    "minecraftId": "repeater",
+    "file": "repeater.png",
+    "folder": "blocks_minecraft",
+    "name": "Редстоуновый повторитель",
+    "en": "Redstone Repeater",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:resin_clump",
+    "minecraftId": "resin_clump",
+    "file": "resin_clump.png",
+    "folder": "blocks_minecraft",
+    "name": "Сгусток смолы",
+    "en": "Resin Clump",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:rose_bush",
+    "minecraftId": "rose_bush",
+    "file": "rose_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый куст",
+    "en": "Rose Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sculk_vein",
+    "minecraftId": "sculk_vein",
+    "file": "sculk_vein.png",
+    "folder": "blocks_minecraft",
+    "name": "Скалковая жила",
+    "en": "Sculk Vein",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sea_pickle",
+    "minecraftId": "sea_pickle",
+    "file": "sea_pickle.png",
+    "folder": "blocks_minecraft",
+    "name": "Морской огурец",
+    "en": "Sea Pickle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:seagrass",
+    "minecraftId": "seagrass",
+    "file": "seagrass.png",
+    "folder": "blocks_minecraft",
+    "name": "Морская трава",
+    "en": "Seagrass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:short_dry_grass",
+    "minecraftId": "short_dry_grass",
+    "file": "short_dry_grass.png",
+    "folder": "blocks_minecraft",
+    "name": "Низкая сухая трава",
+    "en": "Short Dry Grass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:short_grass",
+    "minecraftId": "short_grass",
+    "file": "short_grass.png",
+    "folder": "blocks_minecraft",
+    "name": "Низкая трава",
+    "en": "Short Grass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:small_amethyst_bud",
+    "minecraftId": "small_amethyst_bud",
+    "file": "small_amethyst_bud.png",
+    "folder": "blocks_minecraft",
+    "name": "Малый аметистовый бутон",
+    "en": "Small Amethyst Bud",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sniffer_egg",
+    "minecraftId": "sniffer_egg",
+    "file": "sniffer_egg.png",
+    "folder": "blocks_minecraft",
+    "name": "Яйцо нюхача",
+    "en": "Sniffer Egg",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:soul_campfire",
+    "minecraftId": "soul_campfire",
+    "file": "soul_campfire.png",
+    "folder": "blocks_minecraft",
+    "name": "Костёр душ",
+    "en": "Soul Campfire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:soul_fire",
+    "minecraftId": "soul_fire",
+    "file": "soul_fire.png",
+    "folder": "blocks_minecraft",
+    "name": "Огонь душ",
+    "en": "Soul Fire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:soul_lantern",
+    "minecraftId": "soul_lantern",
+    "file": "soul_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Фонарь душ",
+    "en": "Soul Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:soul_torch",
+    "minecraftId": "soul_torch",
+    "file": "soul_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Факел душ",
+    "en": "Soul Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:soul_wall_torch",
+    "minecraftId": "soul_wall_torch",
+    "file": "soul_wall_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный факел душ",
+    "en": "Soul Wall Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_door",
+    "minecraftId": "spruce_door",
+    "file": "spruce_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Еловая дверь",
+    "en": "Spruce Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_hanging_sign",
+    "minecraftId": "spruce_hanging_sign",
+    "file": "spruce_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Еловая подвесная табличка",
+    "en": "Spruce Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_sapling",
+    "minecraftId": "spruce_sapling",
+    "file": "spruce_sapling.png",
+    "folder": "blocks_minecraft",
+    "name": "Саженец ели",
+    "en": "Spruce Sapling",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_sign",
+    "minecraftId": "spruce_sign",
+    "file": "spruce_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Еловая табличка",
+    "en": "Spruce Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_wall_hanging_sign",
+    "minecraftId": "spruce_wall_hanging_sign",
+    "file": "spruce_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Еловая настенная подвесная табличка",
+    "en": "Spruce Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:spruce_wall_sign",
+    "minecraftId": "spruce_wall_sign",
+    "file": "spruce_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Еловая настенная табличка",
+    "en": "Spruce Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:straw_bed",
+    "minecraftId": "straw_bed",
+    "file": "straw_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Соломенная кровать",
+    "en": "Straw Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sugar_cane",
+    "minecraftId": "sugar_cane",
+    "file": "sugar_cane.png",
+    "folder": "blocks_minecraft",
+    "name": "Сахарный тростник",
+    "en": "Sugar Cane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sulfur_spike",
+    "minecraftId": "sulfur_spike",
+    "file": "sulfur_spike.png",
+    "folder": "blocks_minecraft",
+    "name": "Серный шип",
+    "en": "Sulfur Spike",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sunflower",
+    "minecraftId": "sunflower",
+    "file": "sunflower.png",
+    "folder": "blocks_minecraft",
+    "name": "Подсолнух",
+    "en": "Sunflower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:sweet_berry_bush",
+    "minecraftId": "sweet_berry_bush",
+    "file": "sweet_berry_bush.png",
+    "folder": "blocks_minecraft",
+    "name": "Куст сладких ягод",
+    "en": "Sweet Berry Bush",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tall_dry_grass",
+    "minecraftId": "tall_dry_grass",
+    "file": "tall_dry_grass.png",
+    "folder": "blocks_minecraft",
+    "name": "Высокая сухая трава",
+    "en": "Tall Dry Grass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tall_grass",
+    "minecraftId": "tall_grass",
+    "file": "tall_grass.png",
+    "folder": "blocks_minecraft",
+    "name": "Высокая трава",
+    "en": "Tall Grass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tall_seagrass",
+    "minecraftId": "tall_seagrass",
+    "file": "tall_seagrass.png",
+    "folder": "blocks_minecraft",
+    "name": "Высокая морская трава",
+    "en": "Tall Seagrass",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:torch",
+    "minecraftId": "torch",
+    "file": "torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Факел",
+    "en": "Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:torchflower",
+    "minecraftId": "torchflower",
+    "file": "torchflower.png",
+    "folder": "blocks_minecraft",
+    "name": "Факельник",
+    "en": "Torchflower",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:torchflower_crop",
+    "minecraftId": "torchflower_crop",
+    "file": "torchflower_crop.png",
+    "folder": "blocks_minecraft",
+    "name": "Росток факельника",
+    "en": "Torchflower Crop",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tripwire",
+    "minecraftId": "tripwire",
+    "file": "tripwire.png",
+    "folder": "blocks_minecraft",
+    "name": "Растяжка",
+    "en": "Tripwire",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tripwire_hook",
+    "minecraftId": "tripwire_hook",
+    "file": "tripwire_hook.png",
+    "folder": "blocks_minecraft",
+    "name": "Крюк",
+    "en": "Tripwire Hook",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tube_coral",
+    "minecraftId": "tube_coral",
+    "file": "tube_coral.png",
+    "folder": "blocks_minecraft",
+    "name": "Трубчатый коралл",
+    "en": "Tube Coral",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tube_coral_fan",
+    "minecraftId": "tube_coral_fan",
+    "file": "tube_coral_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Веерный трубчатый коралл",
+    "en": "Tube Coral Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:tube_coral_wall_fan",
+    "minecraftId": "tube_coral_wall_fan",
+    "file": "tube_coral_wall_fan.png",
+    "folder": "blocks_minecraft",
+    "name": "Горизонтальный веерный трубчатый коралл",
+    "en": "Tube Coral Wall Fan",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:turtle_egg",
+    "minecraftId": "turtle_egg",
+    "file": "turtle_egg.png",
+    "folder": "blocks_minecraft",
+    "name": "Черепашье яйцо",
+    "en": "Turtle Egg",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:twisting_vines",
+    "minecraftId": "twisting_vines",
+    "file": "twisting_vines.png",
+    "folder": "blocks_minecraft",
+    "name": "Вьющаяся лоза",
+    "en": "Twisting Vines",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:twisting_vines_plant",
+    "minecraftId": "twisting_vines_plant",
+    "file": "twisting_vines_plant.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель вьющейся лозы",
+    "en": "Twisting Vines Plant",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:vine",
+    "minecraftId": "vine",
+    "file": "vine.png",
+    "folder": "blocks_minecraft",
+    "name": "Лианы",
+    "en": "Vines",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wall_torch",
+    "minecraftId": "wall_torch",
+    "file": "wall_torch.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный факел",
+    "en": "Wall Torch",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_door",
+    "minecraftId": "warped_door",
+    "file": "warped_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённая дверь",
+    "en": "Warped Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_fungus",
+    "minecraftId": "warped_fungus",
+    "file": "warped_fungus.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённый гриб",
+    "en": "Warped Fungus",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_hanging_sign",
+    "minecraftId": "warped_hanging_sign",
+    "file": "warped_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённая подвесная табличка",
+    "en": "Warped Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_roots",
+    "minecraftId": "warped_roots",
+    "file": "warped_roots.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённые корни",
+    "en": "Warped Roots",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_sign",
+    "minecraftId": "warped_sign",
+    "file": "warped_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённая табличка",
+    "en": "Warped Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_wall_hanging_sign",
+    "minecraftId": "warped_wall_hanging_sign",
+    "file": "warped_wall_hanging_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённая настенная подвесная табличка",
+    "en": "Warped Wall Hanging Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:warped_wall_sign",
+    "minecraftId": "warped_wall_sign",
+    "file": "warped_wall_sign.png",
+    "folder": "blocks_minecraft",
+    "name": "Искажённая настенная табличка",
+    "en": "Warped Wall Sign",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:water_cauldron",
+    "minecraftId": "water_cauldron",
+    "file": "water_cauldron.png",
+    "folder": "blocks_minecraft",
+    "name": "Котёл с водой",
+    "en": "Water Cauldron",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_bars",
+    "minecraftId": "waxed_copper_bars",
+    "file": "waxed_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёные медные прутья",
+    "en": "Waxed Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_chain",
+    "minecraftId": "waxed_copper_chain",
+    "file": "waxed_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная медная цепь",
+    "en": "Waxed Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_door",
+    "minecraftId": "waxed_copper_door",
+    "file": "waxed_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная медная дверь",
+    "en": "Waxed Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_lantern",
+    "minecraftId": "waxed_copper_lantern",
+    "file": "waxed_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный медный фонарь",
+    "en": "Waxed Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_bars",
+    "minecraftId": "waxed_exposed_copper_bars",
+    "file": "waxed_exposed_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёные потемневшие медные прутья",
+    "en": "Waxed Exposed Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_chain",
+    "minecraftId": "waxed_exposed_copper_chain",
+    "file": "waxed_exposed_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная потемневшая медная цепь",
+    "en": "Waxed Exposed Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_door",
+    "minecraftId": "waxed_exposed_copper_door",
+    "file": "waxed_exposed_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная потемневшая медная дверь",
+    "en": "Waxed Exposed Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_lantern",
+    "minecraftId": "waxed_exposed_copper_lantern",
+    "file": "waxed_exposed_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный потемневший медный фонарь",
+    "en": "Waxed Exposed Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_bars",
+    "minecraftId": "waxed_oxidized_copper_bars",
+    "file": "waxed_oxidized_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёные окисленные медные прутья",
+    "en": "Waxed Oxidized Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_chain",
+    "minecraftId": "waxed_oxidized_copper_chain",
+    "file": "waxed_oxidized_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная окисленная медная цепь",
+    "en": "Waxed Oxidized Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_door",
+    "minecraftId": "waxed_oxidized_copper_door",
+    "file": "waxed_oxidized_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная окисленная медная дверь",
+    "en": "Waxed Oxidized Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_lantern",
+    "minecraftId": "waxed_oxidized_copper_lantern",
+    "file": "waxed_oxidized_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный окисленный медный фонарь",
+    "en": "Waxed Oxidized Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_bars",
+    "minecraftId": "waxed_weathered_copper_bars",
+    "file": "waxed_weathered_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёные состаренные медные прутья",
+    "en": "Waxed Weathered Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_chain",
+    "minecraftId": "waxed_weathered_copper_chain",
+    "file": "waxed_weathered_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная состаренная медная цепь",
+    "en": "Waxed Weathered Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_door",
+    "minecraftId": "waxed_weathered_copper_door",
+    "file": "waxed_weathered_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная состаренная медная дверь",
+    "en": "Waxed Weathered Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_lantern",
+    "minecraftId": "waxed_weathered_copper_lantern",
+    "file": "waxed_weathered_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный состаренный медный фонарь",
+    "en": "Waxed Weathered Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_bars",
+    "minecraftId": "weathered_copper_bars",
+    "file": "weathered_copper_bars.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренные медные прутья",
+    "en": "Weathered Copper Bars",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_chain",
+    "minecraftId": "weathered_copper_chain",
+    "file": "weathered_copper_chain.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренная медная цепь",
+    "en": "Weathered Copper Chain",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_door",
+    "minecraftId": "weathered_copper_door",
+    "file": "weathered_copper_door.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренная медная дверь",
+    "en": "Weathered Copper Door",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_lantern",
+    "minecraftId": "weathered_copper_lantern",
+    "file": "weathered_copper_lantern.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренный медный фонарь",
+    "en": "Weathered Copper Lantern",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weeping_vines",
+    "minecraftId": "weeping_vines",
+    "file": "weeping_vines.png",
+    "folder": "blocks_minecraft",
+    "name": "Плакучая лоза",
+    "en": "Weeping Vines",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weeping_vines_plant",
+    "minecraftId": "weeping_vines_plant",
+    "file": "weeping_vines_plant.png",
+    "folder": "blocks_minecraft",
+    "name": "Стебель плакучей лозы",
+    "en": "Weeping Vines Plant",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wheat",
+    "minecraftId": "wheat",
+    "file": "wheat.png",
+    "folder": "blocks_minecraft",
+    "name": "Ростки пшеницы",
+    "en": "Wheat Crops",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_bed",
+    "minecraftId": "white_bed",
+    "file": "white_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Белая кровать",
+    "en": "White Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_candle",
+    "minecraftId": "white_candle",
+    "file": "white_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Белая свеча",
+    "en": "White Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_candle_cake",
+    "minecraftId": "white_candle_cake",
+    "file": "white_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с белой свечой",
+    "en": "Cake with White Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_stained_glass_pane",
+    "minecraftId": "white_stained_glass_pane",
+    "file": "white_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Белая стеклянная панель",
+    "en": "White Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_tulip",
+    "minecraftId": "white_tulip",
+    "file": "white_tulip.png",
+    "folder": "blocks_minecraft",
+    "name": "Белый тюльпан",
+    "en": "White Tulip",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wildflowers",
+    "minecraftId": "wildflowers",
+    "file": "wildflowers.png",
+    "folder": "blocks_minecraft",
+    "name": "Полевые цветы",
+    "en": "Wildflowers",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wither_rose",
+    "minecraftId": "wither_rose",
+    "file": "wither_rose.png",
+    "folder": "blocks_minecraft",
+    "name": "Визерская роза",
+    "en": "Wither Rose",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_bed",
+    "minecraftId": "yellow_bed",
+    "file": "yellow_bed.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтая кровать",
+    "en": "Yellow Bed",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_candle",
+    "minecraftId": "yellow_candle",
+    "file": "yellow_candle.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтая свеча",
+    "en": "Yellow Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_candle_cake",
+    "minecraftId": "yellow_candle_cake",
+    "file": "yellow_candle_cake.png",
+    "folder": "blocks_minecraft",
+    "name": "Торт с жёлтой свечой",
+    "en": "Cake with Yellow Candle",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_stained_glass_pane",
+    "minecraftId": "yellow_stained_glass_pane",
+    "file": "yellow_stained_glass_pane.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтая стеклянная панель",
+    "en": "Yellow Stained Glass Pane",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:air",
+    "minecraftId": "air",
+    "file": "air.png",
+    "folder": "blocks_minecraft",
+    "name": "Воздух",
+    "en": "Air",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:barrier",
+    "minecraftId": "barrier",
+    "file": "barrier.png",
+    "folder": "blocks_minecraft",
+    "name": "Барьер",
+    "en": "Barrier",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_banner",
+    "minecraftId": "black_banner",
+    "file": "black_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрный флаг",
+    "en": "Black Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_shulker_box",
+    "minecraftId": "black_shulker_box",
+    "file": "black_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрный шалкеровый ящик",
+    "en": "Black Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:black_wall_banner",
+    "minecraftId": "black_wall_banner",
+    "file": "black_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Чёрный флаг (настенный)",
+    "en": "Black Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_banner",
+    "minecraftId": "blue_banner",
+    "file": "blue_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Синий флаг",
+    "en": "Blue Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_shulker_box",
+    "minecraftId": "blue_shulker_box",
+    "file": "blue_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Синий шалкеровый ящик",
+    "en": "Blue Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:blue_wall_banner",
+    "minecraftId": "blue_wall_banner",
+    "file": "blue_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Синий флаг (настенный)",
+    "en": "Blue Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_banner",
+    "minecraftId": "brown_banner",
+    "file": "brown_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневый флаг",
+    "en": "Brown Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_shulker_box",
+    "minecraftId": "brown_shulker_box",
+    "file": "brown_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневый шалкеровый ящик",
+    "en": "Brown Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:brown_wall_banner",
+    "minecraftId": "brown_wall_banner",
+    "file": "brown_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Коричневый флаг (настенный)",
+    "en": "Brown Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:bubble_column",
+    "minecraftId": "bubble_column",
+    "file": "bubble_column.png",
+    "folder": "blocks_minecraft",
+    "name": "Колонна пузырей",
+    "en": "Bubble Column",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cave_air",
+    "minecraftId": "cave_air",
+    "file": "cave_air.png",
+    "folder": "blocks_minecraft",
+    "name": "Пещерный воздух",
+    "en": "Cave Air",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:chest",
+    "minecraftId": "chest",
+    "file": "chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Сундук",
+    "en": "Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:conduit",
+    "minecraftId": "conduit",
+    "file": "conduit.png",
+    "folder": "blocks_minecraft",
+    "name": "Морской источник",
+    "en": "Conduit",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_chest",
+    "minecraftId": "copper_chest",
+    "file": "copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Медный сундук",
+    "en": "Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:copper_golem_statue",
+    "minecraftId": "copper_golem_statue",
+    "file": "copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Статуя медного голема",
+    "en": "Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:creeper_head",
+    "minecraftId": "creeper_head",
+    "file": "creeper_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Голова крипера",
+    "en": "Creeper Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:creeper_wall_head",
+    "minecraftId": "creeper_wall_head",
+    "file": "creeper_wall_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная голова крипера",
+    "en": "Creeper Wall Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_banner",
+    "minecraftId": "cyan_banner",
+    "file": "cyan_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовый флаг",
+    "en": "Cyan Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_shulker_box",
+    "minecraftId": "cyan_shulker_box",
+    "file": "cyan_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовый шалкеровый ящик",
+    "en": "Cyan Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:cyan_wall_banner",
+    "minecraftId": "cyan_wall_banner",
+    "file": "cyan_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Бирюзовый флаг (настенный)",
+    "en": "Cyan Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:decorated_pot",
+    "minecraftId": "decorated_pot",
+    "file": "decorated_pot.png",
+    "folder": "blocks_minecraft",
+    "name": "Узорчатая ваза",
+    "en": "Decorated Pot",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dragon_head",
+    "minecraftId": "dragon_head",
+    "file": "dragon_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Голова дракона",
+    "en": "Dragon Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:dragon_wall_head",
+    "minecraftId": "dragon_wall_head",
+    "file": "dragon_wall_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная голова дракона",
+    "en": "Dragon Wall Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:end_gateway",
+    "minecraftId": "end_gateway",
+    "file": "end_gateway.png",
+    "folder": "blocks_minecraft",
+    "name": "Врата Энда",
+    "en": "End Gateway",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:end_portal",
+    "minecraftId": "end_portal",
+    "file": "end_portal.png",
+    "folder": "blocks_minecraft",
+    "name": "Портал Энда",
+    "en": "End Portal",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:ender_chest",
+    "minecraftId": "ender_chest",
+    "file": "ender_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Эндер-сундук",
+    "en": "Ender Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_chest",
+    "minecraftId": "exposed_copper_chest",
+    "file": "exposed_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневший медный сундук",
+    "en": "Exposed Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:exposed_copper_golem_statue",
+    "minecraftId": "exposed_copper_golem_statue",
+    "file": "exposed_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Потемневшая статуя медного голема",
+    "en": "Exposed Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_banner",
+    "minecraftId": "gray_banner",
+    "file": "gray_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Серый флаг",
+    "en": "Gray Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_shulker_box",
+    "minecraftId": "gray_shulker_box",
+    "file": "gray_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Серый шалкеровый ящик",
+    "en": "Gray Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:gray_wall_banner",
+    "minecraftId": "gray_wall_banner",
+    "file": "gray_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Серый флаг (настенный)",
+    "en": "Gray Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_banner",
+    "minecraftId": "green_banner",
+    "file": "green_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёный флаг",
+    "en": "Green Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_shulker_box",
+    "minecraftId": "green_shulker_box",
+    "file": "green_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёный шалкеровый ящик",
+    "en": "Green Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:green_wall_banner",
+    "minecraftId": "green_wall_banner",
+    "file": "green_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Зелёный флаг (настенный)",
+    "en": "Green Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:heavy_core",
+    "minecraftId": "heavy_core",
+    "file": "heavy_core.png",
+    "folder": "blocks_minecraft",
+    "name": "Навершие булавы",
+    "en": "Heavy Core",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lava",
+    "minecraftId": "lava",
+    "file": "lava.png",
+    "folder": "blocks_minecraft",
+    "name": "Лава",
+    "en": "Lava",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light",
+    "minecraftId": "light",
+    "file": "light.png",
+    "folder": "blocks_minecraft",
+    "name": "Свет",
+    "en": "Light",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_banner",
+    "minecraftId": "light_blue_banner",
+    "file": "light_blue_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубой флаг",
+    "en": "Light Blue Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_shulker_box",
+    "minecraftId": "light_blue_shulker_box",
+    "file": "light_blue_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубой шалкеровый ящик",
+    "en": "Light Blue Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_blue_wall_banner",
+    "minecraftId": "light_blue_wall_banner",
+    "file": "light_blue_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Голубой флаг (настенный)",
+    "en": "Light Blue Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_banner",
+    "minecraftId": "light_gray_banner",
+    "file": "light_gray_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серый флаг",
+    "en": "Light Gray Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_shulker_box",
+    "minecraftId": "light_gray_shulker_box",
+    "file": "light_gray_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серый шалкеровый ящик",
+    "en": "Light Gray Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:light_gray_wall_banner",
+    "minecraftId": "light_gray_wall_banner",
+    "file": "light_gray_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Светло-серый флаг (настенный)",
+    "en": "Light Gray Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_banner",
+    "minecraftId": "lime_banner",
+    "file": "lime_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовый флаг",
+    "en": "Lime Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_shulker_box",
+    "minecraftId": "lime_shulker_box",
+    "file": "lime_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовый шалкеровый ящик",
+    "en": "Lime Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:lime_wall_banner",
+    "minecraftId": "lime_wall_banner",
+    "file": "lime_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Лаймовый флаг (настенный)",
+    "en": "Lime Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_banner",
+    "minecraftId": "magenta_banner",
+    "file": "magenta_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурный флаг",
+    "en": "Magenta Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_shulker_box",
+    "minecraftId": "magenta_shulker_box",
+    "file": "magenta_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурный шалкеровый ящик",
+    "en": "Magenta Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:magenta_wall_banner",
+    "minecraftId": "magenta_wall_banner",
+    "file": "magenta_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Пурпурный флаг (настенный)",
+    "en": "Magenta Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:moving_piston",
+    "minecraftId": "moving_piston",
+    "file": "moving_piston.png",
+    "folder": "blocks_minecraft",
+    "name": "Движущийся поршень",
+    "en": "Moving Piston",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_banner",
+    "minecraftId": "orange_banner",
+    "file": "orange_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевый флаг",
+    "en": "Orange Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_shulker_box",
+    "minecraftId": "orange_shulker_box",
+    "file": "orange_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевый шалкеровый ящик",
+    "en": "Orange Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:orange_wall_banner",
+    "minecraftId": "orange_wall_banner",
+    "file": "orange_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Оранжевый флаг (настенный)",
+    "en": "Orange Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_chest",
+    "minecraftId": "oxidized_copper_chest",
+    "file": "oxidized_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленный медный сундук",
+    "en": "Oxidized Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:oxidized_copper_golem_statue",
+    "minecraftId": "oxidized_copper_golem_statue",
+    "file": "oxidized_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Окисленная статуя медного голема",
+    "en": "Oxidized Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:piglin_head",
+    "minecraftId": "piglin_head",
+    "file": "piglin_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Голова пиглина",
+    "en": "Piglin Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:piglin_wall_head",
+    "minecraftId": "piglin_wall_head",
+    "file": "piglin_wall_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная голова пиглина",
+    "en": "Piglin Wall Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_banner",
+    "minecraftId": "pink_banner",
+    "file": "pink_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый флаг",
+    "en": "Pink Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_shulker_box",
+    "minecraftId": "pink_shulker_box",
+    "file": "pink_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый шалкеровый ящик",
+    "en": "Pink Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:pink_wall_banner",
+    "minecraftId": "pink_wall_banner",
+    "file": "pink_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Розовый флаг (настенный)",
+    "en": "Pink Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:player_head",
+    "minecraftId": "player_head",
+    "file": "player_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Голова игрока",
+    "en": "Player Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:player_wall_head",
+    "minecraftId": "player_wall_head",
+    "file": "player_wall_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная голова игрока",
+    "en": "Player Wall Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_banner",
+    "minecraftId": "purple_banner",
+    "file": "purple_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовый флаг",
+    "en": "Purple Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_shulker_box",
+    "minecraftId": "purple_shulker_box",
+    "file": "purple_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовый шалкеровый ящик",
+    "en": "Purple Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:purple_wall_banner",
+    "minecraftId": "purple_wall_banner",
+    "file": "purple_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Фиолетовый флаг (настенный)",
+    "en": "Purple Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_banner",
+    "minecraftId": "red_banner",
+    "file": "red_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный флаг",
+    "en": "Red Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_shulker_box",
+    "minecraftId": "red_shulker_box",
+    "file": "red_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный шалкеровый ящик",
+    "en": "Red Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:red_wall_banner",
+    "minecraftId": "red_wall_banner",
+    "file": "red_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Красный флаг (настенный)",
+    "en": "Red Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:shulker_box",
+    "minecraftId": "shulker_box",
+    "file": "shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Шалкеровый ящик",
+    "en": "Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:skeleton_skull",
+    "minecraftId": "skeleton_skull",
+    "file": "skeleton_skull.png",
+    "folder": "blocks_minecraft",
+    "name": "Череп",
+    "en": "Skeleton Skull",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:skeleton_wall_skull",
+    "minecraftId": "skeleton_wall_skull",
+    "file": "skeleton_wall_skull.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный череп",
+    "en": "Skeleton Wall Skull",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:structure_void",
+    "minecraftId": "structure_void",
+    "file": "structure_void.png",
+    "folder": "blocks_minecraft",
+    "name": "Пустой блок",
+    "en": "Structure Void",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:trapped_chest",
+    "minecraftId": "trapped_chest",
+    "file": "trapped_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Сундук-ловушка",
+    "en": "Trapped Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:void_air",
+    "minecraftId": "void_air",
+    "file": "void_air.png",
+    "folder": "blocks_minecraft",
+    "name": "Вакуум",
+    "en": "Void Air",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:water",
+    "minecraftId": "water",
+    "file": "water.png",
+    "folder": "blocks_minecraft",
+    "name": "Вода",
+    "en": "Water",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_chest",
+    "minecraftId": "waxed_copper_chest",
+    "file": "waxed_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный медный сундук",
+    "en": "Waxed Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_copper_golem_statue",
+    "minecraftId": "waxed_copper_golem_statue",
+    "file": "waxed_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная статуя медного голема",
+    "en": "Waxed Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_chest",
+    "minecraftId": "waxed_exposed_copper_chest",
+    "file": "waxed_exposed_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный потемневший медный сундук",
+    "en": "Waxed Exposed Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_exposed_copper_golem_statue",
+    "minecraftId": "waxed_exposed_copper_golem_statue",
+    "file": "waxed_exposed_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная потемневшая статуя медного голема",
+    "en": "Waxed Exposed Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_chest",
+    "minecraftId": "waxed_oxidized_copper_chest",
+    "file": "waxed_oxidized_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный окисленный медный сундук",
+    "en": "Waxed Oxidized Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_oxidized_copper_golem_statue",
+    "minecraftId": "waxed_oxidized_copper_golem_statue",
+    "file": "waxed_oxidized_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная окисленная статуя медного голема",
+    "en": "Waxed Oxidized Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_chest",
+    "minecraftId": "waxed_weathered_copper_chest",
+    "file": "waxed_weathered_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёный состаренный медный сундук",
+    "en": "Waxed Weathered Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:waxed_weathered_copper_golem_statue",
+    "minecraftId": "waxed_weathered_copper_golem_statue",
+    "file": "waxed_weathered_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Вощёная состаренная статуя медного голема",
+    "en": "Waxed Weathered Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_chest",
+    "minecraftId": "weathered_copper_chest",
+    "file": "weathered_copper_chest.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренный медный сундук",
+    "en": "Weathered Copper Chest",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:weathered_copper_golem_statue",
+    "minecraftId": "weathered_copper_golem_statue",
+    "file": "weathered_copper_golem_statue.png",
+    "folder": "blocks_minecraft",
+    "name": "Состаренная статуя медного голема",
+    "en": "Weathered Copper Golem Statue",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_banner",
+    "minecraftId": "white_banner",
+    "file": "white_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Белый флаг",
+    "en": "White Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_shulker_box",
+    "minecraftId": "white_shulker_box",
+    "file": "white_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Белый шалкеровый ящик",
+    "en": "White Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:white_wall_banner",
+    "minecraftId": "white_wall_banner",
+    "file": "white_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Белый флаг (настенный)",
+    "en": "White Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wither_skeleton_skull",
+    "minecraftId": "wither_skeleton_skull",
+    "file": "wither_skeleton_skull.png",
+    "folder": "blocks_minecraft",
+    "name": "Череп визер-скелета",
+    "en": "Wither Skeleton Skull",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:wither_skeleton_wall_skull",
+    "minecraftId": "wither_skeleton_wall_skull",
+    "file": "wither_skeleton_wall_skull.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенный череп визер-скелета",
+    "en": "Wither Skeleton Wall Skull",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_banner",
+    "minecraftId": "yellow_banner",
+    "file": "yellow_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтый флаг",
+    "en": "Yellow Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_shulker_box",
+    "minecraftId": "yellow_shulker_box",
+    "file": "yellow_shulker_box.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтый шалкеровый ящик",
+    "en": "Yellow Shulker Box",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:yellow_wall_banner",
+    "minecraftId": "yellow_wall_banner",
+    "file": "yellow_wall_banner.png",
+    "folder": "blocks_minecraft",
+    "name": "Жёлтый флаг (настенный)",
+    "en": "Yellow Wall Banner",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:zombie_head",
+    "minecraftId": "zombie_head",
+    "file": "zombie_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Голова зомби",
+    "en": "Zombie Head",
+    "category": "block_renders"
+  },
+  {
+    "id": "block_render:zombie_wall_head",
+    "minecraftId": "zombie_wall_head",
+    "file": "zombie_wall_head.png",
+    "folder": "blocks_minecraft",
+    "name": "Настенная голова зомби",
+    "en": "Zombie Wall Head",
     "category": "block_renders"
   }
 ];

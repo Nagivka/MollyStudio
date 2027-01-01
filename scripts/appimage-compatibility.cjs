@@ -24,7 +24,7 @@ async function main() {
         // Distinct bytes let us detect replacement without a published release.
         await fs.appendFile(current, '\nMollyStudio CI previous artifact\n');
         const originalHash = hash('sha256', await fs.readFile(current));
-        const smoke = () => execFileSync(process.execPath, [path.join(__dirname, 'packaged-platform-smoke.cjs'), current, 'appimage'], {cwd: root, stdio: 'inherit', timeout: 120000});
+        const smoke = (...mode) => execFileSync(process.execPath, [path.join(__dirname, 'packaged-platform-smoke.cjs'), current, 'appimage', ...mode], {cwd: root, stdio: 'inherit', timeout: 120000});
         smoke();
 
         const replace = options => installAppImage({current, download: source, expected, relaunch() {}, ...options});
@@ -40,7 +40,8 @@ async function main() {
         assert.equal(hash('sha256', await fs.readFile(current)), expected.sha256);
         assert.equal(hash('sha256', await fs.readFile(previous)), originalHash);
         smoke();
-        const result = {arch: process.arch, originalLaunched: true, rejectedUpdatePreservedOriginal: true, rollbackLaunched: true, replacementLaunched: true, backupPreserved: true};
+        smoke('fuse');
+        const result = {arch: process.arch, fuseLaunched: true, originalLaunched: true, rejectedUpdatePreservedOriginal: true, rollbackLaunched: true, replacementLaunched: true, backupPreserved: true};
         await fs.writeFile(path.join(root, '.test-output', 'appimage-compatibility.json'), JSON.stringify(result, null, 2));
         console.log(JSON.stringify(result));
     } finally { await fs.rm(directory, {recursive: true, force: true}); }

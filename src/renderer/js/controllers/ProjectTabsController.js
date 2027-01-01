@@ -69,6 +69,7 @@ export default class ProjectTabsController {
                         layer.visible = lData.visible !== false;
                         layer.locked = !!lData.locked;
                         layer.alphaLocked = !!lData.alphaLocked;
+                        Object.assign(layer,{clipped:!!lData.clipped,link:lData.link,adjustment:lData.adjustment,smart:lData.smart});
                         layer.opacity = lData.opacity ?? 1.0;
                         layer.blendMode = lData.blendMode || 'source-over';
                         if (lData.textData) {
@@ -105,8 +106,7 @@ export default class ProjectTabsController {
             this.workspace.guidesVisible = proj.guidesVisible !== false;
             this.workspace.tilingMode = proj.tilingMode === true;
             this.workspace.referenceOpacity = proj.referenceOpacity ?? .4;
-            document.getElementById('btn-toggle-guides')?.classList.toggle('active', this.workspace.guidesVisible);
-            document.getElementById('btn-toggle-tiling')?.classList.toggle('active', this.workspace.tilingMode);
+            this.syncWorkspaceControls(Boolean(proj.referenceSrc));
             if (this.workspace.referenceImg) {
                 if (proj.referenceSrc) this.workspace.referenceImg.setAttribute('src', proj.referenceSrc);
                 else this.workspace.referenceImg.removeAttribute('src');
@@ -115,8 +115,6 @@ export default class ProjectTabsController {
                 this.workspace.referenceImg.style.width = `${this.config.width}px`;
                 this.workspace.referenceImg.style.height = `${this.config.height}px`;
             }
-            const referenceBadge = document.getElementById('status-ref-badge');
-            if (referenceBadge) referenceBadge.style.display = proj.referenceSrc ? 'inline-flex' : 'none';
             this.workspace.zoom = proj.zoom || 2;
             this.workspace.panX = proj.panX || 0;
             this.workspace.panY = proj.panY || 0;
@@ -141,6 +139,16 @@ export default class ProjectTabsController {
         } finally {
             if (this.projectManager) this.projectManager.autosaveSuppressed = autosaveWasSuppressed;
         }
+    }
+
+    /** Toolbar buttons and the badge describe the current document only. */
+    syncWorkspaceControls(hasReference) {
+        document.getElementById('btn-toggle-guides')?.classList.toggle('active', this.workspace.guidesVisible);
+        document.getElementById('btn-toggle-tiling')?.classList.toggle('active', this.workspace.tilingMode);
+        const badge = document.getElementById('status-ref-badge');
+        if (!badge) return;
+        badge.style.display = hasReference ? 'inline-flex' : 'none';
+        badge.classList.toggle('active', hasReference);
     }
 
     updateProjectTypeUI(proj) {
@@ -238,11 +246,14 @@ export default class ProjectTabsController {
             autoFitOnResize: true
         };
         this.workspace.guides = { horizontal: [], vertical: [] };
+        this.workspace.guidesVisible = true;
         this.workspace.tilingMode = false;
+        this.workspace.referenceOpacity = .4;
         if (this.workspace.referenceImg) {
             this.workspace.referenceImg.removeAttribute('src');
             this.workspace.referenceImg.style.display = 'none';
         }
+        this.syncWorkspaceControls(false);
         const state = attachProjectState(newProj);
         this.projects.push(newProj);
         
@@ -296,8 +307,8 @@ export default class ProjectTabsController {
         this.updateProjectTypeUI(newProj);
         const titleEl = document.getElementById('titlebar-doc-title');
         if (titleEl) titleEl.innerText = `${newProj.name} — MollyStudio`;
+        document.title = `${newProj.name} — MollyStudio`;
         this.renderTabs();
-        this.updateDiscordPresence();
     }
 
     getActiveProject() {
@@ -311,7 +322,6 @@ export default class ProjectTabsController {
         this.saveProjectState();
         this.projectManager?.performAutosave(this.activeProjectId);
         this.loadProjectState(id);
-        this.updateDiscordPresence();
     }
 
 async closeProject(id, event) {
@@ -359,7 +369,6 @@ async closeProject(id, event) {
                 this.renderTabs();
             }
             requestAnimationFrame(() => document.getElementById(`doc-tab-${focusProjectId}`)?.focus());
-            this.updateDiscordPresence();
             return true;
         } catch(error) {
             console.error('Не удалось закрыть проект:',error);
@@ -390,13 +399,14 @@ async closeProject(id, event) {
             const isPrefix = p.type === 'prefix';
             const tab = document.createElement('div');
             tab.className = `doc-tab ${isCanvas || isPrefix ? 'tab-canvas' : 'tab-gui'} ${isActive ? 'active' : ''}`;
+            tab.draggable=true;tab.dataset.studioDrag='';
             tab.title = `${p.name} (${p.type==='title'?'Генератор надписей':isPrefix ? 'Префиксы' : isCanvas ? 'Обычный холст' : 'Minecraft GUI'})`;
             tab.id = `doc-tab-${p.id}`;
             tab.setAttribute('role', 'tab');
             tab.setAttribute('aria-selected', String(isActive));
             tab.setAttribute('aria-controls',p.type==='title'?'title-viewport':'canvas-wrapper');
-            bindAttribute(tab, "aria-label", "{0}{1}. Нажмите Delete, чтобы закрыть", {0: p.name, 1: isActive ? ', активный проект' : ''});
-            tab.setAttribute('aria-keyshortcuts', 'Delete Backspace');
+            bindAttribute(tab, "aria-label", "{0}{1}. Нажмите Delete, чтобы закрыть", {0: p.name, 1: isActive ? uiLabel(', активный проект') : ''});
+            tab.setAttribute('aria-keyshortcuts', 'Delete Backspace Alt+Shift+ArrowLeft Alt+Shift+ArrowRight');
             tab.tabIndex = isActive ? 0 : -1;
             const zoomText = p.type==='title'?'3D':`@ ${Math.round((isActive ? this.workspace.zoom : p.zoom) * 100)}%`;
             const iconName = p.type==='title'?'deployed_code':isPrefix ? 'badge' : isCanvas ? 'palette' : 'grid_view';
@@ -427,6 +437,5 @@ async closeProject(id, event) {
         if (activeTab) requestAnimationFrame(() => activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
         const workspace = document.getElementById(this.getActiveProject()?.type==='title'?'title-viewport':'canvas-wrapper');
         if (workspace && activeTab) workspace.setAttribute('aria-labelledby', activeTab.id);
-        this.updateDiscordPresence();
     }
 }

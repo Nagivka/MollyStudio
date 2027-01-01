@@ -55,7 +55,7 @@ class SettingsWindowApp {
     }
 
     switchTab(tabId) {
-        if (!['appearance', 'effects', 'canvas', 'tools', 'export', 'discord', 'backup', 'hotkeys', 'about','developer'].includes(tabId)) tabId = 'appearance';
+        if (!['appearance', 'effects', 'canvas', 'tools', 'export', 'backup', 'hotkeys', 'about','developer'].includes(tabId)) tabId = 'appearance';
         if(tabId==='developer'&&!this.settings.get('developerUnlocked'))tabId='about';
         this.activeTab = tabId;
         this.modalHelper.disposeTab();
@@ -90,9 +90,6 @@ class SettingsWindowApp {
                 break;
             case 'export':
                 this.modalHelper.renderExportTab(contentArea);
-                break;
-            case 'discord':
-                this.modalHelper.renderDiscordTab(contentArea);
                 break;
             case 'backup':
                 this.modalHelper.renderBackupTab(contentArea);

@@ -209,7 +209,7 @@
             var secondarySaturation = hsl.s === 0 ? 0 : clamp(Math.round(hsl.s * 0.35), 10, 28);
             var tertiarySaturation = hsl.s === 0 ? 0 : clamp(Math.round(hsl.s * 0.65), 24, 52);
             var secondaryRgb = readableAccentTone(hsl.h, secondarySaturation, isLight ? 40 : 80, isLight);
-            var secondaryContainerRgb = hslToRgb(hsl.h, secondarySaturation, isLight ? 92 : 28);
+            var secondaryContainerRgb = hslToRgb(hsl.h, secondarySaturation, isLight ? 78 : 28);
             var tertiaryHue = (hsl.h + 40) % 360;
             var tertiaryRgb = readableAccentTone(tertiaryHue, tertiarySaturation, isLight ? 40 : 80, isLight);
             var tertiaryContainerRgb = hslToRgb(tertiaryHue, tertiarySaturation, isLight ? 92 : 32);

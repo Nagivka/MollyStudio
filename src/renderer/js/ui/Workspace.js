@@ -212,7 +212,7 @@ export default class Workspace {
             ctx.font = `${11 / zoom}px "Google Sans", sans-serif`;
             ctx.lineWidth = 3 / zoom; ctx.lineJoin = 'round'; ctx.textBaseline = 'bottom';
             const selection=this.tools.tools.marquee?.selection;
-            const label = `${size} px${selection?' · в выделении':''}`, tx = x + size + 5 / zoom, ty = y - 3 / zoom;
+            const label = `${size} px${selection?' · '+translate('в выделении'):''}`, tx = x + size + 5 / zoom, ty = y - 3 / zoom;
             ctx.strokeStyle = '#000'; ctx.strokeText(label, tx, ty); ctx.fillStyle = '#fff'; ctx.fillText(label, tx, ty);
         } : null;
         this.brushOverlay.render();
@@ -600,7 +600,7 @@ export default class Workspace {
         this.brushHUD.style.left = `${cx}px`;
         this.brushHUD.style.top = `${cy}px`;
         if (this.brushHUDText) {
-            this.brushHUDText.innerText = `Размер: ${size} px`;
+            this.brushHUDText.innerText = translate('Размер: {0} px', {0: size});
         }
         if (this.brushHUDRing) {
             const pxSize = Math.max(8, Math.round(size * (this.zoom || 1)));
@@ -899,7 +899,7 @@ export default class Workspace {
                     this.gridCtx.fillRect(midX - 24, Math.max(22, originY - 18), 48, 14);
                     this.gridCtx.fillStyle = '#030712';
                     this.gridCtx.font = 'bold 9px Google Sans, sans-serif';
-                    this.gridCtx.fillText('Зеркало X', midX - 21, Math.max(32, originY - 8));
+                    this.gridCtx.fillText(translate('Зеркало X'), midX - 21, Math.max(32, originY - 8));
                 }
             }
 
@@ -917,7 +917,7 @@ export default class Workspace {
                     this.gridCtx.fillRect(Math.max(22, originX - 52), midY - 7, 48, 14);
                     this.gridCtx.fillStyle = '#030712';
                     this.gridCtx.font = 'bold 9px Google Sans, sans-serif';
-                    this.gridCtx.fillText('Зеркало Y', Math.max(24, originX - 50), midY + 4);
+                    this.gridCtx.fillText(translate('Зеркало Y'), Math.max(24, originX - 50), midY + 4);
                 }
             }
 
@@ -988,7 +988,7 @@ export default class Workspace {
         if (!this.workspace) return;
         this.autoFitOnResize = false;
         const rect = this.workspace.getBoundingClientRect();
-        this.zoom = 2;
+        this.zoom = 1;
         const w = rect.width > 0 ? rect.width : 800;
         const h = rect.height > 0 ? rect.height : 600;
 
@@ -1062,7 +1062,10 @@ export default class Workspace {
         });
 
         this.workspace.addEventListener('drop', async (e) => {
-            if (['prefix','title'].includes(window.mollyEditor?.getActiveProject?.()?.type)) {
+            const files = e.dataTransfer?.files;
+            // Projects open in their own tab, whatever the current one is.
+            const opensProject = [...(files || [])].some(file => /\.mlst$/i.test(file.name || ''));
+            if (!opensProject && ['prefix','title'].includes(window.mollyEditor?.getActiveProject?.()?.type)) {
                 e.preventDefault();
                 window.mollyEditor.showToast('Изображения можно добавлять в проекты GUI и холста.', 'info');
                 return;
@@ -1081,7 +1084,6 @@ export default class Workspace {
                 }
             }
 
-            const files = e.dataTransfer?.files;
             if (!files || files.length === 0) return;
 
             for (const file of files) {
@@ -1109,6 +1111,7 @@ export default class Workspace {
                             await window.mollyEditor.projectManager.deserializeProject(parsed);
                         } catch (err) {
                             console.error('Ошибка загрузки проекта:', err);
+                            window.mollyEditor.showToast('Не удалось прочитать файл проекта.', 'error');
                         }
                         continue;
                     }
@@ -1129,7 +1132,7 @@ export default class Workspace {
         try {
             const ctx = this.canvas.getContext('2d', { willReadFrequently: true });
             const pixel = ctx.getImageData(px, py, 1, 1).data;
-            if (pixel[3] === 0) return 'Прозрачный';
+            if (pixel[3] === 0) return translate('Прозрачный');
             return '#' + [pixel[0], pixel[1], pixel[2]].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
         } catch (_) {
             return null;
@@ -1344,6 +1347,14 @@ export default class Workspace {
                 this.finishGuideDrag(e);
             }
         });
+
+        const cancelGuideDrag = () => {
+            if (!this.activeGuideDrag) return;
+            this.activeGuideDrag = null;
+            this.renderGrid();
+        };
+        window.addEventListener('pointercancel', cancelGuideDrag);
+        window.addEventListener('blur', cancelGuideDrag);
 
         document.addEventListener('keydown', (e) => {
             if (e.defaultPrevented || isShortcutTarget(e.target, e)) return;

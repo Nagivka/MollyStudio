@@ -29,24 +29,29 @@ def main():
         'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split(),
         ['Белая', 'Оранжевая', 'Пурпурная', 'Голубая', 'Жёлтая', 'Лаймовая', 'Розовая', 'Серая', 'Светло-серая', 'Бирюзовая', 'Фиолетовая', 'Синяя', 'Коричневая', 'Зелёная', 'Красная', 'Чёрная']))
 
-    def copy_sprite(file, folder):
-        destination = ROOT / 'src/renderer/assets' / folder / file.name
+    def copy_sprite(file, folder, alias=None):
+        destination = ROOT / 'src/renderer/assets' / folder / (alias or file.name)
         image = Image.open(file).convert('RGBA')
         if destination.exists():
             with Image.open(destination) as old:
                 if old.size == image.size and old.convert('RGBA').tobytes() == image.tobytes():
                     return
-            report['updated'].append(folder + '/' + file.name)
+            report['updated'].append(folder + '/' + destination.name)
         else:
-            report['added'].append(folder + '/' + file.name)
+            report['added'].append(folder + '/' + destination.name)
         image.save(destination, optimize=True)
 
-    # Refresh existing sprites without replacing derived clock/compass aliases.
+    # Static library entries keep their published names across model variants.
+    aliases = {'clock.png':'clock_00.png', 'compass.png':'compass_00.png',
+               'recovery_compass.png':'recovery_compass_00.png', 'crossbow.png':'crossbow_standby.png',
+               'light.png':'light_15.png'}
     for folder, texture_folder in [('items_minecraft', 'item'), ('mob_effect', 'mob_effect'), ('painting', 'painting')]:
         for item in (item for item in items if item['folder'] == folder):
             file = base / 'textures' / texture_folder / item['file']
+            if folder == 'items_minecraft' and not file.exists() and file.name in aliases:
+                file = file.with_name(aliases[file.name])
             if file.exists():
-                copy_sprite(file, folder)
+                copy_sprite(file, folder, item['file'])
 
     # Only complete single-layer flat item models belong in the item library.
     # Animation frames, overlays and in-hand textures are not separate items.
@@ -62,7 +67,7 @@ def main():
         if not model_file.exists():
             continue
         model = json.loads(model_file.read_text(encoding='utf-8'))
-        if model.get('parent') not in ('item/generated', 'minecraft:item/generated') or model.get('textures') != {'layer0': 'minecraft:item/' + name}:
+        if model.get('parent') not in ('item/generated', 'minecraft:item/generated', 'minecraft:item/template_music_disc') or model.get('textures') != {'layer0': 'minecraft:item/' + name}:
             continue
         file = base / 'textures/item' / (name + '.png')
         if not file.exists():
@@ -70,6 +75,9 @@ def main():
         copy_sprite(file, 'items_minecraft')
         label = english.get('item.minecraft.' + name, english.get('block.minecraft.' + name, name.replace('_', ' ').title()))
         russian = color_names.get(name.removesuffix('_cushion'), '') + ' подушка' if name.endswith('_cushion') else label
+        if name.startswith('music_disc_'):
+            title = name.removeprefix('music_disc_').replace('_', ' ').title()
+            label, russian = 'Music Disc ' + title, 'Пластинка «' + title + '»'
         items.append(dict(id=name, file=file.name, folder='items_minecraft', name=russian, en=label, category='blocks' if (base / 'blockstates' / definition.name).exists() else 'materials'))
         identities.add(name)
 

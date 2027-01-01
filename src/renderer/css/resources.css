@@ -1,0 +1,27 @@
+#items-panel-section .md-items-grid-container { min-height: 100px; overflow-anchor: none; }
+#items-grid { gap: 6px; box-sizing: content-box; }
+#items-grid .md-item-card { width: var(--resource-size); height: var(--resource-size); padding: 3px; }
+#items-grid .md-item-icon { width: 100%; height: 100%; }
+.resource-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+.resource-row h2 { font-size:18px; margin:0; flex:1; overflow-wrap:anywhere; }
+.resource-hover,.resource-editor {
+    box-sizing:border-box; padding:18px; background:var(--md-surface-container-high);
+    color:var(--md-on-surface); border:1px solid var(--md-outline-variant); border-radius:var(--md-shape-corner-card,20px);
+    box-shadow:0 10px 36px #0004; font-size:13px; overflow-wrap:anywhere;
+}
+.resource-hover { position:fixed; z-index:99999; pointer-events:none; width:172px; padding:12px; text-align:center; }
+.resource-hover img { width:146px; height:146px; object-fit:contain; display:block; margin-bottom:6px; image-rendering:pixelated; }
+.resource-editor { margin:auto; width:min(620px,95vw); max-height:90vh; overflow:auto; }
+.resource-editor::backdrop { background:rgb(0 0 0 / 44%); }
+.resource-editor p { margin:4px 0; font-size:13px; }
+.resource-editor [role=status] { color:var(--md-primary); }
+.resource-body { display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin-top:16px; }
+.resource-editor label { display:flex; align-items:center; gap:8px; min-width:0; }
+.resource-editor :is(.md-input,.md-select) { min-width:0; max-width:100%; flex:1; }
+.resource-stage { display:grid; place-items:center; min-height:170px; border-radius:12px; background:repeating-conic-gradient(#80808020 0 25%,transparent 0 50%) 0/20px 20px,var(--md-surface-container-low); }
+.resource-stage canvas { max-width:100%; width:100%; max-height:320px; object-fit:contain; image-rendering:pixelated; }
+:root[data-liquid-glass] .resource-editor { background:color-mix(in srgb,var(--md-surface-container-high) 90%,transparent); backdrop-filter:blur(22px); }
+@media(max-width:560px){.resource-editor{padding:12px} }
+@media(prefers-reduced-transparency:reduce){:root[data-liquid-glass] .resource-editor{background:var(--md-surface-container-high);backdrop-filter:none}}
+.resource-hover span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.resource-editor .resource-row > label { flex: 1 1 85px; }

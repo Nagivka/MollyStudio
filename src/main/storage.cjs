@@ -60,7 +60,13 @@ function atomicWrite(file, bytes, expected = null) {
         try {
             handle = await fs.open(temporary, 'wx');
             await handle.writeFile(bytes);
-            await handle.sync();
+            if (process.platform !== 'win32') {
+                // The rename replaces the file, so carry its permissions over.
+                const original = await fs.stat(file).catch(() => null);
+                if (original) await handle.chmod(original.mode & 0o777).catch(() => {});
+            }
+            // Network and FUSE mounts may not implement fsync. The write itself succeeded.
+            await handle.sync().catch(error => { if (!['EINVAL', 'ENOTSUP', 'EOPNOTSUPP', 'ENOSYS'].includes(error.code)) throw error; });
             await handle.close();
             handle = null;
             for (const wait of [0, 20, 40, 80, 160, 240, 320]) {

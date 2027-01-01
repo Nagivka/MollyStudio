@@ -45,7 +45,6 @@ const {app, root, ready, makeWindow, settle} = require('./lib/electron-harness.c
             editor.settingsManager.set('confirmClose', false);
             editor.addProject('Canvas after title export', 'none', 32, 32, false, 'canvas');
             if (!await panel.open() || !panel.get('title-fields').hidden) throw Error('Title controls leaked into the canvas exporter');
-            panel.get('format').value = 'sheet';await panel.preview();
             if (panel.get('save').disabled) throw Error('Hidden title fields blocked canvas export');
             panel.close();
             editor.switchProject(project.id);await project.prefixLoadPromise;

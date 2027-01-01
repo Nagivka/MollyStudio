@@ -32,4 +32,4 @@ const child = spawn(session.exe, [root, ...(resume ? [] : [session.files[0]])], 
 child.once('error', error => {console.error(error);process.exitCode = 1;});
 child.unref();fs.closeSync(log);session.pid = child.pid;
 fs.writeFileSync(sessionPath, JSON.stringify(session, null, 2));
-console.log(`Тестовое окно запускается. Профиль: ${profile}\nСистемные диалоги настоящие; ассоциации .mlst и Discord отключены.\nДля проверки восстановления закройте окно и выполните npm run test:manual -- --resume.`);
+console.log(`Тестовое окно запускается. Профиль: ${profile}\nСистемные диалоги настоящие; ассоциации .mlst отключены.\nДля проверки восстановления закройте окно и выполните npm run test:manual -- --resume.`);

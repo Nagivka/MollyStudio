@@ -16,8 +16,11 @@
     <link rel="stylesheet" href="css/prefixes.css">
     <link rel="stylesheet" href="css/feature-panels.css">
     <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/studio.css">
+    <link rel="stylesheet" href="css/liquid-glass.css">
     <link rel="stylesheet" href="css/minecraft.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/resources.css">
     <script type="module" src="js/ui/ApplicationUI.js"></script>
 </head>
 <body>
@@ -61,9 +64,6 @@
                     <div class="dropdown-item m3-bubble-action" data-action="file-texture"><span><!--i18n-->Фактура слоя...</span></div>
                     <div class="dropdown-divider"></div>
                     <div class="dropdown-item m3-bubble-action" data-action="file-export-png"><span><!--i18n-->Экспорт в PNG</span><span class="shortcut">Ctrl+Shift+E</span></div>
-                    <div class="dropdown-item m3-bubble-action" data-action="file-export-layer"><span><!--i18n-->Экспорт активного слоя</span></div>
-                    <div class="dropdown-item m3-bubble-action" data-action="file-export-selected"><span><!--i18n-->Экспорт выбранных слоёв</span></div>
-                    <div class="dropdown-item m3-bubble-action" data-action="file-export-repeat"><span><!--i18n-->Повторить параметры экспорта</span></div>
                     <div class="dropdown-divider"></div>
                     <div class="dropdown-item m3-bubble-action" data-action="settings-open"><span><!--i18n-->Настройки...</span><span class="shortcut">Ctrl+,</span></div>
                 </div>
@@ -78,7 +78,10 @@
                     <div class="dropdown-item m3-bubble-action" data-action="select-cut"><span><!--i18n-->Вырезать</span><span class="shortcut">Ctrl+X</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="select-copy"><span><!--i18n-->Скопировать</span><span class="shortcut">Ctrl+C</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="select-paste"><span><!--i18n-->Вставить</span><span class="shortcut">Ctrl+V</span></div>
+                    <div class="dropdown-item m3-bubble-action" data-action="edit-copy-objects"><span><!--i18n-->Копировать объекты</span></div>
+                    <div class="dropdown-item m3-bubble-action" data-action="edit-paste-objects"><span><!--i18n-->Вставить объекты</span></div>
                     <div class="dropdown-divider"></div>
+                    <div class="dropdown-item m3-bubble-action" data-action="edit-styles"><span><!--i18n-->Мои оформления</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="edit-clear-layer"><span><!--i18n-->Очистить слой</span><span class="shortcut">Del</span></div>
                 </div>
             </div>
@@ -110,7 +113,6 @@
                     <div class="dropdown-item m3-bubble-action" data-action="layer-mergedown"><span><!--i18n-->Слить с нижним</span><span class="shortcut">Ctrl+E</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="layer-flatten"><span><!--i18n-->Свести изображение</span></div>
                     <div class="dropdown-divider"></div>
-                    <div class="dropdown-item m3-bubble-action" data-action="tools-button-generator"><span><!--i18n-->Сгенерировать кнопку GUI...</span><span class="shortcut">Ctrl+Shift+B</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="layer-outline"><span><!--i18n-->Запечь 1px контур в пиксели...</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="layer-dropshadow"><span><!--i18n-->Запечь пиксельную тень...</span></div>
                     <div class="dropdown-divider"></div>
@@ -142,6 +144,7 @@
             <div class="menu-item">
                 <button class="menu-btn m3-bubble-action" type="button"><!--i18n-->Вид</button>
                 <div class="menu-dropdown">
+                    <div class="dropdown-item m3-bubble-action" data-action="studio-commands"><span><!--i18n-->Палитра команд</span><span class="shortcut">Ctrl+K</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="view-rulers"><span><!--i18n-->Линейки</span><span class="shortcut">Ctrl+R</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="view-guides"><span><!--i18n-->Направляющие</span><span class="shortcut">Ctrl+;</span></div>
                     <div class="dropdown-item m3-bubble-action" data-action="view-clear-guides"><span><!--i18n-->Очистить направляющие</span></div>
@@ -160,8 +163,6 @@
                 <button class="menu-btn m3-bubble-action" type="button"><!--i18n-->Помощь</button>
                 <div class="menu-dropdown">
                     <div class="dropdown-item m3-bubble-action" data-action="help-hotkeys"><span><!--i18n-->Горячие клавиши</span><span class="shortcut">?</span></div>
-                    <div class="dropdown-divider"></div>
-                    <div class="dropdown-item m3-bubble-action" data-action="settings-open"><span><!--i18n-->Параметры программы</span><span class="shortcut">Ctrl+,</span></div>
                 </div>
             </div>
         </nav>
@@ -915,7 +916,7 @@
                 <div class="md-panel-header collapsable">
                     <i class="material-symbols-rounded md-collapse-icon">keyboard_arrow_down</i>
                     <span class="md-panel-title"><!--i18n-->Ресурсы Minecraft</span>
-                    <span id="items-count-badge" class="items-count-badge md-badge">683</span>
+                    <span id="items-count-badge" class="items-count-badge md-badge">…</span>
                 </div>
                 <div class="md-panel-body md-items-panel-body" id="items-panel-body-container">
                     

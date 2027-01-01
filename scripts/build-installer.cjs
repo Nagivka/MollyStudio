@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const {run} = require('./lib/portable-tools.cjs');
+const {run} = require('./lib/run-process.cjs');
 const {releaseNames} = require('../src/main/update-security.cjs');
 const root = path.resolve(__dirname, '..');
 

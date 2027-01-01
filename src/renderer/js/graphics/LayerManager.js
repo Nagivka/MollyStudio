@@ -38,7 +38,7 @@ export default class LayerManager {
     }
 
     canAllocateLayers(count=1, pixels=count*this.config.width*this.config.height) {
-        const used=this.layers.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
+        const used=this.layers.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.smart?layer.smart.w*layer.smart.h:0)+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
         if(this.layers.length+count<=MAX_PROJECT_LAYERS&&used+pixels<=MAX_PROJECT_PIXEL_COUNT)return true;
         globalThis.window?.mollyEditor?.showToast?.('Слишком много слоёв или исходных изображений. Уменьшите холст либо объедините слои.', 'error');
         return false;
@@ -376,18 +376,19 @@ export default class LayerManager {
             }
         }
         const originals = this.layers.filter(layer => included.has(layer.id));
-        const pixels=originals.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
+        const pixels=originals.reduce((sum,layer)=>sum+layer.width*layer.height+(layer.smart?layer.smart.w*layer.smart.h:0)+(layer.sourceCanvas?layer.sourceCanvas.width*layer.sourceCanvas.height:0),0);
         if(!this.canAllocateLayers(originals.length,pixels))return null;
         const copies = new Map();
         try {
             for (const layer of originals) {
                 const copy = new Layer(`layer_${crypto.randomUUID()}`, `${layer.name} копия`, layer.width, layer.height, layer.type);
                 copies.set(layer.id, copy);
-                Object.assign(copy, { visible: layer.visible, locked: layer.locked, alphaLocked: layer.alphaLocked,
+                Object.assign(copy, { frameTicks:layer.frameTicks,frameTrack:layer.frameTrack,frameGap:layer.frameGap,frameOrder:layer.frameOrder,clipped:layer.clipped,smart:layer.smart,adjustment:layer.adjustment,visible: layer.visible, locked: layer.locked, alphaLocked: layer.alphaLocked,
                     opacity: layer.opacity, blendMode: layer.blendMode, isGroup: layer.isGroup, expanded: layer.expanded,
                     colorLabel: layer.colorLabel,
                     shapeData: layer.shapeData ? { ...layer.shapeData } : null, objectType: layer.objectType,
                     textData: layer.textData ? JSON.parse(JSON.stringify(layer.textData)) : null });
+                copy.rasterMask = layer.rasterMask;
                 copy.setFX(layer.fx);
                 copy.ctx.drawImage(layer.canvas, 0, 0);
                 copy.invalidateSource();
@@ -418,7 +419,7 @@ export default class LayerManager {
         const upperLayer = this.layers[index];
         const lowerLayer = this.layers[index - 1];
 
-        if (upperLayer.isBase || lowerLayer.isBase || upperLayer.isGroup || lowerLayer.isGroup
+        if (lowerLayer.clipped || lowerLayer.adjustment || upperLayer.adjustment || lowerLayer.smart || upperLayer.isBase || lowerLayer.isBase || upperLayer.isGroup || lowerLayer.isGroup
             || upperLayer.groupId !== lowerLayer.groupId || !this.isEditable(upperLayer) || !this.isEditable(lowerLayer)) return null; // Don't merge into locked base or groups
 
         const composite = document.createElement('canvas');
@@ -431,6 +432,7 @@ export default class LayerManager {
                 lowerLayer.ctx.drawImage(composite, 0, 0);
                 lowerLayer.opacity = 1;
                 lowerLayer.blendMode = 'source-over';
+                lowerLayer.rasterMask = null;
                 lowerLayer.setFX(null);
                 lowerLayer.invalidateSource();
                 lowerLayer.type = 'bitmap';
@@ -465,7 +467,8 @@ export default class LayerManager {
         if (!children.length) return null;
         const mergedLayer = new Layer(`layer_${crypto.randomUUID()}`, group.name, this.config.width, this.config.height, 'bitmap');
         Object.assign(mergedLayer, { opacity: group.opacity ?? 1, blendMode: group.blendMode || 'source-over',
-            visible: group.visible, locked: group.locked, groupId: group.groupId || null, colorLabel: group.colorLabel });
+            visible: group.visible, locked: group.locked, groupId: group.groupId || null, colorLabel: group.colorLabel,
+            clipped: group.clipped === true, rasterMask: group.rasterMask || null });
         // Omit the root group here: its opacity/blend remain editable on the result.
         try{drawLayers(mergedLayer.ctx,children);}
         catch(error){mergedLayer.releaseRenderCache();mergedLayer.canvas.width=mergedLayer.canvas.height=mergedLayer.thumbCanvas.width=mergedLayer.thumbCanvas.height=1;throw error;}
@@ -494,7 +497,10 @@ export default class LayerManager {
         );
 
         // Keep the template editable separately without drawing it a second time.
-        const retainedBase = this.layers.find(layer => layer.isBase) || null;
+        // Layers that clip to it, blend with it or correct it need its pixels, so
+        // then the template is flattened too instead of changing the picture.
+        const base = this.layers.find(layer => layer.isBase) || null;
+        const retainedBase = base && !this.dependsOnBase(base) ? base : null;
         try{drawLayers(newLayer.ctx,this.layers,{exclude:new Set(retainedBase?[retainedBase.id]:[])});}
         catch(error){newLayer.releaseRenderCache();newLayer.canvas.width=newLayer.canvas.height=newLayer.thumbCanvas.width=newLayer.thumbCanvas.height=1;throw error;}
         newLayer.ctx.globalAlpha = 1.0;
@@ -515,6 +521,18 @@ export default class LayerManager {
         this.bus.emit('CANVAS_UPDATED');
 
         return { oldLayers, newLayers: [...this.layers] };
+    }
+
+    dependsOnBase(base) {
+        if (base.visible === false || Number(base.opacity ?? 1) <= 0) return false;
+        const siblings = this.layers.filter(layer => (layer.groupId ?? null) === (base.groupId ?? null));
+        let clipBase = null;
+        for (const layer of siblings) {
+            if (!layer.clipped) clipBase = layer;
+            if (layer === base || layer.visible === false || Number(layer.opacity ?? 1) <= 0) continue;
+            if (layer.clipped ? clipBase === base : layer.adjustment || (layer.blendMode || 'source-over') !== 'source-over') return true;
+        }
+        return false;
     }
 
     findLayerAt(px, py) {

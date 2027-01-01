@@ -1,6 +1,8 @@
 name: Linux distribution compatibility
 on:
   workflow_dispatch:
+  push:
+    branches: ['codex/linux-mac-stability']
 permissions:
   contents: read
 jobs:
@@ -23,7 +25,9 @@ jobs:
         with:
           name: linux-distro-input
           path: |
-            dist/*linux.tar.gz
+            dist/*linux.deb
+            dist/*linux.rpm
+            dist/*linux.AppImage
             dist/build-linux-x64.json
           retention-days: 3
   desktop:
@@ -33,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['ubuntu:22.04', 'debian:12', 'debian:13', 'fedora:43', 'archlinux:base', 'opensuse/tumbleweed:latest']
+        image: ['ubuntu:22.04', 'ubuntu:24.04', 'debian:12', 'debian:13', 'fedora:43', 'fedora:latest', 'almalinux:9', 'archlinux:base', 'opensuse/tumbleweed:latest']
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -56,36 +60,10 @@ jobs:
             -e CI=true -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
             -v "$PWD:/work" -v "$node_root:/opt/node:ro" -w /work "$DISTRO_IMAGE" \
             bash scripts/linux-distro-check.sh
-  flatpak:
-    if: github.repository == 'Nagivka/MollyStudio'
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '24'
-          cache: npm
-      - run: sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
-      - run: |
-          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.electronjs.Electron2.BaseApp//25.08
-      - run: npm ci && node node_modules/electron/install.js && npm run dist:flatpak
-      - name: Verify bundle installation and permissions
-        run: |
-          flatpak install --user -y --noninteractive dist/*.flatpak
-          flatpak info --user --show-permissions ua.nagivka.mollystudio
-          flatpak run --user --command=sh ua.nagivka.mollystudio -c 'test -x /app/bin/electron-wrapper && command -v zypak-wrapper'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: failure()
         with:
-          name: MollyStudio-flatpak-${{ runner.arch }}-${{ github.sha }}
-          path: |
-            dist/*.flatpak
-            dist/*.sha256
+          name: linux-distro-log-${{ strategy.job-index }}
+          path: .test-output/
+          include-hidden-files: true
           retention-days: 7

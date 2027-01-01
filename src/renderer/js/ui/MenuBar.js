@@ -224,6 +224,10 @@ export default class MenuBar {
     }
 
     performAction(action) {
+        if(action==='studio-commands')return this.app.workbench.open();
+        if(action==='edit-copy-objects')return this.app.editingLibrary.copy();
+        if(action==='edit-paste-objects')return this.app.editingLibrary.paste();
+        if(action==='edit-styles')return this.app.editingLibrary.open();
         if(this.app.getActiveProject?.()?.type==='title'){
             const inspector=this.app.titleEditor?.panel;
             if(action==='file-designs'||action==='file-texture'){
@@ -232,14 +236,14 @@ export default class MenuBar {
                 editor.setTab('material');inspector?.querySelector('.title-presets')?.scrollIntoView({block:'center'});
                 return;
             }
-            if(/^(?:layer-|transform-|select-|image-|tools-|edit-clear-layer|file-template|file-export-layer)/.test(action)){
+            if(/^(?:layer-|transform-|select-|image-|tools-|edit-clear-layer|file-template)/.test(action)){
                 this.app.showToast('Используйте параметры 3D-генератора надписей.','info');return;
             }
         }
         if(action==='file-texture'){this.app.texturePanel.open();return;}
         if(action==='file-designs'){this.app.designGallery.open();return;}
         if (action.startsWith('utility-')) { this.utilities.open(action.slice(8)); return; }
-        if (this.app.getActiveProject?.()?.type === 'prefix' && /^(?:layer-|transform-|select-|image-|tools-|edit-clear-layer|file-template|file-export-layer)/.test(action)) {
+        if (this.app.getActiveProject?.()?.type === 'prefix' && /^(?:layer-|transform-|select-|image-|tools-|edit-clear-layer|file-template)/.test(action)) {
             this.app.showToast('Используйте настройки префикса или создайте его копию на холсте.', 'info');
             return;
         }
@@ -290,11 +294,6 @@ export default class MenuBar {
             case 'file-export-png':
                 this.app.exportPanel.open();
                 break;
-            case 'file-export-layer':
-                this.app.exportPanel.open('active');
-                break;
-            case 'file-export-selected':this.app.exportPanel.open('selected');break;
-            case 'file-export-repeat':this.app.exportPanel.open('project',true);break;
             case 'edit-undo':
                 this.app.history.undo();
                 break;
@@ -512,16 +511,20 @@ export default class MenuBar {
         const allLayers = document.getElementById('recolor-all-layers');
         const btnApply = document.getElementById('btn-apply-recolor');
 
+        const normalizeHex = value => {
+            const digits = String(value || '').trim().replace(/^#/, '');
+            const full = /^[\da-f]{3}$/i.test(digits) ? [...digits].map(digit => digit + digit).join('') : digits;
+            return /^[\da-f]{6}$/i.test(full) ? '#' + full.toUpperCase() : null;
+        };
         const syncColor = (colorInput, hexInput) => {
             colorInput?.addEventListener('input', () => {
                 if (hexInput) hexInput.value = colorInput.value.toUpperCase();
             });
             hexInput?.addEventListener('change', () => {
-                let v = hexInput.value.trim();
-                if (!v.startsWith('#')) v = '#' + v;
-                if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
-                    if (colorInput) colorInput.value = v;
-                }
+                const color = normalizeHex(hexInput.value);
+                if (color && colorInput) colorInput.value = color;
+                hexInput.value = color || colorInput?.value.toUpperCase() || '';
+                if (!color) this.app.showToast?.('Цвет должен содержать 6 символов HEX.', 'warning');
             });
         };
 
@@ -533,8 +536,8 @@ export default class MenuBar {
         });
 
         btnApply?.addEventListener('click', () => {
-            const fHex = fromHex?.value || fromColor?.value || '#000000';
-            const tHex = toHex?.value || toColor?.value || '#3B82F6';
+            const fHex = normalizeHex(fromHex?.value) || normalizeHex(fromColor?.value) || '#000000';
+            const tHex = normalizeHex(toHex?.value) || normalizeHex(toColor?.value) || '#3B82F6';
             const tolerance = parseInt(tol?.value || '0', 10);
             const isAll = Boolean(allLayers?.checked);
 

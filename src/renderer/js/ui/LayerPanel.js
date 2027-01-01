@@ -521,6 +521,7 @@ export default class LayerPanel {
                 nameSpan.className = 'layer-name';
                 if (layer.isBase) nameSpan.classList.add('layer-base');
                 nameSpan.innerText = layer.name;
+                nameSpan.dataset.features=featureMarks(layer);
 
                 if (!layer.isBase) {
                     bindAttribute(nameSpan, "title", 'Двойной клик для переименования');
@@ -702,6 +703,9 @@ export default class LayerPanel {
         layers.forEach(layer => {
             const li = this.layerElements?.get(layer.id);
             if (li) {
+                const name=li.querySelector('.layer-name');
+                const marks=featureMarks(layer);
+                if(name&&name.dataset.features!==marks)name.dataset.features=marks;
                 const img = li.querySelector('.layer-thumb-img');
                 if (img && layer.thumbNeedsUpdate) img.src = layer.getThumbnailDataUrl();
             }
@@ -1002,4 +1006,8 @@ export default class LayerPanel {
         const menu = document.getElementById('layer-context-menu');
         if (menu) { menu.classList.remove('show'); menu.style.display = 'none';menu.onkeydown=null;menu.replaceChildren(); }
     }
+}
+
+function featureMarks(layer){
+    return [layer.clipped?'↳':'',layer.link?'↔':'',layer.smart?'◇':'',layer.adjustment?'◐':''].filter(Boolean).join(' ');
 }

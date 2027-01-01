@@ -1,3 +1,5 @@
+import {installWorkbench} from '../ui/Workbench.js';
+import {createEditingLibrary} from '../ui/EditingLibrary.js';
 import TitleEditor from '../ui/TitleEditor.js';
 import ProjectTabsController from '../controllers/ProjectTabsController.js';
 import WindowLayoutController from '../controllers/WindowLayoutController.js';
@@ -49,7 +51,6 @@ export default class App {
         this.projects = [];
         this.documentTasks = new DocumentTasks();
         this.activeProjectId = null;
-        this.projectStartTimestamp = Date.now();
 
         this.bus = new EventBus();
         this.settingsManager = new SettingsManager(this.bus);
@@ -103,8 +104,9 @@ export default class App {
         this.setupCanvasSizeModal();
         this.setupM3Sliders();
         this.setupResizablePanels();
+        this.workbench=installWorkbench(this);
         this.setupPropertiesPanel();
-        this.setupDiscordPresence();
+        this.editingLibrary = createEditingLibrary(this);
         this.projectManager.initAutosave();
         this.setupAutosave();
 
@@ -133,7 +135,17 @@ export default class App {
         const isNew = urlParams.get('new') === 'true';
         const restoreDraft = urlParams.get('restoreDraft');
 
-        if (restoreDraft) {
+        if(urlParams.has('studioTemplate')){
+            const id=urlParams.get('studioTemplate');
+            import('./StudioStore.mjs').then(async({access})=>{
+                const item=await access('readonly',store=>store.get(id));
+                if(item?.kind!=='template')throw Error('Шаблон не найден');
+                const data=await access('readonly',(_,docs)=>docs.get(id));
+                const copy=await this.projectManager.deserializeProject(data,'');
+                if(!copy)throw Error('Шаблон не найден');
+                copy.versionParent=id;this.projectManager.savedFingerprints.delete(copy.id);this.projectManager.queueAutosave(copy.id);
+            }).catch(error=>{this.showToast(error.message,'error');if(!this.projects.length)this.addProjectData({type:'canvas',width:32,height:32});});
+        }else if (restoreDraft) {
             this.projectManager.restoreCrashDraft(restoreDraft).then(restored => {
                 if (!restored && !this.projects.length) {
                     this.addProject('GUI Меню', 'container/default/container_54.png', 256, 256, false, 'gui');

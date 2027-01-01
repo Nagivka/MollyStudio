@@ -1,4 +1,4 @@
-import {bindText,labelHTML,attributeHTML} from '../core/Locale.mjs';
+import {labelHTML,attributeHTML} from '../core/Locale.mjs';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function actionButtonHTML({action,label,icon='add',attribute='data-action',className='md-btn outlined'}){
     if(!/^data-[a-z-]+$/.test(attribute))throw Error('Invalid action attribute');
@@ -22,7 +22,6 @@ export function numberValue(input){
     // still read them after disabling its form. Enforce bounds and step here too.
     const valid=input.value.trim()!==''&&Number.isFinite(value)&&value>=min&&value<=max&&(!step||Math.abs(steps-Math.round(steps))<1e-7)&&input.checkValidity();input.setAttribute('aria-invalid',String(!valid));return valid?value:null;
 }
-export function setControlLabel(control,label){bindText(control,label);}
 export function createGradientRow(index,selected=false){
     const row=document.createElement('div');row.className='grad-stop-row';row.dataset.gradientIndex=String(index);
     Object.assign(row.style,{display:'flex',alignItems:'center',gap:'8px',padding:'4px 6px',borderRadius:'var(--md-shape-corner-small, 8px)',backgroundColor:'var(--md-surface-container-high)',border:'1px solid '+(selected?'var(--md-primary)':'var(--md-outline-variant)'),transition:'background-color 150ms ease, border-color 150ms ease'});return row;

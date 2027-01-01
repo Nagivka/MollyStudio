@@ -184,6 +184,8 @@ function verifyCapturedCanvas(actual, samples) {
             // Chromium can defer compositor viewport updates for hidden windows after
             // zoom changes. Validate the same visible-window path users actually see.
             window.showInactive();
+            // Holiday decorations depend on the calendar and must not enter baselines.
+            await window.run(() => window.page.clock.setSystemTime(new Date('2026-06-15T12:00:00')));
             await window.loadFile(path.join(root, `src/renderer/${page}.html`), page === 'editor'
                 ? { query: { new: 'true', type: 'canvas', width: '32', height: '32', name: 'Очень длинное название проекта для проверки подписей и вкладок' } } : {});
             await window.webContents.executeJavaScript(`(${prepare.toString()})(${JSON.stringify(page)},${JSON.stringify(language)})`);

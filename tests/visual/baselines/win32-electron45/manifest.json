@@ -1,0 +1,43 @@
+{
+  "runtime": "electron-chromium",
+  "platform": "win32",
+  "language": "ru",
+  "environment": {
+    "runtime": "electron-chromium",
+    "platform": "win32",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) MollyStudio/1.5.0 Chrome/156.0.8078.48 Electron/45.0.0 Safari/537.36",
+    "fonts": {
+      "GoogleSans.woff2": "8f34da86e92a071234bab202e77b1e20561da5368887464ebb4616cf3bacbeca",
+      "MaterialSymbolsRounded.woff2": "5289266f79a6fd0ebbf7289ba942d0f4852e75cf4863641402d64bebb7ed3aa8",
+      "Minecraft1.ttf": "48232222f7546a99131ccbdefda47d5f1cbb918b80bae37f1e2cfd263da65edb",
+      "minecraft-ten1.ttf": "d6295143973235adfbf16a2d2d6e428f318c25a2fca1f10d223a480492c87372"
+    }
+  },
+  "themes": [
+    "dark",
+    "oled",
+    "midnight",
+    "forest",
+    "amethyst",
+    "light",
+    "light-nord",
+    "light-warm",
+    "light-rose",
+    "light-mint",
+    "minecraft",
+    "light-minecraft"
+  ],
+  "pages": [
+    "index",
+    "editor",
+    "settings",
+    "new-project",
+    "buttons"
+  ],
+  "viewport": [
+    1280,
+    800
+  ],
+  "zoom": 1,
+  "offlineFonts": true
+}

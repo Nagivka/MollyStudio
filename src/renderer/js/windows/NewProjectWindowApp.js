@@ -29,7 +29,7 @@ class NewProjectWindowApp {
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 window.desktopAPI?.close();
-            } else if (e.key === 'Enter' && e.target.matches('input[type="text"]')) {
+            } else if (e.key === 'Enter' && e.target.matches('input[type="text"],input[type="number"]')) {
                 this.createProject();
             }
         });

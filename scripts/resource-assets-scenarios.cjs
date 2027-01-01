@@ -1,7 +1,7 @@
 const fs=require('node:fs/promises'),path=require('node:path');
 const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
 (async()=>{
-    let win;const checks=[];const timer=setTimeout(()=>app.exit(1),60000);
+    let win;const checks=[];const timer=setTimeout(()=>app.exit(1),150000);
     try{
         await ready();win=makeWindow();await win.loadFile(path.join(root,'src/renderer/editor.html'),{query:{new:'true',type:'canvas',width:'64',height:'64',name:'Resource QA'}});await settle(win);
         checks.push(...await win.page.evaluate(async()=>{
@@ -19,20 +19,82 @@ const {app,root,ready,makeWindow,settle}=require('./lib/electron-harness.cjs');
             const resource=panel.items.find(item=>!item.pack);await panel.addItemToCanvas(resource,5,6);
             expect(app.layerManager.getActiveLayer().getBounds(),'A regular Minecraft resource can still be inserted');
             expect(!app.tools.tools.text.fontImages.symbols,'Text no longer loads an extra emoji font atlas');
+            document.querySelector('[data-category="block_renders"]').click();
+            expect(panel.getFilteredItems().length===1313,'Every block state ID is available');
+            panel.searchQuery='кальцит';
+            expect(panel.getFilteredItems().some(i=>i.minecraftId==='polished_calcite_brick_stairs'),'New calcite renders are searchable in Russian');
+            panel.searchQuery='';
+            for(const id of ['music_disc_flurry','block_render:chiseled_soulshale','block_render:jukebox','block_render:chest','block_render:water','entity_render:ender_dragon']){
+                const item=panel.items.find(i=>i.id===id);
+                expect(!!item,'26.4 catalog: '+id);
+                await panel.addItemToCanvas(item,0,0);
+                expect(!!app.layerManager.getActiveLayer().getBounds()&&panel.recent[0]===id,'Inserted '+id);
+            }
             document.querySelector('[data-category="entity_renders"]').click();
             const entities=panel.getFilteredItems();
-            expect(entities.length===18&&entities.every(item=>item.category==='entity_renders'),'Entities category filters all 18 models');
+            expect(entities.length===92&&entities.every(item=>item.category==='entity_renders'),'Entities category filters 91 mobs and the extra ghast pose');
             await Promise.all(entities.map(item=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;const alphas=rgba.filter((_,index)=>index%4===3);if(!alphas.some(value=>value>0)||alphas[0]!==0)reject(Error('Invalid transparent entity '+item.id));else resolve();};image.onerror=()=>reject(Error('Missing entity '+item.id));image.src=new URL('assets/'+item.folder+'/'+item.file,location.href).href;})));
             expect(true,'Every entity decodes with visible pixels and a transparent background');
             panel.searchQuery='creeper';expect(panel.getFilteredItems().length===1,'Entities can be found by English name');
-            panel.searchQuery='голем';expect(panel.getFilteredItems().length===1,'Entities can be found by Russian name');
+            panel.searchQuery='голем';expect(['iron_golem','snow_golem','copper_golem'].every(id=>panel.getFilteredItems().some(i=>i.minecraftId===id)),'Entities can be found by Russian name');
             panel.searchQuery='';
             const creeper=entities.find(item=>item.minecraftId==='creeper');
             await panel.addItemToCanvas(creeper,2,3);
             expect(!!app.layerManager.getActiveLayer().getBounds()&&panel.recent[0]===creeper.id,'Entity insertion creates a nonempty layer and updates recents');
             panel.toggleFavorite(creeper.id);panel.activeCategory='favorites';
             expect(panel.getFilteredItems().some(item=>item.id===creeper.id),'Entity favorites use the shared resource library');
+            panel.activeCategory='all';panel.renderItems();
+            expect(panel.gridElement.childElementCount<150,'Virtual grid is bounded');
+            panel.searchQuery='minecraft:stone';expect(panel.getFilteredItems().some(i=>i.id==='block_render:stone'),'Minecraft ID lookup');
+            panel.searchQuery='';panel.activeCategory='entity_renders';panel.renderItems();
+            expect(!panel.items.some(item=>/^(states|particles):/.test(item.id))&&!panel.categories.some(item=>['states','particles'].includes(item.id)),'Block states and particle frames are gone from the catalog');
+            const {inspectResource}=await import(new URL('./js/ui/ResourceStudio.js',location.href).href);
+            await inspectResource(panel,panel.itemsById.get('entity_render:zombie'));
+            const editor=document.querySelector('.resource-editor');
+            expect(editor.querySelectorAll('select').length===1&&!editor.querySelector('input'),'The resource window only offers a size');
             return checks;
+        }));
+        await win.page.waitForSelector('.resource-stage canvas');
+        await win.page.screenshot({path:path.join(root,'.test-output/library-model.png')});
+        checks.push(...await win.page.evaluate(async()=>{
+            const app=window.mollyEditor,panel=app.itemsPanel;
+            const results=[],check=(ok,msg)=>{if(!ok)throw Error(msg);results.push(msg);};
+            const layer=app.layerManager.getActiveLayer(),old=layer.sourceCanvas,box=JSON.stringify(layer.sourceRect);
+            layer.setFX({outline:{enabled:true,size:1,color:'#000000'}});
+            const dialog=document.querySelector('.resource-editor');
+            const size=dialog.querySelector('select');size.value='128';size.dispatchEvent(new Event('change'));
+            dialog.querySelector('.resource-body > .resource-row:last-child button').click();
+            await new Promise(resolve=>setTimeout(resolve,50));
+            check(layer.sourceCanvas!==old&&box===JSON.stringify(layer.sourceRect)&&layer.fx.outline.enabled,'Replace keeps bounds and FX');
+            check(!layer.sourceCanvas.resourceRecipe&&layer.sourceCanvas.width===128,'Replacement uses the chosen size');
+            app.history.undo();check(layer.sourceCanvas===old,'Undo restores source');
+            return results;
+        }));
+        await win.page.evaluate(()=>{
+            const section=document.querySelector('#items-panel-section');
+            if(!section.classList.contains('expanded'))section.querySelector('.md-panel-header').click();
+            section.scrollIntoView({block:'end',behavior:'instant'});
+        });
+        await win.page.waitForTimeout(320);
+        const bounds=await win.page.locator('#items-panel-section').boundingBox();
+        if(!bounds||bounds.height<200)throw Error('Resources did not expand: '+JSON.stringify(bounds));
+        await win.page.screenshot({clip:bounds,path:path.join(root,'.test-output/library-panel.png')});
+        checks.push(...await win.page.evaluate(async()=>{
+            const app=window.mollyEditor,panel=app.itemsPanel,results=[],check=(ok,msg)=>{if(!ok)throw Error(msg);results.push(msg);};
+            panel.activeCategory='all';panel.searchQuery='';panel.renderItems();
+            const names=[...document.querySelectorAll('#items-panel-section button')].map(button=>button.textContent.trim());
+            check(!['Библиотека','Выбрать','Текст'].some(name=>names.includes(name)),'The library, bulk selection and 3D text buttons are gone');
+            const count=app.layerManager.layers.length;
+            panel.gridElement.querySelector('.md-item-card').dispatchEvent(new MouseEvent('click',{bubbles:true,ctrlKey:true}));
+            for(let i=0;i<100&&app.layerManager.layers.length===count;i++)await new Promise(resolve=>setTimeout(resolve,20));
+            check(app.layerManager.layers.length===count+1,'A card click inserts one layer');
+            const pm=app.projectManager,saved=pm.serializeProject();
+            const layer=saved.layers.find(item=>item.resourceRecipe)||saved.layers.find(item=>item.sourceDataUrl);
+            const cells=[{id:'block_render:stone',x:0,y:0,z:0}];
+            layer.resourceRecipe={id:'studio:scene',cells};
+            await pm.deserializeProject(JSON.parse(JSON.stringify(saved)));
+            check(pm.serializeProject().layers.some(item=>JSON.stringify(item.resourceRecipe?.cells)===JSON.stringify(cells)),'Scene layers from earlier versions open and save unchanged');
+            return results;
         }));
         if(win.__testErrors.length)throw Error(win.__testErrors.join('\n'));
         await fs.writeFile(path.join(root,'.test-output/resource-assets-scenarios.json'),JSON.stringify({passed:checks.length,checks},null,2));console.log(JSON.stringify({passed:checks.length,checks},null,2));

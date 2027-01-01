@@ -25,7 +25,16 @@ export default class BrushTool extends Tool {
         return super.getEditableLayer(layer, { name: 'Слой рисования' });
     }
 
-    onPointerDown(x, y, color, size, layer) {
+    strokeSize(size,event){
+        if(this.toolManager?.ink?.pressure&&event?.pointerType==='pen'&&event.pressure>0)
+            this.penScale=Math.min(1,event.pressure);
+        return Math.max(1,Math.round(size*(this.penScale??1)));
+    }
+
+    onPointerDown(x, y, color, size, layer,event) {
+        this.penScale=1;
+        this.filteredX=x;this.filteredY=y;
+        size=this.strokeSize(size,event);
         const target = this.getEditableLayer(layer);
         if (!target) return;
 
@@ -45,11 +54,15 @@ export default class BrushTool extends Tool {
         this.bus.emit('CANVAS_UPDATED');
     }
 
-    onPointerMove(x, y, color, size, layer) {
+    onPointerMove(x, y, color, size, layer,event,finish=false) {
         if (!this.isDrawing || !this.targetLayer || this.targetLayer.locked || !this.targetLayer.visible || this.layerManager.isEditable?.(this.targetLayer) === false) return;
 
-        const currentX = Math.floor(x);
-        const currentY = Math.floor(y);
+        const damping=finish?0:(this.toolManager?.ink?.smooth||0)/100;
+        this.filteredX=x+(this.filteredX-x)*damping;
+        this.filteredY=y+(this.filteredY-y)*damping;
+        size=this.strokeSize(size,event);
+        const currentX = Math.floor(this.filteredX);
+        const currentY = Math.floor(this.filteredY);
 
         if (currentX === this.lastX && currentY === this.lastY) return;
 
@@ -67,7 +80,7 @@ export default class BrushTool extends Tool {
 
     onPointerUp(x, y, color, size, layer) {
         if (!this.isDrawing) return;
-        if (Number.isFinite(x) && Number.isFinite(y)) this.onPointerMove(x, y, color, size, layer);
+        if (Number.isFinite(x) && Number.isFinite(y)) this.onPointerMove(x, y, color, size, layer,null,true);
         this.isDrawing = false;
 
         if (this.targetLayer && this.beforeData) {
@@ -83,7 +96,8 @@ export default class BrushTool extends Tool {
     getSymmetryPoints(px, py, size, w, h) {
         const symmX = !!this.toolManager?.symmetryX;
         const symmY = !!this.toolManager?.symmetryY;
-        if (!symmX && !symmY) return [{ x: px, y: py }];
+        const spokes=this.toolManager?.ink?.spokes||1;
+        if (spokes===1&&!symmX && !symmY) return [{ x: px, y: py }];
 
         const s = Math.max(1, Math.floor(size) || 1);
         const offset = Math.floor(s / 2);
@@ -96,6 +110,13 @@ export default class BrushTool extends Tool {
         if (symmY) points.push({ rx, ry: (h - s) - ry });
         if (symmX && symmY) points.push({ rx: (w - s) - rx, ry: (h - s) - ry });
 
+        if(spokes>1){
+            const cx=(w-s)/2,cy=(h-s)/2;
+            for(const p of [...points])for(let j=1;j<spokes;j++){
+                const angle=2*Math.PI*j/spokes,c=Math.cos(angle),t=Math.sin(angle);
+                points.push({rx:Math.round(cx+c*(p.rx-cx)-t*(p.ry-cy)),ry:Math.round(cy+t*(p.rx-cx)+c*(p.ry-cy))});
+            }
+        }
         const unique = [];
         const seen = new Set();
         for (const p of points) {
@@ -168,7 +189,14 @@ export default class BrushTool extends Tool {
         const startX = px - offset;
         const startY = py - offset;
 
-        if (dither === 'none' && !isTiling) {
+        const tip=this.toolManager?.ink?.tip;
+        if(tip){
+            for(let dy=0;dy<s;dy++)for(let dx=0;dx<s;dx++){
+                const u=(dx+.5)/s,v=(dy+.5)/s;
+                if(tip==='round'?(u-.5)**2+(v-.5)**2<=.25:tip[Math.floor(v*8)*8+Math.floor(u*8)]==='1')
+                    putPixel(startX+dx,startY+dy);
+            }
+        }else if (dither === 'none' && !isTiling) {
             ctx.fillRect(startX, startY, s, s);
         } else {
             for (let dy = 0; dy < s; dy++) {
@@ -197,7 +225,7 @@ export default class BrushTool extends Tool {
         let curX = x0;
         let curY = y0;
 
-        const hasSymmetry = (this.toolManager?.symmetryX || this.toolManager?.symmetryY) && w && h;
+        const hasSymmetry = (this.toolManager?.symmetryX || this.toolManager?.symmetryY || this.toolManager?.ink?.spokes>1) && w && h;
 
         while (true) {
             if (hasSymmetry) {

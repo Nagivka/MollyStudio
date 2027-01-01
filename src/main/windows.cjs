@@ -64,7 +64,16 @@ class Windows {
         for (const event of ['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) window.on(event, state);
         const visibility = () => this.send(label, 'window-visibility-changed', window.isVisible() && !window.isMinimized());
         for (const event of ['show', 'hide', 'minimize', 'restore']) window.on(event, visibility);
-        window.once('ready-to-show', () => { if (this.showOnReady) window.show(); });
+        // Some Linux compositors and graphics drivers never report a first frame
+        // for a hidden window. Show a loaded page anyway instead of running unseen.
+        let revealed = false;
+        const reveal = () => {
+            if (revealed || !this.showOnReady || window.isDestroyed()) return;
+            revealed = true;
+            window.show();
+        };
+        window.once('ready-to-show', reveal);
+        window.webContents.once('did-finish-load', () => { setTimeout(reveal, 2000).unref?.(); });
         window.on('close', event => {
             if (label !== 'main' || window.forceClose) return;
             event.preventDefault();

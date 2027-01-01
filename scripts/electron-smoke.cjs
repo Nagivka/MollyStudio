@@ -8,7 +8,7 @@ const {app,root,profile,ready,makeWindow,settle,command}=require('./lib/electron
         await ready();win=makeWindow();await win.loadFile(path.join(root,'src/renderer/editor.html'),{query:{new:'true',type:'canvas',width:'32',height:'32',name:'Native roundtrip'}});
         const result=await win.webContents.executeJavaScript(`(async()=>{
             const app=window.mollyEditor,api=window.desktopAPI;
-            app.settingsManager.set('discordRPC',false);app.settingsManager.set('confirmClose',false);
+            app.settingsManager.set('confirmClose',false);
             const layer=app.layerManager.addLayer('Native pixels');layer.ctx.fillStyle='#12AB34';layer.ctx.fillRect(2,2,5,5);layer.invalidateSource();app.bus.emit('CANVAS_UPDATED');
             const saved=await app.projectManager.saveProjectAs();const project=app.getActiveProject();
             if (!saved || !project?.filePath) throw Error('Native save failed: ' + JSON.stringify({saved,path:project?.filePath,toasts:[...document.querySelectorAll('.md-toast')].map(item=>item.textContent)}));

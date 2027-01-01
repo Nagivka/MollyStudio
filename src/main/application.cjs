@@ -4,7 +4,6 @@ const {Windows} = require('./windows.cjs');
 const {FileAccess} = require('./storage.cjs');
 const {RecoveryStore} = require('./recovery.cjs');
 const {ProjectRequests} = require('./project-open.cjs');
-const {DiscordRPC} = require('./discord.cjs');
 const {registerIpc} = require('./ipc.cjs');
 const {registerFileAssociation} = require('./file-association.cjs');
 const {RendererRequests} = require('./renderer-requests.cjs');
@@ -16,11 +15,9 @@ async function createApplication(electron, options = {}) {
     const testMode = !app.isPackaged && options.testMode === true;
     const files = new FileAccess(), requests = new ProjectRequests();
     const recovery = new RecoveryStore(path.join(app.getPath('userData'), 'recovery-drafts'));
-    const discord = new DiscordRPC();
-    discord.enabled = false;
     const windows = new Windows(electron, {testMode, showOnReady: !testMode || options.manual === true,
         beforeClose: () => Promise.all([files.idle(), recovery.idle()])});
-    const runtime = {windows, files, requests, recovery, discord, transfers: new RendererRequests(), testMode, manual: Boolean(options.manual)};
+    const runtime = {windows, files, requests, recovery, transfers: new RendererRequests(), testMode, manual: Boolean(options.manual)};
     if(process.platform==='darwin')runtime.shortcuts=await import('../renderer/js/core/Shortcuts.mjs');
     runtime.updates = new UpdateService({app, windows, testMode,macSigned:require('../../package.json').mollyMacUpdates===true});
     void runtime.updates.start().catch(error => console.warn('Updates:', error.message));
@@ -45,7 +42,6 @@ async function createApplication(electron, options = {}) {
         registerFileAssociation(app).catch(error => console.warn('File association:', error.message));
     }
     app.once('quit', () => runtime.updates.dispose());
-    app.on('will-quit', () => { discord.clearActivity(); discord.enabled = false; discord.cleanup(); });
     return runtime;
 }
 

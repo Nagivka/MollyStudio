@@ -1,4 +1,5 @@
 import {applyHistoryStep} from './typed/HistoryCursor.mjs';
+import {uiLabel} from './Locale.mjs';
 /**
  * History - Robust Undo / Redo engine for MollyStudio.
  * Manages action history stacks, emits update events, and ensures seamless undo/redo
@@ -85,9 +86,16 @@ export default class History {
         this.undoStack.push(command);
         this.redoStack = [];
 
-        while (this.undoStack.length > this.limit || this.getUndoMemoryBytes() > this.memoryBudgetBytes) {
-            this.undoStack.shift();
+        // Keep the longest affordable suffix. Count shared buffers just once
+        // instead of walking the whole stack again for every evicted entry.
+        const seen = new Set();
+        let used = 0, start = this.undoStack.length;
+        while (start > 0 && this.undoStack.length - start < this.limit) {
+            used += estimateCommandBytes(this.undoStack[start - 1], seen);
+            if (used > this.memoryBudgetBytes) break;
+            start--;
         }
+        if (start) this.undoStack.splice(0, start);
         this.notifyChanged();
         return true;
     }
@@ -154,8 +162,8 @@ export default class History {
         console.error(`History failed to ${action}:`,error);
         const message=error instanceof AggregateError
             ? 'Не удалось полностью восстановить состояние. Проверьте документ перед сохранением.'
-            : `Не удалось ${action}. Шаг истории сохранён для повторной попытки.`;
-        globalThis.window?.mollyEditor?.showToast?.(message,'error');
+            : 'Не удалось {0}. Шаг истории сохранён для повторной попытки.';
+        globalThis.window?.mollyEditor?.showToast?.(message,'error',undefined,undefined,{0:uiLabel(action)});
     }
 
     canRedo() {
@@ -271,7 +279,7 @@ export function estimateCommandBytes(command, seen = new Set()) {
         seen.add(value);
         return 32 + Object.entries(value).reduce((bytes, [key, item]) => bytes + key.length * 2 + countStructured(item), 0);
     };
-    for (const field of ['before', 'after', 'oldTextData', 'newTextData', 'oldFX', 'newFX']) total += countStructured(command[field]);
+    for (const field of ['before', 'after', 'oldTextData', 'newTextData', 'oldFX', 'newFX', 'oldValue', 'newValue']) total += countStructured(command[field]);
     for (const child of command.commands || []) total += estimateCommandBytes(child, seen);
     if (Array.isArray(command?.oldLayers)) {
         const current = new Set(command.newLayers || []);

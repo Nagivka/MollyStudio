@@ -1,6 +1,7 @@
 import {currentPlatform,shortcutLabel} from './Platform.mjs';
 const entry=(id,label,category,key,...aliases)=>Object.freeze({id,label,category,keys:[key,...aliases]});
 export const SHORTCUT_COMMANDS=Object.freeze([
+    entry('studio-commands','Палитра команд','Вид','Ctrl+KeyK'),
     entry('file-new','Новый проект','Файл','Ctrl+KeyN'),entry('file-open','Открыть проект','Файл','Ctrl+KeyO'),
     entry('file-save','Сохранить','Файл','Ctrl+KeyS'),entry('file-save-as','Сохранить как','Файл','Ctrl+Shift+KeyS'),
     entry('file-export-png','Экспорт','Файл','Ctrl+Shift+KeyE'),entry('file-home','Главное меню','Файл','Home'),
@@ -41,7 +42,14 @@ export function eventChord(event,platform=currentPlatform()){
     const mac=platform==='darwin';
     return normalizeChord([...((mac?event.metaKey:event.ctrlKey)?['Ctrl']:[]),...(event.altKey?['Alt']:[]),...(event.shiftKey?['Shift']:[]),...((mac?event.ctrlKey:event.metaKey)?['Meta']:[]),event.code].join('+'));
 }
-export function shortcutKeys(command,overrides={}){return Object.hasOwn(overrides,command.id)?(overrides[command.id]?[overrides[command.id]]:[]):command.keys.filter(Boolean);}
+const paletteAlias='Ctrl+Shift+KeyP';
+export function shortcutKeys(command,overrides={}){
+    if(Object.hasOwn(overrides,command.id))return overrides[command.id]?[overrides[command.id]]:[];
+    const keys=command.keys.filter(Boolean);
+    // Keep shortcuts assigned in earlier versions ahead of the new alias.
+    if(command.id==='studio-commands'&&!Object.values(overrides).includes(paletteAlias))keys.push(paletteAlias);
+    return keys;
+}
 export function normalizeShortcutBindings(value){
     const result={};
     if(!value||typeof value!=='object'||Array.isArray(value))return result;

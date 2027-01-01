@@ -4,7 +4,7 @@ const {isAppPage} = require('./protocol.cjs');
 const {registerFileAssociation} = require('./file-association.cjs');
 const {nativeEdits}=require('./native-menu.cjs');
 const english = require('../renderer/locales/en.json');
-const tabs = new Set(['appearance', 'effects', 'canvas', 'tools', 'export', 'discord', 'backup', 'hotkeys', 'about']);
+const tabs = new Set(['appearance', 'effects', 'canvas', 'tools', 'export', 'backup', 'hotkeys', 'about']);
 const text = (data, key) => {
     if (typeof data?.[key] !== 'string') throw Error(`Не задан параметр ${key}.`);
     return data[key];
@@ -34,13 +34,25 @@ function saveDialogOptions(input, language, directory) {
     return options;
 }
 
+// Windows and macOS add the extension themselves. Linux returns the name as typed.
+function completeSavePath(file, filters = [], platform = process.platform) {
+    const extensions = filters.flatMap(filter => filter.extensions).filter(value => value !== '*').map(value => value.toLowerCase());
+    if (platform !== 'linux' || !extensions.length || extensions.includes(path.extname(file).slice(1).toLowerCase())) return file;
+    return file + '.' + extensions[0];
+}
+// File name patterns are case-sensitive in some Linux file choosers.
+function openFilters(filters, platform = process.platform) {
+    return platform !== 'linux' ? filters : filters?.map(filter => ({...filter, extensions: [...new Set(filter.extensions.flatMap(value => [value, value.toUpperCase()]))]}));
+}
+
 function registerIpc(electron, runtime) {
     const {app, ipcMain, BrowserWindow, dialog, shell} = electron;
-    const {windows, files, recovery, requests, discord, testMode} = runtime;
+    const {windows, files, recovery, requests, testMode} = runtime;
     const ensureEditorOpen = () => {
         const main = windows.get('main');
         if (!main || windows.closing.has(main.id)) throw Error('Редактор закрывается. Отмените закрытие и повторите действие.');
     };
+    let choosingRollback=false;
     async function dispatch(window, label, action, data = null) {
         switch (action) {
         case 'language-set':
@@ -107,11 +119,23 @@ function registerIpc(electron, runtime) {
         case 'dialog-save': {
             const options = saveDialogOptions(data, windows.language, app.getPath('documents'));
             const result = testMode && !runtime.manual ? await runtime.testSavePath(options) : await dialog.showSaveDialog(window, options);
-            if (!result.canceled && result.filePath) result.filePath = await files.grant(result.filePath, true);
+            if (!result.canceled && result.filePath) {
+                const file = completeSavePath(result.filePath, options.filters);
+                // The chooser asked about replacing the typed name, not this one.
+                if (file !== result.filePath && await fs.stat(file).catch(() => null)) {
+                    const en = windows.language === 'en', name = path.basename(file);
+                    const answer = testMode && !runtime.manual ? {response: 0} : await dialog.showMessageBox(window, {type: 'warning', title: 'MollyStudio',
+                        message: en ? `“${name}” already exists. Replace it?` : `Файл «${name}» уже существует. Заменить его?`,
+                        buttons: en ? ['Cancel', 'Replace'] : ['Отмена', 'Заменить'], defaultId: 0, cancelId: 0, noLink: true});
+                    if (answer.response !== 1) return {canceled: true, filePath: ''};
+                }
+                result.filePath = await files.grant(file, true);
+            }
             return result;
         }
         case 'dialog-open': {
             const options = dialogOptions(data, windows.language);
+            options.filters = openFilters(options.filters);
             const allowed = ['openFile', 'openDirectory', 'multiSelections', 'showHiddenFiles', 'createDirectory'];
             options.properties = Array.isArray(data?.properties) ? data.properties.filter(value => allowed.includes(value)) : ['openFile'];
             const result = testMode && !runtime.manual ? {canceled: true, filePaths: []} : await dialog.showOpenDialog(window, options);
@@ -135,12 +159,45 @@ function registerIpc(electron, runtime) {
         case 'update-download': return runtime.updates.download();
         case 'update-cancel': return runtime.updates.cancelDownload();
         case 'update-install': return runtime.updates.install();
+        case 'update-rollback': {
+            const updates=runtime.updates;
+            if (testMode || !app.isPackaged || !updates.supported || updates.target?.format!=='nsis' ||
+                !['main','settings'].includes(label) || choosingRollback || updates.installing) return false;
+            choosingRollback=true;
+            const en=windows.language==='en';
+            try {
+                const selection=await dialog.showOpenDialog(window,{
+                    title:en?'Choose a previous MollyStudio installer':'Выберите установщик предыдущей версии MollyStudio',
+                    properties:['openFile'],filters:[{name:'MollyStudio',extensions:['exe']}]
+                });
+                if(selection.canceled)return null;
+                const input=selection.filePaths[0];
+                const match=/^MollyStudio-(\d+\.\d+\.\d+)\.0-x64-setup\.exe$/.exec(path.basename(input));
+                if(!match)throw Error('UPDATE_INVALID_MANIFEST');
+                const version=match[1];
+                const {stageRollback}=require('./rollback.cjs');
+                const staged=await stageRollback(version,path.dirname(input),{
+                    output:path.join(app.getPath('userData'),'rollback')
+                });
+                const confirmation=await dialog.showMessageBox(window,{
+                    type:'warning',defaultId:0,cancelId:0,
+                    buttons:en?['Cancel','Install previous version']:['Отмена','Установить предыдущую версию'],
+                    message:'MollyStudio '+app.getVersion()+' → '+version,
+                    detail:en?'Signature verified. Back up projects before proceeding. Older versions may discard new properties.':
+                        'Подпись проверена. Сохраните копии проектов. Старая версия может потерять новые свойства.'
+                });
+                if(confirmation.response!==1){await fs.unlink(staged.destination);return null;}
+                return await updates.install({...staged,launch:async file=>{
+                    if(await shell.openPath(file))throw Error('UPDATE_INSTALL_FAILED');
+                }});
+            } finally {choosingRollback=false;}
+        }
         case 'update-configure': return runtime.updates.configure(data);
         case 'get-app-info': return {
             name: 'MollyStudio', version: app.getVersion(), buildVersion: app.getVersion() + '.0', author: 'nagivka', license: 'MIT',
             copyright: 'Copyright © 2026 nagivka', platform: process.platform, arch: process.arch, runtime: 'electron',
             electron: process.versions.electron, chromium: process.versions.chrome, node: process.versions.node,
-            distribution: !app.isPackaged ? 'development' : process.env.PORTABLE_EXECUTABLE_FILE ? 'portable' : 'installed'
+            distribution: !app.isPackaged ? 'development' : 'installed'
         };
         case 'get-documents-path': return app.getPath('documents');
         case 'shell-show-in-folder': case 'shell-open-path': {
@@ -156,12 +213,6 @@ function registerIpc(electron, runtime) {
             if (!testMode) await shell.openExternal(url.href);
             return true;
         }
-        case 'discord-set-activity': if (!testMode) discord.setActivity(data); return true;
-        case 'discord-clear-activity': discord.clearActivity(); return true;
-        case 'discord-set-enabled': discord.setEnabled(!testMode && data === true); return true;
-        case 'discord-set-client-id': return true;
-        case 'discord-get-status': return discord.getStatus();
-        case 'discord-reconnect': if (!testMode) discord.reconnect(); return discord.getStatus();
         case 'test-control':
             if (!testMode || runtime.manual) throw Error('Неизвестная системная команда.');
             return runtime.testControl(data);
@@ -188,4 +239,4 @@ function registerIpc(electron, runtime) {
     return dispatch;
 }
 
-module.exports = {registerIpc, dialogOptions, saveDialogOptions};
+module.exports = {registerIpc, dialogOptions, saveDialogOptions, completeSavePath, openFilters};

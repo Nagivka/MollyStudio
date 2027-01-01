@@ -117,6 +117,7 @@ const api = {
     checkForUpdates: () => call('update-check'),
     downloadUpdate: () => call('update-download'),
     cancelUpdateDownload: () => call('update-cancel'),
+    rollbackUpdate: () => call('update-rollback'),
     installUpdate: () => call('update-install'),
     configureUpdates: data => call('update-configure', data),
     onUpdateStatus: callback => listen('update-status', callback),
@@ -125,13 +126,7 @@ const api = {
     openPath: filePath => call('shell-open-path', {filePath}),
     openExternal: url => call('shell-open-external', {url}),
     getDocumentsPath: () => call('get-documents-path'),
-    getPathForFile: file => { try { return webUtils.getPathForFile(file); } catch { return ''; } },
-    updateDiscordPresence: data => call('discord-set-activity', data),
-    clearDiscordPresence: () => call('discord-clear-activity'),
-    setDiscordEnabled: enabled => call('discord-set-enabled', Boolean(enabled)),
-    setDiscordClientId: clientId => call('discord-set-client-id', clientId),
-    getDiscordStatus: () => call('discord-get-status'),
-    reconnectDiscord: () => call('discord-reconnect')
+    getPathForFile: file => { try { return webUtils.getPathForFile(file); } catch { return ''; } }
 };
 contextBridge.exposeInMainWorld('desktopAPI', api);
 const markPlatform=()=>{if(document.documentElement)document.documentElement.dataset.platform=process.platform;};

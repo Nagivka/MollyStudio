@@ -1,6 +1,6 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const {atomicWrite, readLimited, createQueue, pathKey, MAX_BYTES} = require('./storage.cjs');
+const {atomicWrite, readLimited, createQueue, pathKey} = require('./storage.cjs');
 
 const validId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id) && !/^index$/i.test(id)
     && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(id);
@@ -9,6 +9,14 @@ const timestampOf = value => Number.isFinite(Number(value)) ? Number(value) : 0;
 const validSummary = item => item?.cacheVersion === 1 && typeof item.project?.name === 'string' && item.project.name.trim().length > 0
     && ['gui', 'canvas', 'prefix', 'title'].includes(item.project.type) && Number.isFinite(item.timestamp);
 
+const previousFile = file => file + '.previous';
+
+function decodeDraft(bytes, id) {
+    const draft = JSON.parse(bytes.toString('utf8'));
+    if (!validDraft(draft, id)) throw Error('Файл черновика повреждён.');
+    return draft;
+}
+
 class RecoveryStore {
     constructor(directory) { this.root = directory; this.run = createQueue(); }
     idle() { return this.run(() => true); }
@@ -16,13 +24,33 @@ class RecoveryStore {
         if (!validId(id)) throw Error('Некорректный идентификатор черновика.');
         const name = `${id}.json`;
         const names = knownNames || await fs.readdir(this.root).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
-        if (names.some(other => other !== name && other.toLowerCase() === name.toLowerCase())) throw Error('Идентификатор конфликтует с другой автокопией.');
+        if (names.some(other => [name, previousFile(name)].some(expected => other !== expected && other.toLowerCase() === expected.toLowerCase()))) throw Error('Идентификатор конфликтует с другой автокопией.');
         return path.join(this.root, name);
     }
     async readDraft(id, knownNames) {
-        const draft = JSON.parse((await readLimited(await this.fileFor(id, knownNames))).toString('utf8'));
-        if (!validDraft(draft, id)) throw Error('Файл черновика повреждён.');
-        return draft;
+        const file = await this.fileFor(id, knownNames);
+        try { return decodeDraft(await readLimited(file), id); }
+        catch (error) {
+            try { return decodeDraft(await readLimited(previousFile(file)), id); }
+            catch (backupError) {
+                if (error.code === 'ENOENT' && backupError.code !== 'ENOENT') throw backupError;
+                throw error;
+            }
+        }
+    }
+    async saveDraft(draft) {
+        const file = await this.fileFor(draft.draftId);
+        // Never rotate a broken primary over the last usable snapshot.
+        let previous;
+        try {
+            const bytes = await readLimited(file);
+            decodeDraft(bytes, draft.draftId);
+            previous = bytes;
+        } catch (error) {
+            if (error.code && error.code !== 'ENOENT') throw error;
+        }
+        if (previous) await atomicWrite(previousFile(file), previous);
+        await atomicWrite(file, JSON.stringify(draft));
     }
     async summaries() {
         let cached = [];
@@ -30,12 +58,16 @@ class RecoveryStore {
         const known = new Map((Array.isArray(cached) ? cached : []).filter(item => validId(item?.draftId)).map(item => [item.draftId, item]));
         const result = [];
         const names = await fs.readdir(this.root).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
-        for (const name of names) {
+        const files = new Set(names.map(name => name.replace(/\.json\.previous$/, '.json')));
+        for (const name of files) {
             if (!name.endsWith('.json') || !validId(name.slice(0, -5))) continue;
             const id = name.slice(0, -5);
             try {
-                const file = await this.fileFor(id, names), stat = await fs.stat(file), old = known.get(id);
-                if (!stat.isFile() || stat.size > MAX_BYTES) continue;
+                const file = await this.fileFor(id, names), stat = await fs.stat(file).catch(error => {
+                    if (error.code !== 'ENOENT') throw error;
+                    return fs.stat(previousFile(file));
+                }), old = known.get(id);
+                if (!stat.isFile()) continue;
                 if (validSummary(old) && old.fileBytes === stat.size && old.fileMtimeMs === stat.mtimeMs) {
                     result.push({...old, draftId: id, key: id, summary: true}); continue;
                 }
@@ -57,7 +89,7 @@ class RecoveryStore {
         return this.run(async () => {
             if (!validDraft(draft, draft?.draftId)) throw Error('Некорректный черновик.');
             await fs.mkdir(this.root, {recursive: true});
-            await atomicWrite(await this.fileFor(draft.draftId), JSON.stringify(draft));
+            await this.saveDraft(draft);
             await this.cache();
             return true;
         });
@@ -66,7 +98,9 @@ class RecoveryStore {
     list() { return this.run(() => this.cache()); }
     delete(id) {
         return this.run(async () => {
-            await fs.rm(await this.fileFor(id), {force: true});
+            const file = await this.fileFor(id);
+            await fs.rm(previousFile(file), {force: true});
+            await fs.rm(file, {force: true});
             await fs.mkdir(this.root, {recursive: true});
             await this.cache();
             return true;
@@ -99,7 +133,7 @@ class RecoveryStore {
                         catch (error) { if (error.code !== 'ENOENT') throw error; }
                         if (existing && timestampOf(existing.timestamp) >= timestampOf(draft.timestamp)) continue;
                         await fs.mkdir(this.root, {recursive: true});
-                        await atomicWrite(await this.fileFor(draft.draftId), JSON.stringify(draft));
+                        await this.saveDraft(draft);
                     } catch (error) { complete = false; console.warn('Recovery migration:', error.message); }
                 }
                 if (complete) {

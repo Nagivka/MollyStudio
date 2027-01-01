@@ -75,7 +75,8 @@ function startApp() {
         } else {
             current = Math.max(min, current - step);
         }
-        numInput.value = current;
+        const places = Math.max(...[numInput.step, numInput.min, numInput.value].map(value => (String(value).split('.')[1] || '').length));
+        numInput.value = Number(current.toFixed(Math.min(10, places)));
         numInput.dispatchEvent(new Event('input', { bubbles: true }));
         numInput.dispatchEvent(new Event('change', { bubbles: true }));
     }, { passive: false });

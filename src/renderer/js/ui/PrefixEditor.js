@@ -294,7 +294,7 @@ export default class PrefixEditor {
     }
 
     updatePreview(result) {
-        if(result.missing)this.panel.querySelector('#prefix-warning').textContent=result.missing.length?`В этом шрифте нет символов: ${result.missing.join(' ')}. Они показаны знаком «?».`:'';
+        if(result.missing)bindText(this.panel.querySelector('#prefix-warning'),result.missing.length?'В этом шрифте нет символов: {0}. Они показаны знаком «?».':'',{0:result.missing.join(' ')});
     }
 
 

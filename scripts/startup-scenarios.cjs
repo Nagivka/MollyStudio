@@ -44,7 +44,7 @@ const root = path.resolve(__dirname, '..');
             if (attempt === 99) throw Error('Private startup runtime did not initialize');
             await new Promise(resolve => setTimeout(resolve, 100));
         }
-        // Keep private IO/Discord/association guards, but exercise the exact
+        // Keep private IO/association guards, but exercise the exact
         // native window presentation path used by npm start. Never call show().
         await evaluateMain(`(() => {
             const runtime = globalThis.__mollyTestRuntime;

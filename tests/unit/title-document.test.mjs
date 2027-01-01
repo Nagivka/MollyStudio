@@ -6,7 +6,6 @@ import {createProjectFromForm,buildEditorUrl} from '../../src/renderer/js/core/P
 import {readDocumentState} from '../../src/renderer/js/core/typed/DocumentState.mjs';
 import {buildTitleMesh,resolveTitleGlyph} from '../../src/renderer/js/graphics/TitleMesh.mjs';
 import {TITLE_FONT_MODELS} from '../../src/renderer/js/utils/TitleFontModels.js';
-import {createTitleBlockbenchModel} from '../../src/renderer/js/graphics/TitleModelExport.mjs';
 import {titleOutputPlan,titleEditingPlan,fitTitleFrame,turnTitlePoint} from '../../src/renderer/js/graphics/TitleCamera.mjs';
 test('title settings bound malformed files and preserve Cyrillic',()=>{
  const data=normalizeTitleDocument({text:('Привет'.repeat(30)+'\n').repeat(8),depth:Infinity,scale:999,pitch:-999,top:'url(x)',font:'invalid'});
@@ -225,21 +224,4 @@ test('an object pivot inherits its parent transform and stays fixed during its o
  const data=normalizeTitleDocument({text:'AB'}),scene=buildTitleMesh(data),letter=scene.nodes.find(n=>n.type==='glyph');
  const changed=buildTitleMesh({...data,transforms:{[letter.id]:normalizeTitleTransform({rotation:[30,20,10],scale:[2,3,4]}),'row-0':normalizeTitleTransform({position:[2,3,4]})}});
  assert.deepEqual(changed.nodes.find(n=>n.id===letter.id).worldPivot,letter.pivot.map((n,i)=>n+[2,3,4][i]));
-});
-
-test('Blockbench export embeds materials and separate row, letter and cuboid objects',()=>{
- const scene=buildTitleMesh(normalizeTitleDocument({text:'AB'}));
- const images=Object.fromEntries(scene.batches.map(b=>[b.texture,{width:1000,height:320,source:'data:image/png;base64,AA=='}]));
- const model=createTitleBlockbenchModel(scene,images,'Model');
- assert.equal(model.meta.model_format,'free');assert.equal(model.outliner.length,1);assert.equal(model.outliner[0].children.length,2);
- assert.equal(model.elements.length,scene.nodes.filter(n=>n.type==='cube').length);
- assert.ok(model.elements.every(e=>e.type==='mesh'&&Object.keys(e.faces).length>0));
- for(const element of model.elements){
-  const points=Object.values(element.vertices).map(p=>p.join(','));
-  assert.equal(points.length,new Set(points).size,'Export must weld shared vertices, retaining per-face UVs');
- }
- assert.ok(model.textures.every(t=>t.source.startsWith('data:image/png;base64,')&&t.render_sides==='front'));
- const hidden=buildTitleMesh(normalizeTitleDocument({text:'AB',transforms:{'row-0':normalizeTitleTransform({visible:false})}})),hiddenModel=createTitleBlockbenchModel(hidden,images,'Hidden');
- assert.equal(hiddenModel.elements.length,model.elements.length);assert.equal(hiddenModel.outliner[0].visibility,false);
- const ids=model.elements.map(e=>e.uuid);assert.equal(new Set(ids).size,ids.length);
 });

@@ -1,7 +1,6 @@
 import {installLiquidGlassMotion} from './LiquidGlassMotion.js';
 import { initRippleEffect } from './Ripple.js';
 import {installVisualEffects} from './VisualEffects.js';
-import {installUISounds} from './UISounds.js';
 import { installKeyboardNavigation } from './KeyboardNavigation.js';
 import { initIconDisclosures } from './IconDisclosure.js';
 import { installColorDragDrop } from './ColorDragDrop.js';
@@ -12,7 +11,6 @@ import {installLocalization,bindAttribute,getLabelSource} from '../core/Locale.m
 initRippleEffect();
 installLiquidGlassMotion();
 installVisualEffects();
-installUISounds();
 installKeyboardNavigation();
 initIconDisclosures();
 installColorDragDrop();

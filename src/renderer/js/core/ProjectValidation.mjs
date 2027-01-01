@@ -1,3 +1,4 @@
+import {validateTiming} from './typed/Timeline.mjs';
 import {normalizeTitleDocument} from './TitleDocument.mjs';
 import {migrateProjectDocument} from './ProjectMigrations.mjs';
 import { validatePrefixDocument } from './PrefixDocument.mjs';
@@ -54,9 +55,17 @@ export function validateProjectDocument(project) {
             throw new Error('Файл проекта содержит некорректную прозрачность слоя.');
         }
         if (layer.type != null && !['bitmap', 'text', 'group'].includes(layer.type)) throw new Error('Неизвестный тип слоя.');
+        validateTiming(layer);
+        if(layer.link!=null&&(typeof layer.link!=='string'||layer.link.length>80) ||
+           layer.clipped!=null&&typeof layer.clipped!=='boolean' ||
+           layer.adjustment!=null&&(!['brightness','contrast','saturation','invert'].includes(layer.adjustment.mode)||!Number.isFinite(layer.adjustment.value)||Math.abs(layer.adjustment.value)>100||JSON.stringify(layer.adjustment).length>128) ||
+           layer.smart!=null&&(!layer.smart.png||typeof layer.smart.id!=='string'||layer.smart.id.length>80||
+            ![layer.smart.w,layer.smart.h].every(n=>Number.isInteger(n)&&n>=1&&n<=MAX_PROJECT_DIMENSION)))throw Error('Некорректные параметры слоя.');
         if(layer.buttonData!=null&&(typeof layer.buttonData!=='object'||Array.isArray(layer.buttonData)||JSON.stringify(layer.buttonData).length>4096))throw new Error('Некорректные параметры кнопки.');
         if (layer.textData != null) {
             const text = layer.textData;
+            if(text?.outlinePx!=null&&(!Number.isInteger(text.outlinePx)||text.outlinePx<0||text.outlinePx>4)||
+               text?.outlineHex!=null&&!/^#[0-9a-f]{6}$/i.test(text.outlineHex))throw Error('Некорректный контур текста');
             if (typeof text !== 'object' || Array.isArray(text) || typeof text.text !== 'string' || text.text.length > 4096) {
                 throw new Error('Некорректный текст слоя (предел — 4096 символов).');
             }
@@ -85,7 +94,7 @@ export function validateProjectDocument(project) {
             ancestors.add(key);
             parentId = parent.groupId;
         }
-        for (const [imageKey, imageData] of Object.entries({ dataUrl: layer.dataUrl, sourceDataUrl: layer.sourceDataUrl })) {
+        for (const [imageKey, imageData] of Object.entries({ dataUrl: layer.dataUrl, sourceDataUrl: layer.sourceDataUrl,maskDataUrl:layer.maskDataUrl,smart:layer.smart?.png })) {
             if (imageData == null || imageData === '') continue;
             if (typeof imageData !== 'string' || !/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(imageData)) {
                 throw new Error('Файл проекта содержит повреждённое изображение слоя.');
@@ -95,10 +104,11 @@ export function validateProjectDocument(project) {
                 throw new Error('Файл проекта превышает безопасный предел размера 512 МБ.');
             }
             const image = readPngDimensions(imageData);
-            if (imageKey === 'dataUrl' && (image.width !== layerWidth || image.height !== layerHeight)) {
+            if ((imageKey === 'dataUrl'||imageKey==='maskDataUrl') && (image.width !== layerWidth || image.height !== layerHeight)) {
                 throw new Error('Размер изображения слоя не соответствует документу.');
             }
-            if (imageKey === 'sourceDataUrl') pixels += image.width * image.height;
+            if(imageKey==='smart'&&(image.width!==layer.smart.w||image.height!==layer.smart.h))throw Error('Некорректный размер смарт-объекта.');
+            if (imageKey !== 'dataUrl') pixels += image.width * image.height;
             if (pixels > MAX_PROJECT_PIXEL_COUNT) throw new Error('Исходные изображения проекта требуют слишком много памяти.');
         }
     }

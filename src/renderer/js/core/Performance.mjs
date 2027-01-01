@@ -4,12 +4,6 @@ export const performanceJournal = new PerformanceJournal();
 const OPERATIONAL_CODES = new Set(['EACCES', 'EPERM', 'ENOSPC', 'ENOENT', 'FILE_CHANGED', 'PROJECT_OPEN_DEFERRED', 'CODEC_UNAVAILABLE']);
 const ERROR_NAMES = new Set(['Error', 'TypeError', 'SyntaxError', 'RangeError', 'ReferenceError', 'AggregateError', 'DOMException', 'SecurityError', 'DataCloneError', 'InvalidStateError']);
 
-export function measureSync(name, operation) {
-    const start = performance.now();
-    try { return operation(); }
-    finally { performanceJournal.record(name, performance.now() - start); }
-}
-
 export async function measureAsync(name, operation) {
     const start = performance.now();
     try { return await operation(); }

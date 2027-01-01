@@ -6,15 +6,15 @@ try{
     checks.push(...await settings.page.evaluate(()=>{
         const checks=[],check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};
         check(document.querySelectorAll('[data-ui-effect]').length===5,'Effects has five independent switches');
-        check(!!document.querySelector('[data-weather-range]')&&!!document.querySelector('#setting-ui-sounds')&&!document.querySelector('.settings-theme-card'),'Weather, sounds and effects share their own settings section');
+        check(!!document.querySelector('[data-weather-range]')&&!document.querySelector('#setting-ui-sounds')&&!document.querySelector('.settings-theme-card'),'Weather and effects share their own settings section without sounds');
         for(const input of document.querySelectorAll('[data-ui-effect]')){input.checked=false;input.dispatchEvent(new Event('change',{bubbles:true}));}
         check(['no-click-effects','no-animated-accents','no-card-motion','no-theme-transition','no-save-feedback'].every(c=>document.documentElement.classList.contains(c)),'Individual switches immediately apply each effect preference');
-        document.querySelector('#setting-ui-sound-profile').value='pixel';document.querySelector('#setting-ui-sound-profile').dispatchEvent(new Event('change',{bubbles:true}));return checks;
+        return checks;
     }));
     const editor=makeWindow(1280,900);windows.push(editor);await editor.loadFile(path.join(root,'src/renderer/editor.html'),{query:{new:'true',type:'canvas',width:'128',height:'128',name:'Improvements'}});await settle(editor);
     checks.push(...await editor.page.evaluate(async()=>{
         const checks=[],check=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);},e=mollyEditor;
-        check(e.settingsManager.get('uiSoundProfile')==='pixel'&&!e.settingsManager.get('cardMotionEnabled'),'Sound profile and independent preferences persist in new windows');
+        check(!e.settingsManager.get('cardMotionEnabled'),'Independent preferences persist in new windows');
         e.settingsManager.set('animationsEnabled',true);
         const testButton=document.querySelector('button');testButton.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,clientX:20,clientY:20}));
         check(!document.querySelector('.ui-click-response'),'Disabling click feedback prevents the actual effect');
@@ -27,10 +27,6 @@ try{
         document.querySelector('[data-font-choice="square"]').click();check(l.textData.fontId==='square'&&l.textData.text==='Hello Привет 123','A visual font choice preserves the original editable text');
         e.layerPanel.render();let row=e.layerPanel.layerElements.get(l.id);row.querySelector('[data-layer-quick-action="rename"]').click();const input=document.querySelector('.layer-rename-input');input.value='Renamed';input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));check(l.name==='Renamed','Layer quick rename commits the new name');e.history.undo();check(l.name==='Sample','Quick rename is undoable');
         e.layerPanel.render();row=e.layerPanel.layerElements.get(l.id);const before=e.layerManager.layers.length;row.querySelector('[data-layer-quick-action="duplicate"]').click();check(e.layerManager.layers.length===before+1,'Layer quick duplicate creates a copy');e.history.undo();check(e.layerManager.layers.length===before,'Quick duplicate is undoable');
-        const {UISoundPlayer}=await import(new URL('js/ui/UISounds.js',location.href));
-        const render=async profile=>{const p=new UISoundPlayer(),audio=new OfflineAudioContext(1,9600,48000);p.context=audio;p.master=audio.createGain();p.master.connect(audio.destination);p.configure({uiSoundsEnabled:true,uiSoundVolume:100,uiSoundProfile:profile});p.play('save');return (await audio.startRendering()).getChannelData(0);};
-        const a=await render('soft'),b=await render('pixel');check(a.some((v,i)=>Math.abs(v-b[i])>.01),'Soft and pixel profiles produce distinct actual audio waveforms');
-        document.documentElement.dataset.theme='minecraft';const automatic=await render('auto');check(automatic.every((v,i)=>v===b[i]),'Automatic sound profile matches the pixel profile in Minecraft themes');
         return checks;
     }));
     await fs.writeFile(path.join(root,'.test-output/interface-improvements.png'),(await editor.webContents.capturePage()).toPNG());

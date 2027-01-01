@@ -43,7 +43,7 @@ async function fixture(t, options = {}) {
     let time=1_000_000;
     const requested=[];
     const request=async url=>{requested.push(url);if(url.endsWith('/releases/latest'))return Buffer.from(JSON.stringify(release));if(url.endsWith('release-manifest.json'))return Buffer.from(envelope);if(url.endsWith('latest.yml'))return metadata;throw Error('Unexpected request');};
-    const service = new UpdateService({app,windows,platform:'win32',arch:'x64',portable:false,request,publicKey,engineFactory:()=>engine,now:()=>time,...options});
+    const service = new UpdateService({app,windows,platform:'win32',arch:'x64',request,publicKey,engineFactory:()=>engine,now:()=>time,...options});
     t.after(()=>service.dispose());await service.ready;
     return {root,name,version,privateKey,publicKey,envelope,manifest,files,bytes,engine,info,release,service,main,app,windows,states,requested,advance:(ms=31000)=>time+=ms};
 }
@@ -107,8 +107,8 @@ test('installation waits for confirmed closure and rechecks installer bytes befo
     const installed=once(f.engine,'installed');f.main.emit('closed');f.app.quit();
     assert.deepEqual((await installed)[0],[true,true]);assert.equal(f.app.listenerCount('will-quit'),0);
 });
-test('unsupported development and portable sessions perform no automatic network checks',async t=>{
-    const f=await fixture(t,{portable:true});await f.service.start();await f.service.check();assert.equal(f.requested.length,0);assert.equal(f.service.timer,undefined);
+test('unsupported development sessions perform no automatic network checks',async t=>{
+    const f=await fixture(t,{testMode:true});await f.service.start();await f.service.check();assert.equal(f.requested.length,0);assert.equal(f.service.timer,undefined);
 });
 
 test('startup checks immediately despite a recent check, runs once, and then follows the six-hour interval',async t=>{
@@ -207,6 +207,22 @@ test('check watchdog includes native provider metadata and ignores late completi
     f.advance();f.engine.checkForUpdates=async()=>({isUpdateAvailable:true,updateInfo:f.info});
     await f.service.check();assert.equal(f.service.state.status,'available');
 });
+test('a completed transfer can take longer than the network deadline to verify locally',async t=>{
+    const f=await fixture(t,{downloadIdleTimeout:15});
+    await f.service.check();
+    const verify=security.verifyFile;
+    let verified=false;
+    t.mock.method(security,'verifyFile',async(...args)=>{
+        await new Promise(resolve=>setTimeout(resolve,60));
+        await verify(...args);
+        verified=true;
+    });
+    await f.service.download();
+    assert.equal(verified,true);
+    assert.equal(f.service.state.status,'downloaded');
+    assert.equal(f.service.state.error,'');
+});
+
 test('stalled download can fail and retry; deliberate cancellation suppresses automatic restart',async t=>{
     const f=await fixture(t,{downloadIdleTimeout:15});await f.service.check();
     f.engine.downloadUpdate=token=>new Promise((resolve,reject)=>token.onCancel(()=>reject(Error('cancelled'))));

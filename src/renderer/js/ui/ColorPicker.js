@@ -1,4 +1,4 @@
-import {bindAttribute, uiLabel, localeValue} from '../core/Locale.mjs';
+import {bindAttribute, translate, uiLabel, localeValue} from '../core/Locale.mjs';
 import { Palettes, populatePaletteSelect } from '../utils/Palettes.js';
 import { isShortcutTarget } from './KeyboardNavigation.js';
 import {normalizeColorHistory} from '../core/ColorHistory.mjs';
@@ -111,7 +111,12 @@ export default class ColorPicker {
         this.canvas.tabIndex = 0;
         this.canvas.setAttribute('role', 'slider');
         bindAttribute(this.canvas, "aria-label", 'Насыщенность и яркость цвета');
-        this.canvas.setAttribute('aria-description', 'Влево и вправо — насыщенность, вверх и вниз — яркость. Shift увеличивает шаг.');
+        const describe = () => {
+            this.canvas.setAttribute('aria-description', translate('Влево и вправо — насыщенность, вверх и вниз — яркость. Shift увеличивает шаг.'));
+            this.updateCursorPosition();
+        };
+        describe();
+        document.addEventListener('molly-language-changed', describe);
         this.canvas.setAttribute('aria-valuemin', '0');
         this.canvas.setAttribute('aria-valuemax', '100');
         this.canvas.addEventListener('keydown', event => {
@@ -371,7 +376,7 @@ export default class ColorPicker {
     updateCursorPosition() {
         if (!this.canvas) return;
         this.canvas.setAttribute('aria-valuenow', String(Math.round(this.val)));
-        this.canvas.setAttribute('aria-valuetext', `Насыщенность ${Math.round(this.sat)}%, яркость ${Math.round(this.val)}%`);
+        this.canvas.setAttribute('aria-valuetext', translate('Насыщенность {0}%, яркость {1}%', {0: Math.round(this.sat), 1: Math.round(this.val)}));
         const w = this.canvas.offsetWidth || this.canvas.width;
         const h = this.canvas.offsetHeight || this.canvas.height;
         const x = (this.sat / 100) * w;
@@ -509,7 +514,7 @@ export default class ColorPicker {
 
             // Right-click in custom palette deletes the color
             if (this.activePalette === 'custom') {
-                slot.title += '\nПКМ — удалить из палитры';
+                bindAttribute(slot, "title", "{0}\nЛКМ — выбрать цвет\nПКМ — удалить из палитры", {0: hex});
                 slot.addEventListener('contextmenu', (e) => {
                     e.preventDefault();
                     this.customPalette = this.customPalette.filter(c => c !== hex);
@@ -756,7 +761,7 @@ export default class ColorPicker {
         if (nextItem) {
             this.setColorFromHex(nextItem.hex, true, 'ramp');
             this.addToHistory(nextItem.hex);
-            window.mollyEditor?.showToast?.(`${nextItem.label} (${nextItem.hex})`, 'info');
+            window.mollyEditor?.showToast?.(`${translate(nextItem.label)} (${nextItem.hex})`, 'info');
         }
     }
 

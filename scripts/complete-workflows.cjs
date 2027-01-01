@@ -14,7 +14,7 @@ async function workflow(){
     };
     const exportPNG=async()=>{
         await app.exportPanel.open();app.exportPanel.get('scale').value='1';app.exportPanel.get('trim').checked=false;
-        app.exportPanel.get('source').value='project';app.exportPanel.get('format').value='png';await app.exportPanel.preview();
+        app.exportPanel.get('source').value='project';await app.exportPanel.preview();
         const result=await app.exportPanel.run();expect(!!result,'Native PNG export completes');app.exportPanel.close();return result.file;
     };
     const anchor=app.activeProjectId;
@@ -54,9 +54,9 @@ async function workflow(){
     expect(await app.closeProject(id),'Saved prefix closes');expect(await app.projectManager.openRecentProject(prefixFile),'Prefix reopens through the normal file loader');
     expect(JSON.stringify(app.getActiveProject().prefixData)===JSON.stringify(data),'All editable prefix settings survive reopening');
     expect(prefixExpected===await composite(),'Reopened prefix matches the saved pixels');const prefixPNG=await exportPNG();
-    await app.exportPanel.open('prefixes');
-    expect(app.exportPanel.get('source').value==='project','Legacy batch request exports the whole prefix project');
-    expect(app.exportPanel.get('format').value==='png','Export remains a single PNG');app.exportPanel.close();
+    await app.exportPanel.open();
+    expect(app.exportPanel.get('source').value==='project','Default export uses the whole prefix project');
+    expect(app.exportPanel.read().format==='png','Export remains a single PNG');app.exportPanel.close();
     return {checks,gui:{project:guiFile,png:guiPNG,expected:guiExpected},prefix:{project:prefixFile,png:prefixPNG,expected:prefixExpected}};
 }
 

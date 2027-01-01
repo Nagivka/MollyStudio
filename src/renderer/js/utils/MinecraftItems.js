@@ -5909,6 +5909,14 @@ export const MINECRAFT_ITEMS = [
         "name": "Эффект: Замерзание",
         "en": "Freezing Effect",
         "category": "effects"
+    },
+    {
+        "id": "music_disc_flurry",
+        "file": "music_disc_flurry.png",
+        "folder": "items_minecraft",
+        "name": "Пластинка «Flurry»",
+        "en": "Music Disc Flurry",
+        "category": "materials"
     }
 ];
 

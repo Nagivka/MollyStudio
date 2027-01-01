@@ -833,6 +833,10 @@ export default class MarqueeTool extends Tool {
     copy() {
         const layer = this.layerManager.getActiveLayer();
         if (!layer || !this.selection) return false;
+        if (!this.hasFloating() && (layer.isGroup || layer.type === 'group' || layer.adjustment)) {
+            globalThis.window?.mollyEditor?.showToast?.('Выберите слой с пикселями, чтобы скопировать область.', 'info');
+            return false;
+        }
         let copyCanvas;
         try {
             if (this.hasFloating()) {

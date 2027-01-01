@@ -20,7 +20,8 @@ test('check inputs detect equal-size edits, new files, renames, resources and de
     const {directory, write} = fixture(t);
     let previous = checkInputs(directory);
     assert.deepEqual(checkInputs(directory), previous);
-    for (const [file, bytes] of [['src/example.js', 'other'], ['src/new.js', 'first'], ['src/pixel.png', Buffer.from([0,1,2])], ['package-lock.json', '{ }']]) {
+    for (const [file, bytes] of [['src/example.js', 'other'], ['src/new.js', 'first'], ['src/pixel.png', Buffer.from([0,1,2])],
+        ['design/font-sources/MaterialSymbolsRounded.woff2', 'font'], ['README.md', 'docs'], ['docs/install.md', 'steps'], ['package-lock.json', '{ }']]) {
         write(file, bytes);const current = checkInputs(directory);
         assert.notEqual(current.sha256, previous.sha256, file);previous = current;
     }

@@ -63,12 +63,7 @@ transparent cutouts and antialiased silhouettes free of dark fringes.
 Camera changes reuse GPU geometry; no Blockbench or game runtime is required.
 
 Projects retain normalized text, material, shared camera and per-object transform
-parameters in `titleData`. A `.bbmodel` export in the Scene tab embeds all
-texture atlases and preserves separate row, letter and model-part objects, with shared
-vertices welded and per-face UVs preserved,
-including hidden objects. Mesh vertices are relative to their exported world
-pivots; transformed groups and parts retain usable rotation centers. It can
-be opened and edited in Blockbench.
+parameters in `titleData`.
 The ordinary MLST, recovery, history, thumbnail and transparent PNG paths remain
 in use. Output width is selectable between 1024, 2048 and 4096 pixels. The scene
 does not use the pixel-art editor's nearest-neighbor presentation or pixel grid.
@@ -110,7 +105,7 @@ font details, overlays with independent tint/blend/opacity, color correction,
 edge/border colors and fading. The operations are baked into the UV atlas, so
 rotating or moving a letter does not move its gradient or texture.
 
-Local image imports are embedded in MLST and model exports; they need no network
+Local image imports are embedded in MLST. They need no network
 connection. Invalid images leave the previous document intact. Material loads
 are deduplicated, the latest edit wins, and a pending edit cannot be saved before
 its resources are ready. Undo/redo can restore an evicted material asynchronously.
@@ -120,7 +115,7 @@ and the boot set. GPU textures are released when they leave the current scene.
 Run `npm run test:titles`, `npm run test:titles:precision`, `npm run test:titles:fonts`
 `npm run test:titles:materials` and `npm run test:titles:cyrillic` for real Electron scenarios covering 3D camera controls,
 per-letter/cuboid pointer selection, independent transforms, visibility/locking,
-model export, history, editable file round trips, themes, layout and project creation.
+history, editable file round trips, themes, layout and project creation.
 
 To restore the pinned artwork, run `python scripts/vendor-title-assets.py`. The
 script verifies every downloaded source file against the manifest checksum.
@@ -128,13 +123,11 @@ The original Cyrillic gallery artwork is bundled alongside its matching atlases;
 no generated substitute models, UV lookup atlases or translated previews are used.
 
 Unit checks validate all compiled letters, outward normals, positive volumes,
-non-overlapping caps, shared triangle edges in all three row roles, and welded
-model exports. The font scenarios select every entry through the actual
+non-overlapping caps and shared triangle edges in all three row roles. The font scenarios select every entry through the actual
 inspector, render PNGs, inspect GPU sampler state, and save a visual font sheet
 and close-ups at front, back and oblique camera angles to `.test-output`.
 The Cyrillic scenarios render all native Cyrillic materials and overlays, validate
-per-row languages and filtered galleries, save/reopen MLST, and export self-contained
-BBModel textures. Alpha and
+per-row languages and filtered galleries, and save and reopen MLST. Alpha and
 document parameters must survive exactly; RGB allows at most one byte level of
 normal GPU/canvas rounding at antialiased edges.
 
@@ -181,5 +174,5 @@ remain readable; obsolete decorative records are ignored while text, row
 settings and text transforms are retained.
 
 `npm run test:titles:workspace` covers row controls, native materials, legacy
-project compatibility, scene serialization, model export and layout across four
+project compatibility, scene serialization and layout across four
 themes at 1000×700, 1280×900 and 1920×1080.

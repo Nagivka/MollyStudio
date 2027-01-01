@@ -1,5 +1,5 @@
 import {createGradientRow,createColorPreview,createHexInput} from '../ui/Controls.mjs';
-import {bindAttribute} from '../core/Locale.mjs';
+import {bindAttribute,translate} from '../core/Locale.mjs';
 import { setPressedState } from '../ui/ControlState.js';
 import Tool from './Tool.js';
 import { TextDataCommand } from '../core/Commands.js';
@@ -675,7 +675,7 @@ export default class TextTool extends Tool {
 
     syncUIWithLayer(layer,{force=false}={}) {
         if (!layer || !layer.textData) return;
-        const styleKeys=['fontId','fontSize','letterSpacing','lineHeight','autoLeading','align','colorMode','color','gradientColors','gradientAngle','shadow','shadowOffsetX','shadowOffsetY','shadowMode','shadowCustomColor','shadowColor'];
+        const styleKeys=['fontId','fontSize','letterSpacing','lineHeight','autoLeading','align','colorMode','color','gradientColors','gradientAngle','shadow','shadowOffsetX','shadowOffsetY','shadowMode','shadowCustomColor','shadowColor','outlineHex','outlinePx'];
         this.lastTextStyle=Object.fromEntries(styleKeys.filter(key=>layer.textData[key]!==undefined).map(key=>[key,structuredClone(layer.textData[key])]));
         force ||= this.syncedTextLayer!==layer;this.syncedTextLayer=layer;
         const setValue=(input,value)=>{
@@ -882,6 +882,12 @@ export default class TextTool extends Tool {
                 else{ctx.rotate((Number(data.rotation)||0)*Math.PI/180);ctx.scale(scaleX,scaleY);}
                 if(data.maxWidth>0&&data.frameHeight>0){ctx.beginPath();ctx.rect(0,0,layout.width,layout.height);ctx.clip();}
                 if(data.shadow)this.drawLayoutPass(ctx,layout,data,true);
+                const radius=Math.min(4,data.outlinePx||0);
+                if(radius){
+                    for(let x=-radius;x<=radius;x++)for(let y=-radius;y<=radius;y++){
+                        if((x||y)&&x*x+y*y<=radius*radius+1)this.drawLayoutPass(ctx,layout,{...data,shadowOffsetX:x,shadowOffsetY:y,shadowMode:'custom',shadowCustomColor:data.outlineHex||'#000000'},true);
+                    }
+                }
                 this.drawLayoutPass(ctx,layout,data,false);
             }finally{ctx.restore();}
         }catch(error){canvas.width=canvas.height=1;throw error;}
@@ -898,8 +904,8 @@ export default class TextTool extends Tool {
     updateTextWarning(layout) {
         const target=document.getElementById('text-glyph-warning');if(!target)return;
         const parts=[];
-        if(layout.missing.length)parts.push('Нет символов в шрифте: '+layout.missing.slice(0,12).join(' ')+(layout.missing.length>12?'…':''));
-        if(layout.unsupportedStyles.length)parts.push('Коды начертания в этом bitmap-шрифте не применяются.');
+        if(layout.missing.length)parts.push(translate('Нет символов в шрифте: {0}',{0:layout.missing.slice(0,12).join(' ')+(layout.missing.length>12?'…':'')}));
+        if(layout.unsupportedStyles.length)parts.push(translate('Коды начертания в этом bitmap-шрифте не применяются.'));
         target.textContent=parts.join(' ');target.hidden=!parts.length;
         const overflow=document.getElementById('text-frame-overflow');if(overflow)overflow.hidden=!layout.overflow;
         const height=document.getElementById('text-fit-height');if(height)height.hidden=!layout.verticalOverflow;

@@ -9,7 +9,6 @@ const color=(value,fallback)=>/^#[a-f0-9]{6}$/i.test(String(value))?value.toUppe
 export const TITLE_FONTS=Object.freeze(Object.keys(TITLE_FONT_CATALOG));
 export function titleMaterials(font){return [...(TITLE_FONT_CATALOG[font]?.materials||['none'])];}
 
-export const DEFAULT_TITLE_TRANSFORM=Object.freeze({position:Object.freeze([0,0,0]),rotation:Object.freeze([0,0,0]),scale:Object.freeze([1,1,1]),visible:true,locked:false});
 export function normalizeTitleTransform(value={}){
     if(!value||typeof value!=='object')value={};
     const vector=(key,fallback,min,max)=>[0,1,2].map(i=>{const n=Number(value[key]?.[i]);return Number.isFinite(n)?Math.round(Math.max(min,Math.min(max,n))*1000)/1000:fallback;});

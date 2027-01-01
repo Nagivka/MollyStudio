@@ -18,22 +18,12 @@ export default class AutoLayoutManager {
         this.toolbar = document.getElementById('main-toolbar');
         this.toolStrip = new ToolStrip(this.toolbar, bus);
         
-        this.isUserResizedPanel = Number(localStorage.getItem('molly_panel_width')) > 0;
-        this.userCustomPanelWidth = null;
         this.rafId = null;
 
         this.init();
     }
 
     init() {
-        // Track if user manually drags panel resizer
-        const resizer = document.getElementById('right-panel-resizer') || document.getElementById('panel-resizer-v');
-        if (resizer) {
-            resizer.addEventListener('pointerdown', () => {
-                this.isUserResizedPanel = true;
-            });
-        }
-
         // Window resize listener with requestAnimationFrame throttling
         window.addEventListener('resize', () => {
             this.scheduleUpdate();
@@ -192,16 +182,10 @@ export default class AutoLayoutManager {
         if (this.rightPanel) {
             const {minimum,maximum:safeMax}=inspectorBounds(w,toolWidth,pixelTheme);
 
-            if (!this.isUserResizedPanel) {
-                // Auto width clamped comfortably between 260px and 360px so controls never touch borders
-                const idealWidth = pixelTheme ? Math.max(320, Math.min(400, Math.round(w * 0.26)))
-                    : Math.max(260, Math.min(360, Math.round(w * 0.22)));
-                this.root.style.setProperty('--md-panel-width', `${Math.max(minimum,Math.min(safeMax,idealWidth))}px`);
-            } else {
-                // Respect user manual resize, but defensively clamp so canvas is never crushed
-                const preferredWidth = Number(localStorage.getItem('molly_panel_width')) || 270;
-                this.root.style.setProperty('--md-panel-width', `${Math.max(minimum, Math.min(safeMax, preferredWidth))}px`);
-            }
+            const preferred = Number(localStorage.getItem('molly_panel_width'));
+            const ideal = pixelTheme ? Math.max(320, Math.min(400, Math.round(w * .26))) : Math.max(260, Math.min(360, Math.round(w * .22)));
+            const width = preferred > 0 && Number.isFinite(preferred) ? preferred : ideal;
+            this.root.style.setProperty('--md-panel-width', Math.max(minimum, Math.min(safeMax, width)) + 'px');
         }
 
         // 6. Distribute Tabs Layout
@@ -231,7 +215,6 @@ export default class AutoLayoutManager {
     updateTabsLayout() {
         if (!this.docTabBar) return;
         const tabsContainer = this.docTabBar.querySelector('.doc-tabs-container');
-        const addBtn = this.docTabBar.querySelector('.add-tab-btn');
         if (!tabsContainer) return;
 
         const tabs = tabsContainer.querySelectorAll('.doc-tab');
@@ -241,11 +224,19 @@ export default class AutoLayoutManager {
         const totalBarWidth = this.docTabBar.clientWidth;
         const resized = this.lastTabBarWidth !== totalBarWidth || this.lastTabCount !== tabCount;
         this.lastTabBarWidth = totalBarWidth; this.lastTabCount = tabCount;
-        const addBtnWidth = (addBtn?.offsetWidth || 30) + 12;
-        const available = Math.max(80, totalBarWidth - addBtnWidth - 28);
+        // Include the resize handle, button margins and actual theme spacing.
+        const barStyle = getComputedStyle(this.docTabBar);
+        const px = value => parseFloat(value) || 0;
+        let reserved = px(barStyle.paddingLeft) + px(barStyle.paddingRight);
+        for (const element of this.docTabBar.children) {
+            if (element === tabsContainer || !element.getClientRects().length) continue;
+            const style = getComputedStyle(element);
+            reserved += element.getBoundingClientRect().width + px(style.marginLeft) + px(style.marginRight) + px(barStyle.columnGap);
+        }
+        const available = Math.max(80, totalBarWidth - reserved);
 
         // Calculate dynamic width per tab
-        const gap = 6;
+        const gap = px(getComputedStyle(tabsContainer).columnGap);
         const calculatedWidth = Math.floor((available - (tabCount - 1) * gap) / tabCount);
         const dynamicTabWidth = Math.max(110, Math.min(220, calculatedWidth));
 

@@ -12,7 +12,7 @@ const CHECK_INTERVAL = 6 * 60 * 60 * 1000;
 const RETRY_INTERVAL = 15 * 60 * 1000;
 class UpdateService {
     constructor({app, windows, testMode = false, platform = process.platform, arch = process.arch,
-        portable = Boolean(process.env.PORTABLE_EXECUTABLE_FILE),appImage=process.env.APPIMAGE,macSigned=false, engineFactory,
+        appImage=process.env.APPIMAGE,macSigned=false, engineFactory,
         replaceAppImage = installAppImage,
         request = requestBuffer, publicKey = security.PUBLIC_KEY, now = Date.now,
         checkTimeout = 60000, downloadIdleTimeout = 120000, retryDelays = [0,500,1500]}) {
@@ -23,8 +23,8 @@ class UpdateService {
             return this.target?.format === 'AppImage' ? new updater.AppImageUpdater() : updater.autoUpdater;
         });
         this.manualInstall = platform === 'darwin' && !macSigned;
-        this.supported = !testMode && app.isPackaged && !!this.target && !portable && (platform==='win32'||platform==='linux'&&!!appImage||platform==='darwin');
-        const unavailableReason=testMode||!app.isPackaged?'development':portable?'portable':!this.target?'platform':platform==='linux'&&!appImage?'linuxNative':'';
+        this.supported = !testMode && app.isPackaged && !!this.target && (platform==='win32'||platform==='linux'&&!!appImage||platform==='darwin');
+        const unavailableReason=testMode||!app.isPackaged?'development':!this.target?'platform':platform==='linux'&&!appImage?'linuxNative':'';
         this.preferencesFile = path.join(app.getPath('userData'), 'update-preferences.json');
         this.writePreferences = createQueue();
         this.configureQueue = createQueue();
@@ -193,6 +193,11 @@ class UpdateService {
         try {
             security.validateUpdateInfo(this.getEngine().updateInfoAndProvider?.info, this.manifest);
             const paths = await abortable(this.engine.downloadUpdate(this.downloadToken),abort.signal);
+            // The network transfer is complete. Checking a signed package on a
+            // slow disk must not count as an idle or timed-out download.
+            clearTimeout(idleTimer);
+            clearTimeout(maximum);
+            this.resetDownloadWatchdog=null;
             if (this.downloadToken.cancelled) {if(this.downloadFailure)throw Error(this.downloadFailure);this.set({status:'available',percent:0,downloaded:0});return this.status();}
             if (!Array.isArray(paths) || paths.length !== 1 || typeof paths[0] !== 'string' || !path.isAbsolute(paths[0])) throw Error('UPDATE_INVALID_DOWNLOAD');
             await security.verifyFile(paths[0], this.manifest.files[0]);
@@ -209,13 +214,17 @@ class UpdateService {
         return this.status();
     }
     cancelDownload() {this.cancelledVersion=this.state.version;this.downloadToken?.cancel();return this.status();}
-    async install() {
-        if (this.disposed || !this.supported || this.manualInstall || this.state.status !== 'downloaded' || !this.installer || !this.manifest || this.installing) return false;
+    async install(rollback = null) {
+        if (rollback && (this.target?.format !== 'nsis' || this.checking || this.downloading)) return false;
+        const installer = rollback?.destination ?? this.installer;
+        const expected = rollback?.expected ?? this.manifest?.files[0];
+        const previousStatus = this.state.status;
+        if (this.disposed || !this.supported || this.manualInstall || (!rollback && this.state.status !== 'downloaded') || !installer || !expected || this.installing) return false;
         const main = this.windows.get('main');
         if (!main || this.windows.closing.has(main.id)) return false;
         this.installing = true;
-        try { await security.verifyFile(this.installer, this.manifest.files[0]); }
-        catch (error) { this.installing = false;this.installer=null;await this.engine.downloadedUpdateHelper?.clear?.().catch(()=>{});this.fail(error);return false; }
+        try { await security.verifyFile(installer, expected); }
+        catch (error) { this.installing = false;if(rollback)throw error;this.installer=null;await this.engine.downloadedUpdateHelper?.clear?.().catch(()=>{});this.fail(error);return false; }
         if (this.windows.get('main') !== main || main.isDestroyed?.() || this.windows.closing.has(main.id)) { this.installing = false; return false; }
         this.set({status: 'installing', error: ''});
         const cleanup = (removeQuit = true) => {
@@ -223,7 +232,7 @@ class UpdateService {
             main.removeListener('closed', closed);
             if (removeQuit) { this.app.removeListener('will-quit', quit); this.installing = false; }
         };
-        const cancelled = () => { cleanup(); this.set({status: 'downloaded'}); };
+        const cancelled = () => { cleanup(); this.set({status: previousStatus}); };
         const closed = () => { this.app.quit(); };
         let finishing = false;
         const quit = event => {
@@ -231,7 +240,13 @@ class UpdateService {
             if (finishing) return;
             finishing = true; cleanup(false);
             // All editor flushes and native writes have completed at this point.
-            void security.verifyFile(this.installer, this.manifest.files[0]).then(async () => {
+            void security.verifyFile(installer, expected).then(async () => {
+                if (rollback) {
+                    await rollback.launch(installer);
+                    cleanup();
+                    this.app.quit();
+                    return;
+                }
                 if (this.target.format === 'AppImage') {
                     await this.replaceAppImage({current: this.appImage, download: this.installer, expected: this.manifest.files[0],
                         relaunch: execPath => this.app.relaunch({execPath, args: [`--user-data-dir=${this.app.getPath('userData')}`]})});

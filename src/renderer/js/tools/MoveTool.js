@@ -10,7 +10,7 @@ import {transformBatch} from './BatchTransform.js';
 import {equalGapSnap} from './SmartGuides.mjs';
 import {pickLayerAt,layersAtPoint} from '../graphics/LayerPicking.mjs';
 import {inheritButtonSource} from '../graphics/ButtonSource.mjs';
-import {bindAttribute} from '../core/Locale.mjs';
+import {bindAttribute,translate} from '../core/Locale.mjs';
 
 /**
  * Translation and bitmap transforms from an immutable source image.
@@ -98,7 +98,7 @@ export default class MoveTool extends Tool {
         const propBadge = document.getElementById('prop-dimension-badge');
         let normDeg = Math.round(deg) % 360;
         if (normDeg < 0) normDeg += 360;
-        const text = `Угол: ${normDeg}°`;
+        const text = translate('Угол: {0}°', {0: normDeg});
         if (badge) {
             badge.style.display = 'inline-flex';
             badge.innerText = text;
@@ -406,6 +406,10 @@ export default class MoveTool extends Tool {
             } else result.push(item);
         };
         roots.forEach(visit);
+        const links=new Set(result.map(item=>item.link).filter(Boolean));
+        if(links.size)for(const item of this.layerManager.getLayers()){
+            if(links.has(item.link)&&this.layerManager.isInIsolation?.(item.id)!==false)visit(item);
+        }
         return result;
     }
 
@@ -873,6 +877,12 @@ export default class MoveTool extends Tool {
             { pos: Math.round(ch / 2), type: 'center' }
         ];
 
+        if(this.toolManager?.snapThirds){
+            for(const factor of [1/3,2/3]){
+                xTargets.push({pos:Math.round(cw*factor),type:'guide'});
+                yTargets.push({pos:Math.round(ch*factor),type:'guide'});
+            }
+        }
         // Collect other layers bounds for snapping
         const layers = this.layerManager.getLayers();
         const byId=new Map(layers.map(layer=>[String(layer.id),layer]));

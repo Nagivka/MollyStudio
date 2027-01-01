@@ -1,6 +1,7 @@
 import { validateProjectDocument } from '../core/ProjectValidation.mjs';
 import { drawLayers, layerState } from '../graphics/LayerCompositing.js';
 import Layer from '../graphics/Layer.js';
+import { applyMask } from '../graphics/RasterMask.js';
 
 const PREVIEW_WIDTH = 384;
 const PREVIEW_HEIGHT = 216;
@@ -43,11 +44,21 @@ export async function createProjectThumbnail(project) {
 
     const prepared = [];
     const ownedCanvases=new Set([canvas]),byId=new Map(project.layers.map(layer=>[String(layer.id),layer]));
+    const loadMask = async layer => {
+        if (!layer.maskDataUrl || layer.maskDisabled === true) return null;
+        const image = await decodeImage(layer.maskDataUrl);
+        const surface = Object.assign(document.createElement('canvas'), { width: image.naturalWidth, height: image.naturalHeight });
+        ownedCanvases.add(surface);
+        surface.getContext('2d').drawImage(image, 0, 0);
+        return { canvas: surface };
+    };
     try {
-        for (const layer of project.layers) if (layer.isGroup || layer.type === 'group') prepared.push({ ...layer, width: layer.width || dimensions.width, height: layer.height || dimensions.height });
+        for (const layer of project.layers) if (layer.isGroup || layer.type === 'group') prepared.push({ ...layer, rasterMask: await loadMask(layer).catch(() => null),
+            width: layer.width || dimensions.width, height: layer.height || dimensions.height });
 
         for (const layer of project.layers || []) {
-            if (!layer || layer.isGroup || layer.type === 'group' || !layerState(layer,byId).visible || !layer.dataUrl) continue;
+            if (!layer || layer.isGroup || layer.type === 'group') continue;
+            if(!layerState(layer,byId).visible||!layer.dataUrl){prepared.push({...layer,visible:false});continue;}
 
             let effectLayer;
             try {
@@ -66,6 +77,15 @@ export async function createProjectThumbnail(project) {
                     effectLayer.ctx = effectLayer.canvas.getContext('2d', { willReadFrequently: true });
                     effectLayer.ctx.drawImage(image, 0, 0);
                     source = effectLayer.getRenderCanvas();
+                }
+                const mask = await loadMask(layer);
+                if (mask) {
+                    const masked = Object.assign(document.createElement('canvas'), { width: layerWidth, height: layerHeight });
+                    ownedCanvases.add(masked);
+                    const target = masked.getContext('2d');
+                    target.drawImage(source, 0, 0);
+                    applyMask(target, mask);
+                    source = masked;
                 }
                 prepared.push({ ...layer, canvas: source });
             } catch (_) {

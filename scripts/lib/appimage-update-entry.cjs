@@ -17,7 +17,7 @@ else app.whenReady().then(async () => {
     const runtime = await createApplication(electron);
     runtime.updates.dispose();
     const {AppImageUpdater} = require('electron-updater');
-    runtime.updates = new UpdateService({app, windows: runtime.windows, portable: false,
+    runtime.updates = new UpdateService({app, windows: runtime.windows,
         publicKey: config.publicKey,
         request: async (url, limit, signal) => {
             const name = url.endsWith('/releases/latest') ? 'release.json' : path.basename(new URL(url).pathname);
