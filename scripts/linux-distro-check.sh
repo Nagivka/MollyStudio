@@ -10,7 +10,7 @@ mode=installed
 # Job logs need a GitHub account, annotations do not.
 log=$(mktemp)
 exec > >(tee "$log") 2>&1
-report() { sleep 1; printf '::error title=%s::%s\n' "$(. /etc/os-release; echo "$PRETTY_NAME")" "$(tail -n 25 "$log" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; }
+report() { sleep 1; printf '::error title=%s::%s\n' "$(. /etc/os-release; echo "$PRETTY_NAME")" "$( (tail -n 8 "$log"; echo "fonts: $(fc-list 2>/dev/null | wc -l)"; tail -qn 20 .test-output/packaged-process*.log 2>/dev/null) | cut -c1-300 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; }
 trap report ERR
 if command -v apt-get >/dev/null; then
   apt-get update
@@ -20,8 +20,9 @@ elif command -v dnf >/dev/null; then
   dnf -y --setopt=install_weak_deps=False install xorg-x11-server-Xvfb xorg-x11-xauth dbus-x11 glib2 shared-mime-info shadow-utils util-linux libatomic libstdc++
   dnf -y --setopt=install_weak_deps=False --nogpgcheck install ./dist/*x64-linux.rpm
 elif command -v zypper >/dev/null; then
+  # This image has no fonts at all, unlike any openSUSE desktop.
   zypper --non-interactive refresh
-  zypper --non-interactive install --no-recommends xorg-x11-server-Xvfb xvfb-run xauth glib2-tools shared-mime-info shadow util-linux libatomic1 libstdc++6
+  zypper --non-interactive install --no-recommends xorg-x11-server-Xvfb xvfb-run xauth glib2-tools dejavu-fonts shared-mime-info shadow util-linux libatomic1 libstdc++6
   zypper --non-interactive install --no-recommends --allow-unsigned-rpm ./dist/*x64-linux.rpm
 elif command -v pacman >/dev/null; then
   pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth gtk3 nss alsa-lib mesa libcups glib2 dbus shadow
