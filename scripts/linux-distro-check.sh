@@ -21,7 +21,7 @@ elif command -v dnf >/dev/null; then
   dnf -y --setopt=install_weak_deps=False --nogpgcheck install ./dist/*x64-linux.rpm
 elif command -v zypper >/dev/null; then
   zypper --non-interactive refresh
-  zypper --non-interactive install --no-recommends /usr/bin/Xvfb /usr/bin/xauth /usr/bin/gio shared-mime-info shadow util-linux libatomic1 libstdc++6
+  zypper --non-interactive install --no-recommends xorg-x11-server-Xvfb xvfb-run xauth glib2-tools shared-mime-info shadow util-linux libatomic1 libstdc++6
   zypper --non-interactive install --no-recommends --allow-unsigned-rpm ./dist/*x64-linux.rpm
 elif command -v pacman >/dev/null; then
   pacman -Syu --noconfirm --needed xorg-server-xvfb xorg-xauth gtk3 nss alsa-lib mesa libcups glib2 dbus shadow
